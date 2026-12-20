@@ -34,6 +34,9 @@ Real numbers only. Never invent users, ratings, clients or results. Do not repea
 - **Single source of truth:** `frontend/src/data/portfolio.json`. The frontend imports it. `agent/build_knowledge.py` filters it to launch items and writes `agent/knowledge.json`. The generated file is committed because Render builds from `rootDir: agent` and cannot see `frontend/`. A test fails if the committed file is stale.
 - **Grounding:** the system prompt restricts the model to the knowledge, and `evaluator.py` runs on every LLM answer at runtime. It rejects answers with numbers or capitalised names that aren't in `knowledge.json`, and the keyword fallback answers instead. It's a heuristic: it can't catch an invented lowercase claim.
 - **Fallback:** if Groq is unreachable, has no key, or the evaluator rejects the draft, `/api/ask` answers from a keyword match over the knowledge. The Groq timeout is 8 s with no retries, so the fallback is fast.
+- **Excluded work:** a question naming excluded work gets a fixed reply before the LLM is called, and an LLM draft naming it is rejected (`agent/excluded.py`, terms in `agent/excluded_topics.json`, which the content-rules test does not scan).
+- **Model:** default `GROQ_MODEL` is `openai/gpt-oss-120b` (low reasoning effort, reasoning not returned). Override with the env var.
+- **Fallback relevance:** generic words (AI, project, system, built...) are ignored when matching. With no specific match the reply is "I don't have that in my notes" plus the contact email.
 - **No Dockerfile.** Render runs native Python (`render.yaml`). The empty `agent/Dockerfile` placeholder can be deleted.
 
 ## Rate limiting

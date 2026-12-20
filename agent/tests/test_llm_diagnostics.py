@@ -63,7 +63,7 @@ def test_startup_logs_key_presence_and_model_but_never_the_key(monkeypatch, capl
         create_app(llm=lambda s, q: "x")
 
     assert "GROQ_API_KEY set: True" in caplog.text
-    assert agent.MODEL in caplog.text
+    assert agent.get_model() in caplog.text
     assert "sk-secret-value-123" not in caplog.text
 
 
@@ -83,3 +83,54 @@ def test_gpt_oss_uses_low_reasoning_and_hides_it():
 
 def test_llama_gets_no_reasoning_options():
     assert agent.model_options("llama-3.3-70b-versatile") == {}
+
+
+def test_default_model_is_gpt_oss_120b(monkeypatch):
+    monkeypatch.delenv("GROQ_MODEL", raising=False)
+    assert agent.get_model() == "openai/gpt-oss-120b"
+
+
+def test_model_can_be_overridden_by_env(monkeypatch):
+    monkeypatch.setenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+    assert agent.get_model() == "llama-3.3-70b-versatile"
+
+
+def _fake_groq(monkeypatch, finish_reason: str, content: str = "CareerCopilot AI is live."):
+    """Install a fake groq package. Returns the kwargs the code passed to create()."""
+    seen: dict = {}
+
+    def create(**kwargs):
+        seen.update(kwargs)
+        message = types.SimpleNamespace(content=content)
+        return types.SimpleNamespace(choices=[types.SimpleNamespace(message=message, finish_reason=finish_reason)])
+
+    class FakeGroq:
+        def __init__(self, **kwargs):
+            self.chat = types.SimpleNamespace(completions=types.SimpleNamespace(create=create))
+
+    monkeypatch.setenv("GROQ_API_KEY", "sk-test-not-real")
+    monkeypatch.setitem(sys.modules, "groq", types.SimpleNamespace(Groq=FakeGroq))
+    return seen
+
+
+def test_request_allows_1024_tokens(monkeypatch):
+    seen = _fake_groq(monkeypatch, finish_reason="stop")
+    assert agent.groq_llm("system", "question") == "CareerCopilot AI is live."
+    assert seen["max_tokens"] == 1024
+
+
+def test_truncated_response_is_an_llm_failure_and_is_logged(monkeypatch, caplog):
+    _fake_groq(monkeypatch, finish_reason="length", content="CareerCopilot AI is")
+    with caplog.at_level(logging.WARNING):
+        with pytest.raises(LLMUnavailable) as caught:
+            agent.groq_llm("system", "question")
+    assert "length" in str(caught.value)
+    assert "finish_reason=length" in caplog.text
+
+
+def test_truncated_answer_falls_back_instead_of_being_shown(monkeypatch, knowledge):
+    _fake_groq(monkeypatch, finish_reason="length", content="CareerCopilot AI is")
+    result = answer_question("Is he available for freelance?", knowledge)
+    assert result["answer"] != "CareerCopilot AI is"
+    assert "freelance" in result["answer"].lower()
+    assert any("unavailable" in s.lower() for s in result["steps"])

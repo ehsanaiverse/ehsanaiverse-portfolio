@@ -8,7 +8,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from agent import LLM, MODEL, answer_question
+from agent import LLM, answer_question, get_model
 from ratelimit import RateLimiter
 
 KNOWLEDGE_PATH = Path(__file__).resolve().parent / "knowledge.json"
@@ -43,7 +43,7 @@ def create_app(
     limiter: RateLimiter | None = None,
     allowed_origins: list[str] | None = None,
 ) -> FastAPI:
-    logger.info("GROQ_API_KEY set: %s, GROQ_MODEL: %s", bool(os.environ.get("GROQ_API_KEY")), MODEL)
+    logger.info("GROQ_API_KEY set: %s, GROQ_MODEL: %s", bool(os.environ.get("GROQ_API_KEY")), get_model())
     knowledge = json.loads(KNOWLEDGE_PATH.read_text(encoding="utf-8"))
     limiter = limiter or RateLimiter(
         limit=int(os.environ.get("RATE_LIMIT_PER_MINUTE", "10")), window_seconds=60
