@@ -37,9 +37,9 @@ Real numbers only. Never invent users, ratings, clients or results. Do not repea
 - **No Dockerfile.** Render runs native Python (`render.yaml`). The empty `agent/Dockerfile` placeholder can be deleted.
 
 ## Rate limiting
-In-memory sliding window per client IP, default 10 requests/minute (`RATE_LIMIT_PER_MINUTE`). The IP is the first address in `X-Forwarded-For` (set by Render's proxy), falling back to the socket peer.
+In-memory sliding window per client IP, default 10 requests/minute (`RATE_LIMIT_PER_MINUTE`). The IP is the **last** address in `X-Forwarded-For` (Render's proxy appends the real client IP at the end; earlier entries are client-supplied), falling back to the socket peer.
 - **The limit resets on every restart or deploy** and is not shared across instances.
-- A client can spoof `X-Forwarded-For` to dodge the limit unless the proxy overwrites it. That is acceptable for a portfolio chat; revisit if abused.
+- Using the last entry means a client-supplied header can't dodge the limit on Render. If the service is ever put behind another proxy or CDN, the last entry becomes that proxy's address; revisit then.
 
 ## Render free tier cold start
 The free web service sleeps after inactivity. The first request after a sleep can take **30–50 s** to wake. The frontend should show a "waking up" state (for example after ~3 s without a response) and call `GET /api/health` to warm the service when the page loads. `/api/ask` still answers from the keyword fallback if Groq fails, but it can't answer while the service itself is asleep.

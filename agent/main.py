@@ -23,11 +23,14 @@ class AskResponse(BaseModel):
 
 
 def client_ip(request: Request) -> str:
-    """First X-Forwarded-For address (set by Render's proxy), else the socket peer."""
+    """Last X-Forwarded-For address (appended by Render's proxy), else the socket peer.
+
+    Earlier entries are supplied by the client and can be spoofed.
+    """
     forwarded = request.headers.get("x-forwarded-for", "")
-    first = forwarded.split(",")[0].strip()
-    if first:
-        return first
+    last = forwarded.split(",")[-1].strip()
+    if last:
+        return last
     return request.client.host if request.client else "unknown"
 
 

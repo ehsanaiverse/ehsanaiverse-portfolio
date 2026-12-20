@@ -54,13 +54,16 @@ def test_ask_is_rate_limited_per_client():
     assert client.post("/api/ask", json={"question": "hi"}, headers=headers).headers["Retry-After"]
 
 
-def test_rate_limit_uses_first_x_forwarded_for_address():
+def test_rate_limit_is_keyed_on_last_x_forwarded_for_address():
+    # Render appends the real client IP at the end; earlier entries are client-supplied.
     client = make_client(limit=1)
-    first = {"X-Forwarded-For": "1.1.1.1, 10.0.0.1"}
-    other = {"X-Forwarded-For": "2.2.2.2, 10.0.0.1"}
-    assert client.post("/api/ask", json={"question": "hi"}, headers=first).status_code == 200
-    assert client.post("/api/ask", json={"question": "hi"}, headers=first).status_code == 429
-    assert client.post("/api/ask", json={"question": "hi"}, headers=other).status_code == 200
+    ask = lambda xff: client.post(  # noqa: E731
+        "/api/ask", json={"question": "hi"}, headers={"X-Forwarded-For": xff}
+    ).status_code
+    assert ask("1.1.1.1, 9.9.9.9") == 200
+    assert ask("1.1.1.1, 9.9.9.9") == 429
+    assert ask("5.5.5.5, 9.9.9.9") == 429  # spoofing the first entry doesn't help
+    assert ask("1.1.1.1, 8.8.8.8") == 200  # different real client, same spoofed first entry
 
 
 def test_health_is_not_rate_limited():
