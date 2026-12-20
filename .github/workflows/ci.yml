@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: agent/requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - run: pytest
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      # The Vite scaffold lands in a later PR. Until package.json has content, skip.
+      - id: scaffold
+        run: |
+          if [ -s package.json ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "::notice::frontend/package.json is empty, skipping build"; fi
+      - if: steps.scaffold.outputs.present == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - if: steps.scaffold.outputs.present == 'true'
+        run: npm ci
+      - if: steps.scaffold.outputs.present == 'true'
+        run: npm run build
