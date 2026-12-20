@@ -4,12 +4,15 @@ Flow: ask the LLM (Groq) -> evaluator checks the answer -> otherwise a keyword
 fallback built straight from the knowledge. The fallback never calls the network.
 """
 import json
+import logging
 import os
 import re
 from collections.abc import Callable
 from typing import Any
 
 from evaluator import evaluate
+
+logger = logging.getLogger(__name__)
 
 LLM = Callable[[str, str], str]  # (system_prompt, question) -> answer
 
@@ -29,6 +32,13 @@ class LLMUnavailable(Exception):
     """The language model could not produce an answer."""
 
 
+def model_options(model: str) -> dict[str, Any]:
+    """Extra request options. gpt-oss reasons first: keep it short and return only the answer."""
+    if model.startswith("openai/gpt-oss"):
+        return {"reasoning_effort": "low", "include_reasoning": False}
+    return {}
+
+
 def groq_llm(system: str, question: str) -> str:
     api_key = os.environ.get("GROQ_API_KEY")
     if not api_key:
@@ -45,9 +55,10 @@ def groq_llm(system: str, question: str) -> str:
             ],
             temperature=0.2,
             max_tokens=400,
+            **model_options(MODEL),
         )
     except Exception as exc:  # network, auth, rate limit, bad model: all mean "use the fallback"
-        raise LLMUnavailable(type(exc).__name__) from exc
+        raise LLMUnavailable(f"{type(exc).__name__}: {exc}") from exc
     return response.choices[0].message.content or ""
 
 
@@ -148,7 +159,8 @@ def answer_question(
 
     try:
         draft = llm(build_system_prompt(knowledge), question)
-    except Exception:
+    except Exception as exc:
+        logger.warning("LLM call failed, using keyword fallback: %s: %s", type(exc).__name__, exc)
         steps.append("Language model unavailable: using keyword fallback")
     else:
         accepted, _reason = evaluate(draft, knowledge)  # reason is never shown: it quotes the draft

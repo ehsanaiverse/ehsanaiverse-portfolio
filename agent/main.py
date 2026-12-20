@@ -1,5 +1,6 @@
 """FastAPI app: GET /api/health and POST /api/ask."""
 import json
+import logging
 import os
 from pathlib import Path
 
@@ -7,10 +8,13 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from agent import LLM, answer_question
+from agent import LLM, MODEL, answer_question
 from ratelimit import RateLimiter
 
 KNOWLEDGE_PATH = Path(__file__).resolve().parent / "knowledge.json"
+
+logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+logger = logging.getLogger(__name__)
 
 
 class AskRequest(BaseModel):
@@ -39,6 +43,7 @@ def create_app(
     limiter: RateLimiter | None = None,
     allowed_origins: list[str] | None = None,
 ) -> FastAPI:
+    logger.info("GROQ_API_KEY set: %s, GROQ_MODEL: %s", bool(os.environ.get("GROQ_API_KEY")), MODEL)
     knowledge = json.loads(KNOWLEDGE_PATH.read_text(encoding="utf-8"))
     limiter = limiter or RateLimiter(
         limit=int(os.environ.get("RATE_LIMIT_PER_MINUTE", "10")), window_seconds=60
