@@ -1,13 +1,33 @@
 # Decisions
 
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
 ## Design
 - Palette: Gray `#2B2D31`, Silver `#D9DADC`, Yellow `#FFC93C`. Wire them in as Tailwind theme tokens so they change in one place.
-- Fonts: Inter Tight (headings) and Inter (body).
+- Fonts: Inter Tight (headings), Inter (body), JetBrains Mono (agent trace and status). Self-hosted from `@fontsource-variable/*`, latin subset only, `font-display: swap` (`src/fonts.css`).
+
+### Tokens, theme and contrast
+- Tokens are CSS variables in `src/index.css` (`:root` = light, `.dark` = dark), exposed to Tailwind through `@theme inline` (`bg-page`, `text-fg`, `text-muted`, `border-edge`, `bg-accent`...). Change a colour there only.
+- Yellow `#FFC93C` is the only accent. It fails contrast on light backgrounds (about 1.5:1), so in light mode it is used only as a fill behind gray text, a decorative rule and link underlines; links, focus ring and status mark are gray there.
+- Theme: `dark` class on `<html>`. Stored choice (`localStorage.theme`) wins, otherwise `prefers-color-scheme`. Nothing is stored until the visitor toggles. An inline script in `index.html` sets the class before first paint; `useTheme` does the same at runtime. Both are tested.
+- Forbidden and guarded by a test: gradients, particles, typing effects, neon or lime, skill bars, stock AI visuals.
+- Contrast (WCAG 2.x), asserted in `src/styles.test.js` (4.5 for text, 3 for UI):
+
+| Pair | Dark | Light |
+| --- | --- | --- |
+| text on page | 9.86 | 12.55 |
+| text on surface | 8.54 | 13.79 |
+| muted on page | 5.92 | 6.19 |
+| muted on surface | 5.13 | 6.80 |
+| link on page | 8.98 | 12.55 |
+| button text on yellow | 8.98 | 8.98 |
+| focus ring on page | 8.98 | 12.55 |
+| focus ring on surface | 7.78 | 13.79 |
+| control border on page | 3.48 | 3.80 |
+| status mark on page | 8.98 | 12.55 |
 
 ## Socials
-Handle `@ehsanaiverse` on GitHub, LinkedIn, Instagram, Hugging Face and Discord, plus email `ehsanullah.contact@gmail.com`. **No X.** Profile URLs are not in the content pack yet, so `portfolio.json` stores handles only.
+Handle `@ehsanaiverse` on GitHub, LinkedIn, Instagram, Hugging Face and Discord, plus email `ehsanullah.contact@gmail.com`. **No X.** Profile URLs are not in the content pack yet, so `portfolio.json` stores handles only. The footer links a social only when its entry has a confirmed `url`, so nothing is guessed. Discord stays out of the footer until there is an invite link. After adding `url` fields, run `cd agent && python build_knowledge.py` (the drift test fails otherwise).
 
 ## Publish gates
 Launch now:
@@ -45,4 +65,10 @@ In-memory sliding window per client IP, default 10 requests/minute (`RATE_LIMIT_
 - Using the last entry means a client-supplied header can't dodge the limit on Render. If the service is ever put behind another proxy or CDN, the last entry becomes that proxy's address; revisit then.
 
 ## Render free tier cold start
-The free web service sleeps after inactivity. The first request after a sleep can take **30–50 s** to wake. The frontend should show a "waking up" state (for example after ~3 s without a response) and call `GET /api/health` to warm the service when the page loads. `/api/ask` still answers from the keyword fallback if Groq fails, but it can't answer while the service itself is asleep.
+The free web service sleeps after inactivity. The first request after a sleep can take **30–50 s** to wake. The frontend calls `GET /api/health` on page load (`warmUp()` in `lib/api.js`) and shows a "waking up" state until it answers. The health check waits **60 s** before giving up, so a cold start is never shown as an error. It retries once after a quick failure (not after a timeout). `askAgent()` has a 20 s timeout and throws typed errors (`AgentTimeoutError`, `AgentNetworkError`, `AgentRateLimitError`, `AgentServerError`, `AgentResponseError`). `/api/ask` still answers from the keyword fallback if Groq fails, but it can't answer while the service itself is asleep.
+
+## Frontend deploy
+Static site `ehsanullah` in `render.yaml`: `rootDir: frontend`, build `npm ci && npm run build`, publish `dist`, branch `dev`, `NODE_VERSION=22`, `VITE_API_URL=https://ehsanaiverse-agent.onrender.com` (baked in at build, not a secret), SPA rewrite `/*` to `/index.html`. After the first deploy, add `https://ehsanullah.onrender.com` to `ALLOWED_ORIGINS` on the agent service, or the browser will block `/api/ask`.
+
+## Dev dependencies
+ESLint is pinned to v9 because `eslint-plugin-react` does not support v10 yet. Framer Motion is not installed; add it in Phase 2 if the chat needs it.
