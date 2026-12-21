@@ -4,8 +4,7 @@ import { stepsToNodes } from '../lib/stepsToNodes.js'
 // reports which parts ran, not which paths were taken.
 const NODE_BASE =
   'relative rounded-md border-2 px-4 py-3 after:absolute after:bg-edge ' +
-  'after:left-6 after:top-full after:h-2 after:w-px last:after:hidden ' +
-  'sm:after:left-full sm:after:top-1/2 sm:after:h-px sm:after:w-2'
+  'after:left-6 after:top-full after:h-2 after:w-px last:after:hidden'
 const ACTIVE = 'border-solid border-fg bg-accent text-accent-fg'
 const INACTIVE = 'border-dashed border-edge bg-surface text-muted'
 
@@ -13,7 +12,7 @@ export default function AgentGraph({ steps, pending = false }) {
   const ran = Array.isArray(steps)
   return (
     <div>
-      <ul aria-label="Agent graph: which parts ran" className="grid gap-2 sm:grid-cols-3">
+      <ul aria-label="Agent graph: which parts ran" className="grid gap-2">
         {stepsToNodes(steps).map((node) => {
           const active = node.state === 'active'
           return (

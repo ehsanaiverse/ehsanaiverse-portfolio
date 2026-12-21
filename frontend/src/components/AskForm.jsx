@@ -25,7 +25,7 @@ export default function AskForm({ suggestions, onSubmit, busy }) {
   }
 
   return (
-    <div className="rounded-md border border-edge bg-surface p-4 sm:p-6">
+    <div>
       <form
         onSubmit={(event) => {
           event.preventDefault()

@@ -1,43 +1,47 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import Hero from './Hero.jsx'
 
-const profile = { about: 'AI Engineer building agents.', availability: 'Available for freelance and remote work.' }
+const profile = {
+  headline: 'I build AI agents that ship.',
+  sub: 'Multi-agent systems, RAG pipelines and FastAPI backends.',
+  availability: 'Available for freelance and remote work.',
+}
+const renderHero = (children) => render(<Hero profile={profile} email="me@example.com">{children}</Hero>)
 
 describe('Hero', () => {
   it('has the h1 heading', () => {
-    render(<Hero profile={profile} status="ready" />)
-    expect(screen.getByRole('heading', { level: 1, name: 'Ask my agent anything about my work' })).toBeInTheDocument()
+    renderHero()
+    expect(screen.getByRole('heading', { level: 1, name: profile.headline })).toBeInTheDocument()
   })
 
-  it('shows the profile summary and availability', () => {
-    render(<Hero profile={profile} status="ready" />)
-    expect(screen.getByText(profile.about)).toBeInTheDocument()
+  it('shows the sub-line and availability', () => {
+    renderHero()
+    expect(screen.getByText(profile.sub)).toBeInTheDocument()
     expect(screen.getByText(profile.availability)).toBeInTheDocument()
   })
 
+  it('has a View work link to #work and an Email me link', () => {
+    renderHero()
+    expect(screen.getByRole('link', { name: 'View work' })).toHaveAttribute('href', '#work')
+    expect(screen.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', 'mailto:me@example.com')
+  })
+
   it('keeps the headline letter-spacing looser than tracking-tight', () => {
-    render(<Hero profile={profile} status="ready" />)
+    renderHero()
     expect(screen.getByRole('heading', { level: 1 })).not.toHaveClass('tracking-tight')
   })
 
-  it('renders its children (the agent chat) after the status line', () => {
-    render(
-      <Hero profile={profile} status="ready">
-        <p>chat goes here</p>
-      </Hero>,
-    )
-    const status = screen.getByRole('status')
-    const child = screen.getByText('chat goes here')
-    expect(status.compareDocumentPosition(child) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  it('puts the children (the agent card) in a second column from 1024px', () => {
+    renderHero(<p>chat goes here</p>)
+    const section = screen.getByRole('region', { name: profile.headline })
+    expect(section).toHaveAttribute('id', 'hero')
+    expect(section.firstElementChild).toHaveClass('lg:grid', 'lg:grid-cols-2')
+    expect(within(section).getByText('chat goes here')).toBeInTheDocument()
   })
 
-  it.each([
-    ['waking', /waking up.*minute/i],
-    ['ready', /agent is online/i],
-    ['error', /agent is offline/i],
-  ])('announces the %s state in text, not colour alone', (status, text) => {
-    render(<Hero profile={profile} status={status} />)
-    expect(screen.getByRole('status')).toHaveTextContent(text)
+  it('no longer carries the agent status line itself', () => {
+    renderHero()
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
   })
 })
