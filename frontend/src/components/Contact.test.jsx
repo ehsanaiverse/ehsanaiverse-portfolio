@@ -3,7 +3,7 @@ import { render, screen, within } from '@testing-library/react'
 import Contact from './Contact.jsx'
 import portfolio from '../data/portfolio.json'
 
-const renderContact = () => render(<Contact email={portfolio.contact.email} socials={portfolio.socials} />)
+const renderContact = () => render(<Contact email={portfolio.contact.email} />)
 
 describe('Contact', () => {
   it('is the #contact section with an h2', () => {
@@ -20,21 +20,12 @@ describe('Contact', () => {
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
   })
 
-  it('links GitHub, LinkedIn, Instagram, Hugging Face and Discord in a new tab', () => {
+  it('does not repeat socials (they live in hero and footer)', () => {
     renderContact()
-    const expected = {
-      GitHub: 'https://github.com/ehsanaiverse',
-      LinkedIn: 'https://www.linkedin.com/in/ehsanaiverse',
-      Instagram: 'https://www.instagram.com/ehsanaiverse',
-      'Hugging Face': 'https://huggingface.co/ehsanaiverse',
-      Discord: 'https://discord.com/users/1450082729881505824',
+    for (const platform of ['GitHub', 'LinkedIn', 'Instagram', 'Hugging Face', 'Discord']) {
+      expect(screen.queryByRole('link', { name: new RegExp(platform, 'i') })).not.toBeInTheDocument()
     }
-    for (const [platform, href] of Object.entries(expected)) {
-      const link = screen.getByRole('link', { name: new RegExp(`^${platform}\\s?\\(opens in new tab\\)$`) })
-      expect(link).toHaveAttribute('href', href)
-      expect(link).toHaveAttribute('target', '_blank')
-      expect(link).toHaveAttribute('rel', 'noopener noreferrer')
-    }
+    expect(screen.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', 'mailto:ehsanullah.contact@gmail.com')
   })
 
   it('leaves Facebook to the footer and has no X', () => {

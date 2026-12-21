@@ -21,10 +21,11 @@ describe('Hero', () => {
     expect(screen.getByText(profile.availability)).toBeInTheDocument()
   })
 
-  it('has a View work link to #work and an Email me link', () => {
+  it('has View work and Resume links, no email (email lives in Contact)', () => {
     renderHero()
     expect(screen.getByRole('link', { name: 'View work' })).toHaveAttribute('href', '#work')
-    expect(screen.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', 'mailto:me@example.com')
+    expect(screen.getByRole('link', { name: 'Resume' })).toHaveAttribute('href', '/resume.pdf')
+    expect(screen.queryByRole('link', { name: 'Email me' })).not.toBeInTheDocument()
   })
 
   it('keeps the headline letter-spacing looser than tracking-tight', () => {

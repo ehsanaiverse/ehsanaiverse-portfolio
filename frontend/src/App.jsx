@@ -42,12 +42,12 @@ export default function App() {
       </a>
       <Navbar name={profile.name} theme={theme} onToggleTheme={toggle} links={NAV} active={active} />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
-        <Hero profile={profile} email={contact.email} socials={socials} onAsk={() => setDockOpen(true)} />
+        <Hero profile={profile} socials={socials} onAsk={() => setDockOpen(true)} />
         <Projects projects={projects} />
         <Timeline items={timeline} />
         <Hackathon projects={projects} />
         <About profile={profile} />
-        <Contact email={contact.email} socials={socials} />
+        <Contact email={contact.email} />
       </main>
       <Footer name={profile.name} socials={socials} />
     </div>

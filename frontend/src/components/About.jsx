@@ -20,9 +20,12 @@ function Group({ title, items, delay }) {
 export default function About({ profile }) {
   return (
     <Section id="about" title="About" eyebrow="04 — The engineer">
-      <Reveal>
-        <p className="max-w-[72ch] text-2xl leading-snug">{profile.about}</p>
-        <p className="mt-4 font-mono text-sm text-muted">{profile.education}</p>
+      <Reveal className="flex flex-col gap-8 sm:flex-row sm:items-start">
+        <img src="https://github.com/ehsanaiverse.png?size=460" alt="Ehsan Ullah" width="150" height="150" loading="lazy" className="h-36 w-36 shrink-0 rounded-3xl border border-edge object-cover" />
+        <div>
+          <p className="max-w-[68ch] text-2xl leading-snug">{profile.about}</p>
+          <p className="mt-4 font-mono text-sm text-muted">{profile.education}</p>
+        </div>
       </Reveal>
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         <Group title="What I build" items={profile.services} delay={0} />

@@ -31,7 +31,7 @@ function FlowVisual() {
 import SocialIcon from './SocialIcon.jsx'
 import ExternalLink from './ExternalLink.jsx'
 
-export default function Hero({ profile, email, socials = [], onAsk }) {
+export default function Hero({ profile, socials = [], onAsk }) {
   const [before, after] = profile.headline.split('ship')
   return (
     <section id="hero" aria-labelledby="hero-title" className="relative overflow-hidden">
@@ -68,25 +68,12 @@ export default function Hero({ profile, email, socials = [], onAsk }) {
                 Ask my agent
               </button>
               <a href="#work" className={`${BTN} border border-edge hover:bg-surface`}>View work</a>
-              <a href={`mailto:${email}`} className={`${BTN} border border-edge hover:bg-surface`}>Email me</a>
+              <a href="/resume.pdf" target="_blank" rel="noreferrer" className={`${BTN} border border-edge hover:bg-surface`}>Resume</a>
             </div>
-            <ul aria-label="What I build" className="hero-in hero-in-4 mt-10 flex flex-wrap gap-2">
-              {(profile.services ?? []).map((s) => (
-                <li key={s} className="rounded-full border border-line px-3.5 py-1.5 font-mono text-xs text-muted">{s}</li>
-              ))}
-            </ul>
           </div>
           <div className="hero-in hero-in-2 rounded-3xl border border-edge bg-surface p-6 shadow-xl sm:p-8">
             <p className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-muted">How my agents run</p>
             <FlowVisual />
-            <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-muted">
-              {(profile.approach ?? []).map((a) => (
-                <li key={a} className="flex items-start gap-2">
-                  <svg className="mt-0.5 shrink-0" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--c-mark)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                  {a}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </div>

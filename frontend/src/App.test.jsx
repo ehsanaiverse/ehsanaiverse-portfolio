@@ -99,9 +99,10 @@ describe('App shell', () => {
     expect(screen.getAllByLabelText('Your question')).toHaveLength(1)
   })
 
-  it('has hero buttons: View work and Email me', () => {
+  it('has hero buttons View work and Resume; email lives in Contact only', () => {
     render(<App />)
     expect(screen.getByRole('link', { name: 'View work' })).toHaveAttribute('href', '#work')
+    expect(screen.getAllByRole('link', { name: 'Resume' }).length).toBeGreaterThanOrEqual(2)
     expect(screen.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', 'mailto:ehsanullah.contact@gmail.com')
   })
 

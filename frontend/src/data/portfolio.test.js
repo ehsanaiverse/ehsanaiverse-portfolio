@@ -85,14 +85,11 @@ describe('card copy', () => {
     expect(byName('Blood-Coord').facts).toContain('Stack: FastAPI, React, TypeScript, PostgreSQL')
   })
 
-  it('shows at most 3 highlights per card, each one an existing fact and never the stack line or the LangGraph workflow fact', () => {
+  it('has no duplicated highlights field; case-study projects carry problem/built/outcome', () => {
     for (const p of projects) {
-      const highlights = p.highlights ?? []
-      expect(highlights.length, p.name).toBeLessThanOrEqual(3)
-      for (const h of highlights) {
-        expect(p.facts, p.name).toContain(h)
-        expect(h).not.toMatch(/^Stack:/)
-        expect(h).not.toMatch(/multi-step agent workflows/)
+      expect(p.highlights, p.name).toBeUndefined()
+      if (p.kind === 'case-study') {
+        for (const key of ['problem', 'built', 'outcome']) expect(p.caseStudy[key], `${p.name} ${key}`).toBeTruthy()
       }
     }
   })

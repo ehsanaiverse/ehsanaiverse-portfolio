@@ -4,7 +4,7 @@
     "brand": "ehsanaiverse",
     "headline": "I build AI agents that ship.",
     "sub": "Multi-agent systems, RAG pipelines and FastAPI backends.",
-    "about": "AI Engineer building multi-agent systems and RAG products with LangGraph, LangChain and FastAPI, deployed with CI and honest failure handling.",
+    "about": "I'm an AI engineer in Haripur, Pakistan, studying BS Artificial Intelligence at the University of Haripur while shipping products for real users and clients. My focus is the unglamorous part of agents: grounding them in real data, checking their output, and making failures honest instead of silent.",
     "education": "BS Artificial Intelligence, University of Haripur.",
     "availability": "Available for freelance and remote work.",
     "services": [
@@ -114,10 +114,15 @@
           "href": "https://github.com/ehsanaiverse/CareerCopilot_AI"
         }
       ],
-      "highlights": [
-        "Live on Render with CI-gated deploys",
-        "Includes retrieval inside its workflows"
-      ]
+      "caseStudy": {
+        "problem": "Job seekers juggle resumes, listings and interview prep across disconnected tools, and generic AI advice ignores their actual resume.",
+        "built": "Six LangGraph workflows for resume parsing, ATS scoring, job matching, career planning and interview prep, with retrieval inside the workflows and bring-your-own API key support.",
+        "outcome": "Live in production on Render with CI-gated deploys. Known trade-offs are documented on the card, not hidden."
+      },
+      "image": {
+        "src": "https://raw.githubusercontent.com/ehsanaiverse/CareerCopilot_AI/main/docs/screenshots/jobs.png",
+        "alt": "CareerCopilot AI jobs screen: AI-matched job search"
+      }
     },
     {
       "id": "social-media-auto-poster",
@@ -140,11 +145,15 @@
           "href": "https://github.com/ehsanaiverse/social-media-auto-poster"
         }
       ],
-      "highlights": [
-        "Real publishing to LinkedIn and Instagram",
-        "Publishing to X is test-only",
-        "In real local use for a client"
-      ]
+      "caseStudy": {
+        "problem": "A client needed posts published to LinkedIn and Instagram without handing credentials to a hosted tool or risking duplicate posts after a crash.",
+        "built": "A local-first LangGraph pipeline with SQLite checkpoints: folder-driven posts, scheduling, AI caption help, and simulated-by-default runs before anything goes live.",
+        "outcome": "In real local use for the client, publishing for real to LinkedIn and Instagram. X stays test-only."
+      },
+      "image": {
+        "src": "https://raw.githubusercontent.com/ehsanaiverse/social-media-auto-poster/main/docs/screenshots/dashboard-home.png",
+        "alt": "Social Media Auto-Poster dashboard: One post. Every platform."
+      }
     },
     {
       "id": "blood-coord",
@@ -167,14 +176,19 @@
           "label": "GitHub",
           "href": "https://github.com/ehsanaiverse/Blood-Coord"
         }
-      ]
+      ],
+      "caseStudy": {
+        "problem": "Finding a compatible blood donor fast is hard, and sharing phone numbers publicly to do it is a privacy risk.",
+        "built": "Donor-requester matching by blood group and donation cooldown, with in-app chat so phone numbers stay private. FastAPI, React, TypeScript and PostgreSQL.",
+        "outcome": "Live on Render as a working prototype. I contribute to Mouzan Raza's project rather than owning it."
+      }
     },
     {
       "id": "dawacheck-rx",
       "name": "DawaCheck Rx",
       "status": "launch",
       "kind": "hackathon-strip",
-      "summary": "A hackathon project built by a team of 3.",
+      "summary": "Prescription reader with medicine verification and Urdu dosage guidance.",
       "facts": [
         "Built at Haripur Builders Hack Day on 5 Dec 2026",
         "Team of 3"
@@ -186,7 +200,11 @@
           "href": "https://github.com/ehsanaiverse/dawacheck-rx"
         }
       ],
-      "note": "Haripur Builders Hack Day, 5 Dec 2026, team of 3."
+      "note": "Haripur Builders Hack Day, 5 Dec 2026, team of 3.",
+      "image": {
+        "src": "https://raw.githubusercontent.com/ehsanaiverse/dawacheck-rx/main/docs/visual_workflows/01_complete_system_workflow.png",
+        "alt": "DawaCheck Rx complete system workflow diagram"
+      }
     }
   ],
   "suggestedQuestions": [

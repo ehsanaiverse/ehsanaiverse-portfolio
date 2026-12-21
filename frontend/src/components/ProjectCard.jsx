@@ -1,8 +1,6 @@
-import BulletList from './BulletList.jsx'
 import ProjectLinks from './ProjectLinks.jsx'
 
 const STACK = /^Stack:\s*/
-const MAX_BULLETS = 3
 const lowerFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1)
 
 // Small architecture motif per project, drawn in the brand palette. Decorative only.
@@ -35,13 +33,17 @@ function Visual({ id }) {
 }
 
 export default function ProjectCard({ project }) {
-  const { id, name, summary, note, credit, facts, highlights, gaps } = project
+  const { id, name, summary, note, credit, facts, gaps, caseStudy, image } = project
   const titleId = `project-${id}`
   const stack = facts.find((f) => STACK.test(f))?.replace(STACK, '').split(/,\s*/) ?? []
   const tradeOffs = gaps?.length ? `Trade-offs: ${gaps.map((g, i) => (i ? lowerFirst(g) : g)).join('; ')}.` : null
   return (
     <article aria-labelledby={titleId} className="card-lift flex h-full flex-col overflow-hidden rounded-3xl border border-edge bg-surface">
-      <div aria-hidden="true" className="h-40 border-b border-line bg-page p-4"><Visual id={id} /></div>
+      {image ? (
+        <img src={image.src} alt={image.alt} loading="lazy" className="h-44 w-full border-b border-line object-cover object-top" />
+      ) : (
+        <div aria-hidden="true" className="h-44 border-b border-line bg-page p-4"><Visual id={id} /></div>
+      )}
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <h3 id={titleId} className="font-heading text-2xl font-semibold tracking-tight">{name}</h3>
         <p className="mt-2.5 text-muted">{summary}</p>
@@ -53,7 +55,16 @@ export default function ProjectCard({ project }) {
             ))}
           </ul>
         )}
-        <BulletList label="Highlights" items={highlights?.slice(0, MAX_BULLETS)} />
+        {caseStudy && (
+          <details className="group mt-4 rounded-2xl border border-line px-4 py-3">
+            <summary className="cursor-pointer font-medium marker:text-muted">Case study</summary>
+            <dl className="mt-3 space-y-3 text-sm">
+              <div><dt className="font-mono text-xs uppercase tracking-wider text-muted">Problem</dt><dd className="mt-1">{caseStudy.problem}</dd></div>
+              <div><dt className="font-mono text-xs uppercase tracking-wider text-muted">What I built</dt><dd className="mt-1">{caseStudy.built}</dd></div>
+              <div><dt className="font-mono text-xs uppercase tracking-wider text-muted">Outcome</dt><dd className="mt-1">{caseStudy.outcome}</dd></div>
+            </dl>
+          </details>
+        )}
         {tradeOffs && <p className="mt-3 text-sm text-muted">{tradeOffs}</p>}
         {credit && <p className="mt-3 text-sm font-medium">{credit}</p>}
         <ProjectLinks project={project} className="mt-auto pt-6" />

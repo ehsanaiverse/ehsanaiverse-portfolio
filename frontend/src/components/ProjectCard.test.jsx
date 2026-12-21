@@ -9,7 +9,7 @@ const project = {
   note: 'A label line.',
   credit: 'Built with a friend.',
   facts: ['Stack: Python, React', 'Hidden fact', 'First highlight', 'Second highlight'],
-  highlights: ['First highlight', 'Second highlight'],
+  caseStudy: { problem: 'A real problem.', built: 'What was built.', outcome: 'The outcome.' },
   gaps: ['A known limit', 'Another limit'],
   links: [
     { label: 'Live', href: 'https://demo.example.com' },
@@ -40,18 +40,19 @@ describe('ProjectCard', () => {
     expect(screen.queryByText(/^Stack:/)).not.toBeInTheDocument()
   })
 
-  it('shows only the curated highlights as bullets, not every fact', () => {
+  it('shows an expandable case study: problem, built, outcome', () => {
     render(<ProjectCard project={project} />)
-    expect(screen.getByText('First highlight')).toBeInTheDocument()
-    expect(screen.getByText('Second highlight')).toBeInTheDocument()
+    expect(screen.getByText('Case study')).toBeInTheDocument()
+    for (const text of ['A real problem.', 'What was built.', 'The outcome.']) {
+      expect(screen.getByText(text)).toBeInTheDocument()
+    }
     expect(screen.queryByText('Hidden fact')).not.toBeInTheDocument()
   })
 
-  it('never shows more than 3 bullets', () => {
-    const many = { ...project, highlights: ['a1', 'a2', 'a3', 'a4', 'a5'] }
-    render(<ProjectCard project={many} />)
-    const bullets = within(screen.getByRole('list', { name: 'Highlights' })).getAllByRole('listitem')
-    expect(bullets).toHaveLength(3)
+  it('shows a real screenshot image when the project has one', () => {
+    const withImage = { ...project, image: { src: '/projects/demo.png', alt: 'Demo App live site' } }
+    render(<ProjectCard project={withImage} />)
+    expect(screen.getByRole('img', { name: 'Demo App live site' })).toHaveAttribute('src', '/projects/demo.png')
   })
 
   it('puts the trade-offs on one short line', () => {

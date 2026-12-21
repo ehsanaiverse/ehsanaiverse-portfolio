@@ -17,7 +17,7 @@ export default function Navbar({ name, theme, onToggleTheme, links, active }) {
     <header onKeyDown={onKeyDown} className="sticky top-0 z-20 border-b border-line bg-page/85 backdrop-blur-md">
       <div className="shell flex h-[4.5rem] items-center gap-3">
         <a href="#hero" className="mr-auto flex items-center gap-2.5 font-heading text-lg font-semibold">
-          <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-lg bg-accent font-heading text-base font-bold text-accent-fg">E</span>{name}
+          <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-lg bg-accent font-heading text-base font-bold text-accent-fg">E</span><span className="hidden min-[480px]:inline">{name}</span>
         </a>
         <nav aria-label="Primary">
           <button
@@ -49,6 +49,7 @@ export default function Navbar({ name, theme, onToggleTheme, links, active }) {
             ))}
           </ul>
         </nav>
+        <a href="/resume.pdf" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-full bg-accent px-5 font-medium text-accent-fg transition hover:-translate-y-0.5">Resume</a>
         <ThemeToggle theme={theme} onToggle={onToggleTheme} />
       </div>
     </header>

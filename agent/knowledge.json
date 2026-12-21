@@ -4,7 +4,7 @@
     "brand": "ehsanaiverse",
     "headline": "I build AI agents that ship.",
     "sub": "Multi-agent systems, RAG pipelines and FastAPI backends.",
-    "about": "AI Engineer building multi-agent systems and RAG products with LangGraph, LangChain and FastAPI, deployed with CI and honest failure handling.",
+    "about": "I'm an AI engineer in Haripur, Pakistan, studying BS Artificial Intelligence at the University of Haripur while shipping products for real users and clients. My focus is the unglamorous part of agents: grounding them in real data, checking their output, and making failures honest instead of silent.",
     "education": "BS Artificial Intelligence, University of Haripur.",
     "availability": "Available for freelance and remote work.",
     "services": [
@@ -142,7 +142,7 @@
       "id": "dawacheck-rx",
       "name": "DawaCheck Rx",
       "kind": "hackathon-strip",
-      "summary": "A hackathon project built by a team of 3.",
+      "summary": "Prescription reader with medicine verification and Urdu dosage guidance.",
       "facts": [
         "Built at Haripur Builders Hack Day on 5 Dec 2026",
         "Team of 3"
