@@ -108,3 +108,9 @@ Last updated: 2026-12-21 (Phase 3: full site)
 - Skill click highlights matching projects in carousel (skillTags + aliases, clear chip, foundation-skill note)
 - Ctrl/Cmd+K terminal command palette (sections, ask eu-ai, resume, email/copy, GitHub/LinkedIn, CareerCopilot live) + navbar hint
 - [ ] Owner visual review on dev, then merge to main only when he calls it final
+
+## 14. Creativity round 2 (2026-12-22, dev)
+- Live GitHub stats strip under hero stats ($ github --stats: public repos/followers/following/since, public API, sessionStorage cache 1h, profile-link fallback, never fake numbers)
+- Contact brief builder: project-type chips + timeline/budget selects compose a structured $ project_brief into the mailto body; honest no-send copy unchanged
+- Chat easter eggs: $ sudo hire-ehsan (permission granted + hire actions), $ chai/coffee, $ secret; hinted in $ help under "hidden"
+- [ ] Owner visual review on dev, then merge to main only when he calls it final

@@ -170,11 +170,51 @@ const BUILDERS = {
           { label: '$ cgpa', text: 'education details' },
           { label: '$ hire', text: 'availability and services' },
           { label: '$ contact', text: 'email and socials' },
+          { label: 'hidden', text: 'try: $ sudo hire-ehsan' },
         ],
       },
       p('Anything else goes to the live agent.'),
     ],
     followUps: ['Projects', 'Skills', 'Hire Me'],
+  }),
+
+  // Easter eggs — exact commands only, normal routing untouched.
+  sudoHire: (d) => ({
+    blocks: [
+      {
+        type: 'lines',
+        items: [
+          { label: '[sudo]', text: 'permission granted — no password needed here' },
+          { label: '[ok]', text: 'loading availability… open_to_work' },
+          { label: '[ok]', text: 'services: AI agents, RAG assistants, FastAPI backends' },
+        ],
+      },
+      p(`Root access to Ehsan's calendar starts with one email: ${d.contact.email}. Pick a button below.`),
+    ],
+    followUps: ['Contact', 'Skills', 'Projects'],
+    actions: ['email', 'resume', 'projects'],
+  }),
+
+  chai: () => ({
+    blocks: [
+      p('Chai first, code second — that is the Haripur way. One cup in, the agents start behaving.'),
+      p('Back to business: want the projects, the skills, or the hire-me pitch?'),
+    ],
+    followUps: ['Projects', 'Skills', 'Hire Me'],
+  }),
+
+  secret: () => ({
+    blocks: [
+      p('You found the hidden drawer. Commands that do not show up in $ help:'),
+      {
+        type: 'lines',
+        items: [
+          { label: '$ sudo hire-ehsan', text: 'the fast lane' },
+          { label: '$ chai', text: 'fuel check (coffee works too)' },
+        ],
+      },
+    ],
+    followUps: ['Hire Me', 'Projects'],
   }),
 
   education: (d) => ({
@@ -214,6 +254,8 @@ const COMMANDS = {
   help: 'help', whoami: 'who', who: 'who', skills: 'skills', projects: 'projects',
   experience: 'experience', achievements: 'achievements', contact: 'contact',
   hire: 'hire', cgpa: 'education', education: 'education', rag: 'rag', agents: 'agentic',
+  'sudo hire-ehsan': 'sudoHire', 'sudo hire ehsan': 'sudoHire',
+  chai: 'chai', coffee: 'chai', secret: 'secret', 'easter egg': 'secret', 'easter eggs': 'secret',
 }
 
 export function matchKeywordTopic(text) {

@@ -52,4 +52,22 @@ describe('chatAnswers', () => {
     expect(buildChatAnswer('hire', portfolio).actions).toContain('resume')
     expect(buildChatAnswer('contact', portfolio).actions).toContain('copy')
   })
+
+  it('easter egg commands route exactly and stay tasteful', () => {
+    expect(matchKeywordTopic('sudo hire-ehsan')).toBe('sudoHire')
+    expect(matchKeywordTopic('$ sudo hire ehsan')).toBe('sudoHire')
+    expect(matchKeywordTopic('chai')).toBe('chai')
+    expect(matchKeywordTopic('coffee')).toBe('chai')
+    expect(matchKeywordTopic('secret')).toBe('secret')
+    expect(matchKeywordTopic('easter egg')).toBe('secret')
+    const sudo = buildChatAnswer('sudoHire', portfolio)
+    expect(text(sudo)).toContain('permission granted')
+    expect(sudo.actions).toEqual(['email', 'resume', 'projects'])
+    expect(text(buildChatAnswer('chai', portfolio))).toContain('Haripur')
+    expect(text(buildChatAnswer('secret', portfolio))).toContain('sudo hire-ehsan')
+    expect(text(buildChatAnswer('help', portfolio))).toContain('hidden')
+    // Normal routing unaffected: sentences still go to their topics/agent.
+    expect(matchKeywordTopic('I want to hire him for a project')).toBe('hire')
+    expect(matchKeywordTopic('Do you like coffee with projects?')).toBe('projects')
+  })
 })

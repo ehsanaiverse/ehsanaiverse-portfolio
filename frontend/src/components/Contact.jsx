@@ -6,17 +6,40 @@ import SectionHeader from './SectionHeader.jsx'
 const inputCls = 'w-full rounded-md border border-line bg-page/80 px-4 py-3 text-fg placeholder:text-muted/70 transition focus:border-accent focus:outline-none'
 const labelCls = 'mb-2 block text-sm font-semibold text-fg'
 
-export default function Contact({ profile, email }) {
-  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
-  const set = (key) => (e) => setForm({ ...form, [key]: e.target.value })
+export const PROJECT_TYPES = ['AI Agent', 'RAG Assistant', 'AI Automation', 'FastAPI Backend', 'Other']
+export const TIMELINES = ['ASAP', '2-4 weeks', '1-2 months', 'Flexible']
+export const BUDGETS = ['Prefer to discuss', 'Under $500', '$500-$1,500', '$1,500+']
 
-  // No form backend exists, so submit opens a prefilled email compose.
-  // Nothing is "sent" until the visitor sends it from their mail app.
+// No form backend exists, so submit opens a prefilled email compose.
+// The brief builder selections ride along as a structured $ project_brief
+// block. Nothing is "sent" until the visitor sends it from their mail app.
+export function buildMailtoHref(email, form) {
+  const subject = form.subject || (form.projectType ? `Project brief: ${form.projectType}` : 'Portfolio enquiry')
+  const brief = [
+    form.projectType && `- type: ${form.projectType}`,
+    form.timeline && `- timeline: ${form.timeline}`,
+    form.budget && `- budget: ${form.budget}`,
+  ].filter(Boolean)
+  const body = [
+    form.message,
+    ...(brief.length ? ['', '$ project_brief', ...brief] : []),
+    '',
+    `— ${form.name} (${form.email})`,
+  ].join('\n')
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}
+
+export default function Contact({ profile, email }) {
+  const [form, setForm] = useState({
+    name: '', email: '', subject: '', message: '',
+    projectType: '', timeline: '', budget: '',
+  })
+  const set = (key) => (e) => setForm({ ...form, [key]: e.target.value })
+  const pickType = (type) => setForm({ ...form, projectType: form.projectType === type ? '' : type })
+
   const onSubmit = (e) => {
     e.preventDefault()
-    const subject = encodeURIComponent(form.subject || 'Portfolio enquiry')
-    const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`)
-    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`
+    window.location.href = buildMailtoHref(email, form)
   }
 
   const tiles = [
@@ -65,6 +88,38 @@ export default function Contact({ profile, email }) {
                   <div>
                     <label htmlFor="contact-email" className={labelCls}>Email</label>
                     <input id="contact-email" type="email" required value={form.email} onChange={set('email')} placeholder="your.email@example.com" className={inputCls} />
+                  </div>
+                </div>
+                <fieldset>
+                  <legend className={labelCls}>Project type <span className="font-normal text-muted">(optional)</span></legend>
+                  <div className="flex flex-wrap gap-2">
+                    {PROJECT_TYPES.map((type) => {
+                      const selected = form.projectType === type
+                      return (
+                        <button key={type} type="button" aria-pressed={selected} onClick={() => pickType(type)}
+                          className={`min-h-10 rounded-md border px-3.5 font-mono text-sm transition focus:outline-none focus-visible:border-accent ${selected
+                            ? 'border-accent bg-accent font-semibold text-accent-fg'
+                            : 'border-line bg-page/80 text-muted hover:border-accent hover:text-accent'}`}>
+                          {type}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </fieldset>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="contact-timeline" className={labelCls}>Timeline <span className="font-normal text-muted">(optional)</span></label>
+                    <select id="contact-timeline" value={form.timeline} onChange={set('timeline')} className={inputCls}>
+                      <option value="">Select timeline</option>
+                      {TIMELINES.map((t) => <option key={t} value={t}>{t}</option>)}
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="contact-budget" className={labelCls}>Budget <span className="font-normal text-muted">(optional)</span></label>
+                    <select id="contact-budget" value={form.budget} onChange={set('budget')} className={inputCls}>
+                      <option value="">Select budget</option>
+                      {BUDGETS.map((b) => <option key={b} value={b}>{b}</option>)}
+                    </select>
                   </div>
                 </div>
                 <div>

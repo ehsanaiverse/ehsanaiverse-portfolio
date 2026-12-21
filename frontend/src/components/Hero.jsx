@@ -1,4 +1,5 @@
 import Icon from './Icon.jsx'
+import GitHubStats from './GitHubStats.jsx'
 import { useTypewriter } from '../hooks/useTypewriter.js'
 import { useCountUp } from '../hooks/useCountUp.js'
 
@@ -51,6 +52,7 @@ export default function Hero({ profile, stats, booted }) {
         <div className="mt-16 grid grid-cols-2 border-t border-line sm:grid-cols-4 sm:divide-x sm:divide-line">
           {stats.map((stat) => <Stat key={stat.label} stat={stat} />)}
         </div>
+        <GitHubStats />
       </div>
     </section>
   )
