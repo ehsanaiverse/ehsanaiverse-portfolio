@@ -82,3 +82,9 @@ Last updated: 2026-12-21 (Phase 3: full site)
 - [x] Real project cards with chips, buttons and one trade-offs line; compact Hackathon strip; tighter spacing
 - [x] Icon-only footer; stray link underline space fixed
 - [ ] Hugging Face link removed: add it back when the correct URL is confirmed
+
+## 10. Terminal redesign (2026-12-22, dev)
+- [x] Reference-structure replication: preloader, typewriter hero + count-up stats, [01]-[07] sections, coverflow carousel, timeline, contact mailto form, social rail, terminal chat widget
+- [x] Dark only, no theme toggle; Gray/Silver/Yellow kept; phone-free resume.pdf linked
+- [x] Auto-Poster fully private on page (no link/screenshot); frontend 104 tests + lint + build green; agent 155 tests green
+- [ ] Owner visual review on dev, then merge to main only when he calls it final

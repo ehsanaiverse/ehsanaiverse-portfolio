@@ -18,7 +18,18 @@
       "Human approval gates",
       "Rate limits",
       "Honest fallbacks"
-    ]
+    ],
+    "roles": [
+      "Agentic AI Engineer",
+      "RAG Systems Builder",
+      "Multi-Agent Workflows",
+      "LLM Applications"
+    ],
+    "location": "Haripur, Pakistan",
+    "cgpa": 3.78,
+    "semester": "6th Semester",
+    "tagline": "AI agents, RAG pipelines and FastAPI backends — built to ship, checked to be honest.",
+    "comment": "Multi-agent systems, RAG pipelines and FastAPI backends for real users and clients — grounded in real data, with deterministic checks and honest fallbacks when models fail."
   },
   "contact": {
     "email": "ehsanullah.contact@gmail.com"
@@ -70,7 +81,10 @@
       "PostgreSQL",
       "Docker",
       "GitHub Actions",
-      "Git"
+      "Git",
+      "Prompt Engineering",
+      "TypeScript",
+      "Render"
     ],
     "supporting": [
       "Google ADK",
@@ -115,7 +129,7 @@
       "id": "social-media-auto-poster",
       "name": "Social Media Auto-Poster",
       "kind": "case-study",
-      "summary": "Local-first client tool. No public demo by design.",
+      "summary": "Local-first publishing system built for a client: folder-driven posts, scheduling and AI caption help, with preview-before-publish safety. Private by design — no public demo or code.",
       "facts": [
         "Real publishing to LinkedIn and Instagram",
         "Publishing to X is test-only",
@@ -141,7 +155,7 @@
     {
       "id": "dawacheck-rx",
       "name": "DawaCheck Rx",
-      "kind": "hackathon-strip",
+      "kind": "featured",
       "summary": "Prescription reader with medicine verification and Urdu dosage guidance.",
       "facts": [
         "Built at Haripur Builders Hack Day on 5 Dec 2026",

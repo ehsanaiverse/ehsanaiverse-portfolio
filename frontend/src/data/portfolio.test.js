@@ -27,10 +27,11 @@ describe('work projects', () => {
     })
   })
 
-  it('links Auto-Poster to GitHub only, with no public demo', () => {
+  it('keeps Auto-Poster fully private: no public links, no image', () => {
     const poster = byName('Social Media Auto-Poster')
-    expect(hrefs(poster)).toEqual({ GitHub: 'https://github.com/ehsanaiverse/social-media-auto-poster' })
-    expect(poster.summary).toBe('Local-first client tool. No public demo by design.')
+    expect(poster.links).toEqual([])
+    expect(poster.image).toBeUndefined()
+    expect(poster.summary).toMatch(/Private by design/)
   })
 
   it('links Blood-Coord to its live site and repo', () => {
@@ -60,10 +61,9 @@ describe('work projects', () => {
     }
   })
 
-  it('never ships an empty card: summary and at least one https link each', () => {
+  it('never ships an empty card: summary each, https links where public', () => {
     for (const p of projects) {
       expect(p.summary.trim().length, p.name).toBeGreaterThan(0)
-      expect(p.links.length, p.name).toBeGreaterThan(0)
       for (const l of p.links) expect(l.href, p.name).toMatch(/^https:\/\//)
     }
   })
@@ -101,9 +101,9 @@ describe('card copy', () => {
   })
 })
 
-describe('hackathon strip', () => {
+describe('hackathon project', () => {
   it('is DawaCheck Rx with its repo and the event line', () => {
-    const strip = projects.filter((p) => p.kind === 'hackathon-strip')
+    const strip = projects.filter((p) => p.id === 'dawacheck-rx')
     expect(strip.map((p) => p.name)).toEqual(['DawaCheck Rx'])
     expect(strip[0].status).toBe('launch')
     expect(hrefs(strip[0])).toEqual({ GitHub: 'https://github.com/ehsanaiverse/dawacheck-rx' })

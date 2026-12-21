@@ -1,80 +1,55 @@
-const BTN = 'inline-flex min-h-12 items-center gap-2 rounded-full px-6 font-medium transition hover:-translate-y-0.5'
+import Icon from './Icon.jsx'
+import { useTypewriter } from '../hooks/useTypewriter.js'
+import { useCountUp } from '../hooks/useCountUp.js'
 
-function FlowVisual() {
-  const nodes = [
-    { x: 60, y: 150, label: 'Orchestrator', sub: 'plans the run' },
-    { x: 300, y: 60, label: 'RAG', sub: 'retrieves facts' },
-    { x: 300, y: 150, label: 'Tools', sub: 'calls APIs' },
-    { x: 300, y: 240, label: 'Memory', sub: 'keeps context' },
-    { x: 520, y: 150, label: 'Evaluator', sub: 'checks output' },
-  ]
+function Stat({ stat }) {
+  const { ref, display } = useCountUp(stat.value, { decimals: stat.decimals ?? 0 })
   return (
-    <svg viewBox="0 0 640 300" role="img" aria-label="Diagram of an agent workflow: an orchestrator routes work to retrieval, tools and memory, then an evaluator checks the output" className="h-auto w-full">
-      {[60, 150, 240].map((y) => (
-        <path key={y} d={`M166 150 C 215 150, 215 ${y}, 244 ${y}`} fill="none" stroke="var(--c-edge)" strokeWidth="1.5" className="flow-line" />
-      ))}
-      {[60, 150, 240].map((y) => (
-        <path key={y} d={`M356 ${y} C 405 ${y}, 425 150, 464 150`} fill="none" stroke="var(--c-edge)" strokeWidth="1.5" className="flow-line" />
-      ))}
-      {nodes.map((n, i) => (
-        <g key={n.label}>
-          <rect x={n.x - 56} y={n.y - 30} width="112" height="60" rx="12" fill="var(--c-surface)" stroke={i === 0 || i === 4 ? 'var(--c-accent)' : 'var(--c-edge)'} strokeWidth="1.5" />
-          <circle cx={n.x - 32} cy={n.y - 12} r="4" fill="var(--c-accent)" className="node-pulse" style={{ animationDelay: `${i * 0.45}s` }} />
-          <text x={n.x - 22} y={n.y - 7} fontSize="13" fontWeight="600" fill="var(--c-fg)" fontFamily="Inter Tight Variable, sans-serif">{n.label}</text>
-          <text x={n.x - 32} y={n.y + 16} fontSize="10.5" fill="var(--c-muted)" fontFamily="JetBrains Mono Variable, monospace">{n.sub}</text>
-        </g>
-      ))}
-    </svg>
+    <div ref={ref} className="px-4 py-6 text-center">
+      <p className="font-mono text-3xl font-bold text-fg sm:text-4xl">
+        {display}<span className="text-accent">{stat.suffix}</span>
+      </p>
+      <p className="mt-1.5 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-muted">{stat.label}</p>
+    </div>
   )
 }
 
-import SocialIcon from './SocialIcon.jsx'
-import ExternalLink from './ExternalLink.jsx'
-
-export default function Hero({ profile, socials = [], onAsk }) {
-  const [before, after] = profile.headline.split('ship')
+export default function Hero({ profile, stats, booted }) {
+  const role = useTypewriter(profile.roles)
+  const anim = (n) => (booted ? `hero-in hero-in-${n}` : 'opacity-0')
   return (
-    <section id="hero" aria-labelledby="hero-title" className="relative overflow-hidden">
-      <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full border-[3rem] border-line opacity-40" />
-      <div className="shell relative pb-16 pt-14 sm:pt-20 lg:pb-24 lg:pt-28">
-        <div className="grid items-center gap-14 lg:grid-cols-[1.15fr_1fr]">
-          <div>
-            <div className="hero-in mb-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <p className="font-heading text-xl font-semibold">{profile.name}</p>
-              <p aria-hidden="true" className="hidden h-5 w-px bg-edge sm:block" />
-              <p className="font-mono text-sm uppercase tracking-[0.18em] text-muted">Agents · RAG · Automation</p>
-              <ul aria-label="Social links" className="flex items-center gap-1.5">
-                {socials.filter((s) => s.url && !s.footerOnly).map((s) => (
-                  <li key={s.platform}>
-                    <ExternalLink href={s.url} className="grid h-10 w-10 place-items-center rounded-full border border-line transition hover:-translate-y-0.5 hover:border-fg">
-                      <SocialIcon platform={s.platform} size={17} />
-                      <span className="sr-only">{s.platform}</span>
-                    </ExternalLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <p className="hero-in mb-6 inline-flex items-center gap-2.5 rounded-full border border-edge px-4 py-1.5 font-mono text-sm text-muted">
-              <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-accent motion-safe:animate-pulse" />
-              {profile.availability}
-            </p>
-            <h1 id="hero-title" className="hero-in hero-in-1 max-w-[14ch] text-balance font-heading text-6xl font-semibold leading-[1.02] tracking-[-0.02em] sm:text-7xl xl:text-8xl">
-              {before}<span className="bg-accent px-2 text-accent-fg">ship</span>{after}
-            </h1>
-            <p className="hero-in hero-in-2 mt-7 max-w-[58ch] text-xl text-muted"><span>{profile.sub}</span> Ask my agent anything about my work — it answers from my project notes, with the trace to prove it.</p>
-            <div className="hero-in hero-in-3 mt-9 flex flex-wrap gap-3">
-              <button type="button" onClick={onAsk} className={`${BTN} bg-accent text-accent-fg shadow-lg hover:brightness-95`}>
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
-                Ask my agent
-              </button>
-              <a href="#work" className={`${BTN} border border-edge hover:bg-surface`}>View work</a>
-              <a href="/resume.pdf" target="_blank" rel="noreferrer" className={`${BTN} border border-edge hover:bg-surface`}>Resume</a>
-            </div>
-          </div>
-          <div className="hero-in hero-in-2 rounded-3xl border border-edge bg-surface p-6 shadow-xl sm:p-8">
-            <p className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-muted">How my agents run</p>
-            <FlowVisual />
-          </div>
+    <section id="home" className="relative overflow-hidden pt-36 pb-20 sm:pt-44">
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-[30rem] w-[60rem] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
+        style={{ background: 'radial-gradient(closest-side, rgb(255 201 60 / 0.35), transparent)' }} />
+      <div className="shell relative mx-auto max-w-[56rem] text-center">
+        <p className={`${anim(1)} inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/80 px-4 py-2 font-mono text-xs text-fg sm:text-sm`}>
+          <span className="pulse-dot inline-block h-2.5 w-2.5 rounded-full bg-live" aria-hidden="true" />
+          $status: open_to_work
+        </p>
+        <p className={`${anim(2)} mt-8 font-mono text-sm text-muted`}>
+          <span className="text-accent">$</span> whoami
+        </p>
+        <h1 className={`${anim(3)} mt-3 font-heading text-5xl font-bold leading-[1.05] tracking-tight text-fg sm:text-7xl`}>
+          {profile.name}
+        </h1>
+        <p className={`${anim(4)} mt-5 min-h-[2.2rem] font-mono text-xl text-accent sm:text-2xl`} aria-label={profile.roles[0]}>
+          <span aria-hidden="true"><span className="text-muted">$</span> {role}<span className="blink ml-1 inline-block h-5 w-2.5 translate-y-0.5 bg-accent" /></span>
+        </p>
+        <p className={`${anim(5)} mx-auto mt-5 max-w-2xl font-mono text-sm leading-relaxed text-muted sm:text-base`}>
+          <span className="text-accent">#</span> {profile.comment}
+        </p>
+        <div className={`${anim(6)} mt-9 flex flex-wrap items-center justify-center gap-4`}>
+          <a href="#projects" className="group inline-flex min-h-12 items-center gap-2.5 rounded-xl bg-accent px-7 font-mono font-semibold text-accent-fg transition hover:brightness-110">
+            View My Work
+            <Icon name="arrow" size={18} className="transition-transform group-hover:translate-x-1" />
+          </a>
+          <a href="https://raw.githubusercontent.com/ehsanaiverse/ehsanaiverse/main/Ehsan_Ullah_Resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2.5 rounded-xl border border-edge bg-surface/60 px-7 font-mono font-semibold text-fg transition hover:border-accent hover:text-accent">
+            <Icon name="download" size={18} />
+            Download Resume
+          </a>
+        </div>
+        <div className="mt-16 grid grid-cols-2 border-t border-line sm:grid-cols-4 sm:divide-x sm:divide-line">
+          {stats.map((stat) => <Stat key={stat.label} stat={stat} />)}
         </div>
       </div>
     </section>

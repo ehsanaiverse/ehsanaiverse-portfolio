@@ -20,6 +20,18 @@ const PATHS = {
       <path d="M17.5 6.5h.01" />
     </>
   ),
+  'Hugging Face': (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8.5 10h.01M15.5 10h.01M8 15c1.2 1.4 2.6 2 4 2s2.8-.6 4-2" />
+    </>
+  ),
+  Email: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3 7 9 6 9-6" />
+    </>
+  ),
   Facebook: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />,
   Discord: <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />,
 }

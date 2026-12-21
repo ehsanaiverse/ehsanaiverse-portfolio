@@ -98,3 +98,10 @@ Static site `ehsanullah` in `render.yaml`: `rootDir: frontend`, build `npm ci &&
 
 ## Dev dependencies
 ESLint is pinned to v9 because `eslint-plugin-react` does not support v10 yet. Framer Motion is not used and not installed; the UI needs only CSS (`motion-safe:` and the global reduced-motion rule).
+
+## Terminal redesign (2026-12-22, dev only)
+- Owner-approved replication of a reference portfolio's layout/motion system with Ehsan's own content; colors stay Gray/Silver/Yellow. This supersedes the two-column hero, light theme and typing ban above: dark only (no theme toggle), boot preloader, typewriter role line, count-up stats, [01]-[07] numbered mono sections (Expertise, About + roadmap + CGPA card, Skills checklist cards, 3D coverflow projects carousel, alternating experience timeline, Achievements, Contact panel), left social rail, terminal chat widget on the existing /api/ask agent.
+- Contact form has no backend: submit opens a prefilled mailto compose; never claim a message was sent.
+- Social Media Auto-Poster is now fully private on the page: no GitHub link, no screenshot (client project). DawaCheck Rx is a featured carousel card, not a strip.
+- Download Resume links the phone-free public resume in the profile repo (verified identical, no phone number). The local `frontend/public/resume.pdf` copy is the same file; the connector cannot push binaries, so the remote copy may lag. Never publish a resume version containing a phone number.
+- ENGINE X / Hamraaz / MediBot / AgriSwarm / UOH / ML series exclusions unchanged and still test-guarded.

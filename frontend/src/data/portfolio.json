@@ -18,7 +18,18 @@
       "Human approval gates",
       "Rate limits",
       "Honest fallbacks"
-    ]
+    ],
+    "roles": [
+      "Agentic AI Engineer",
+      "RAG Systems Builder",
+      "Multi-Agent Workflows",
+      "LLM Applications"
+    ],
+    "location": "Haripur, Pakistan",
+    "cgpa": 3.78,
+    "semester": "6th Semester",
+    "tagline": "AI agents, RAG pipelines and FastAPI backends — built to ship, checked to be honest.",
+    "comment": "Multi-agent systems, RAG pipelines and FastAPI backends for real users and clients — grounded in real data, with deterministic checks and honest fallbacks when models fail."
   },
   "contact": {
     "email": "ehsanullah.contact@gmail.com"
@@ -70,7 +81,10 @@
       "PostgreSQL",
       "Docker",
       "GitHub Actions",
-      "Git"
+      "Git",
+      "Prompt Engineering",
+      "TypeScript",
+      "Render"
     ],
     "supporting": [
       "Google ADK",
@@ -122,14 +136,17 @@
       "image": {
         "src": "https://raw.githubusercontent.com/ehsanaiverse/CareerCopilot_AI/main/docs/screenshots/jobs.png",
         "alt": "CareerCopilot AI jobs screen: AI-matched job search"
-      }
+      },
+      "category": "Multi-Agent Systems",
+      "stack": "LangGraph · FastAPI",
+      "website": "careercopilot-ai-1kc3.onrender.com"
     },
     {
       "id": "social-media-auto-poster",
       "name": "Social Media Auto-Poster",
       "status": "launch",
       "kind": "case-study",
-      "summary": "Local-first client tool. No public demo by design.",
+      "summary": "Local-first publishing system built for a client: folder-driven posts, scheduling and AI caption help, with preview-before-publish safety. Private by design — no public demo or code.",
       "facts": [
         "Real publishing to LinkedIn and Instagram",
         "Publishing to X is test-only",
@@ -139,21 +156,15 @@
         "Stack: LangGraph, SQLite"
       ],
       "gaps": [],
-      "links": [
-        {
-          "label": "GitHub",
-          "href": "https://github.com/ehsanaiverse/social-media-auto-poster"
-        }
-      ],
+      "links": [],
       "caseStudy": {
         "problem": "A client needed posts published to LinkedIn and Instagram without handing credentials to a hosted tool or risking duplicate posts after a crash.",
         "built": "A local-first LangGraph pipeline with SQLite checkpoints: folder-driven posts, scheduling, AI caption help, and simulated-by-default runs before anything goes live.",
         "outcome": "In real local use for the client, publishing for real to LinkedIn and Instagram. X stays test-only."
       },
-      "image": {
-        "src": "https://raw.githubusercontent.com/ehsanaiverse/social-media-auto-poster/main/docs/screenshots/dashboard-home.png",
-        "alt": "Social Media Auto-Poster dashboard: One post. Every platform."
-      }
+      "category": "AI Automation",
+      "stack": "LangGraph · SQLite",
+      "website": "Private client project"
     },
     {
       "id": "blood-coord",
@@ -181,13 +192,16 @@
         "problem": "Finding a compatible blood donor fast is hard, and sharing phone numbers publicly to do it is a privacy risk.",
         "built": "Donor-requester matching by blood group and donation cooldown, with in-app chat so phone numbers stay private. FastAPI, React, TypeScript and PostgreSQL.",
         "outcome": "Live on Render as a working prototype. I contribute to Mouzan Raza's project rather than owning it."
-      }
+      },
+      "category": "Full-Stack Platform",
+      "stack": "FastAPI · React",
+      "website": "blood-coord.onrender.com"
     },
     {
       "id": "dawacheck-rx",
       "name": "DawaCheck Rx",
       "status": "launch",
-      "kind": "hackathon-strip",
+      "kind": "featured",
       "summary": "Prescription reader with medicine verification and Urdu dosage guidance.",
       "facts": [
         "Built at Haripur Builders Hack Day on 5 Dec 2026",
@@ -204,7 +218,10 @@
       "image": {
         "src": "https://raw.githubusercontent.com/ehsanaiverse/dawacheck-rx/main/docs/visual_workflows/01_complete_system_workflow.png",
         "alt": "DawaCheck Rx complete system workflow diagram"
-      }
+      },
+      "category": "Hackathon Build",
+      "stack": "Gemini · DRAP checks",
+      "website": "Haripur Builders Hack Day"
     }
   ],
   "suggestedQuestions": [
@@ -234,6 +251,210 @@
       "when": "2024-2028",
       "title": "BS Artificial Intelligence, University of Haripur",
       "text": "Studying AI while shipping production projects: agent workflows, retrieval systems and automation tools."
+    }
+  ],
+  "stats": [
+    {
+      "value": 3,
+      "suffix": "",
+      "label": "Professional Roles"
+    },
+    {
+      "value": 4,
+      "suffix": "",
+      "label": "Featured Projects"
+    },
+    {
+      "value": 3.78,
+      "suffix": "",
+      "label": "Current CGPA",
+      "decimals": 2
+    },
+    {
+      "value": 6,
+      "suffix": "th",
+      "label": "BS AI Semester"
+    }
+  ],
+  "expertise": [
+    {
+      "title": "LLM Applications",
+      "icon": "bot",
+      "text": "Prompt and context engineering, structured outputs and tool calling, wired into backends that validate what the model returns."
+    },
+    {
+      "title": "RAG Systems",
+      "icon": "search",
+      "text": "Retrieval over real documents with embeddings and semantic search, so answers stay grounded in source data instead of guesses."
+    },
+    {
+      "title": "Multi-Agent Systems",
+      "icon": "network",
+      "text": "LangGraph workflows where specialized nodes split planning, retrieval and checking, with human approval gates where it matters."
+    }
+  ],
+  "roadmap": [
+    {
+      "title": "Python & APIs",
+      "text": "FastAPI backends, REST and streaming"
+    },
+    {
+      "title": "ML Foundations",
+      "text": "Core ML, DL and NLP fundamentals"
+    },
+    {
+      "title": "LLM Applications",
+      "text": "Prompting, tools, structured outputs"
+    },
+    {
+      "title": "RAG Systems",
+      "text": "Embeddings, retrieval, grounding"
+    },
+    {
+      "title": "Agentic AI",
+      "text": "Multi-agent workflows with LangGraph"
+    },
+    {
+      "title": "Production",
+      "text": "Docker, CI-gated deploys on Render"
+    }
+  ],
+  "skillGroups": [
+    {
+      "title": "LLM & GenAI",
+      "icon": "bot",
+      "text": "The core of everything I build: LLM features that are grounded, structured and checked.",
+      "skills": [
+        "Prompt Engineering",
+        "RAG",
+        "Tool Calling",
+        "Structured Outputs"
+      ]
+    },
+    {
+      "title": "Agents & Retrieval",
+      "icon": "network",
+      "text": "Stateful agent workflows with retrieval underneath, orchestrated node by node.",
+      "skills": [
+        "LangGraph",
+        "LangChain",
+        "Google ADK",
+        "FAISS",
+        "Chroma"
+      ]
+    },
+    {
+      "title": "Backend",
+      "icon": "server",
+      "text": "Production-oriented Python APIs with streaming responses and a real database behind them.",
+      "skills": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "REST APIs",
+        "SSE Streaming"
+      ]
+    },
+    {
+      "title": "Frontend & Tools",
+      "icon": "code",
+      "text": "Interfaces and tooling that make the AI usable, from dashboards to data work.",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Git",
+        "GitHub",
+        "Pandas",
+        "NumPy"
+      ]
+    },
+    {
+      "title": "Cloud & DevOps",
+      "icon": "cloud",
+      "text": "Containerized services with CI checks before anything reaches production.",
+      "skills": [
+        "Docker",
+        "GitHub Actions",
+        "Render",
+        "CI/CD"
+      ]
+    },
+    {
+      "title": "Foundations",
+      "icon": "layers",
+      "text": "The base layer under the agent work, kept honest at foundation level.",
+      "skills": [
+        "ML Basics",
+        "DL Basics",
+        "NLP Basics",
+        "Transformers",
+        "Hugging Face"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "dates": "May 2025 – Present",
+      "role": "AI Automation Engineer",
+      "company": "Freelancing · Remote",
+      "bullets": [
+        "Building multi-agent systems and RAG pipelines for clients, from requirements to deployed FastAPI backends.",
+        "Deterministic checks and human approval gates around LLM output, so failures stay visible instead of silent."
+      ],
+      "tags": [
+        "LangGraph",
+        "RAG",
+        "FastAPI",
+        "Python",
+        "Docker"
+      ]
+    },
+    {
+      "dates": "Dec 2025 – Aug 2026",
+      "role": "Artificial Intelligence Intern",
+      "company": "Revnix · Haripur",
+      "bullets": [
+        "Built AI backends and LLM-powered features for real-world products, working across the stack in a fast-paced on-site team."
+      ],
+      "tags": [
+        "Python",
+        "FastAPI",
+        "LangChain",
+        "LangGraph",
+        "RAG",
+        "PostgreSQL",
+        "Docker",
+        "REST APIs"
+      ]
+    },
+    {
+      "dates": "May – Jun 2026",
+      "role": "AI Intern",
+      "company": "CodeAlpha · Remote",
+      "bullets": [
+        "Built agentic AI workflows and LLM backends during a remote internship."
+      ],
+      "tags": [
+        "Python",
+        "LangGraph",
+        "LLMs",
+        "FastAPI",
+        "PostgreSQL"
+      ]
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Haripur Builders Hack Day",
+      "placement": "DawaCheck Rx — built in one day",
+      "org": "Team of 3 · 5 Dec 2026",
+      "text": "Built a prescription reader with medicine verification and Urdu dosage guidance during the hack day, as part of a three-person team."
+    },
+    {
+      "title": "BS Artificial Intelligence",
+      "placement": "CGPA 3.78 / 4.00",
+      "org": "University of Haripur · 6th Semester",
+      "text": "Studying AI while shipping production projects — agent workflows, retrieval systems and automation tools alongside the degree."
     }
   ]
 }

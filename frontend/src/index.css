@@ -1,44 +1,32 @@
 @import 'tailwindcss';
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 /*
-  Colour tokens. Brand palette: gray #2B2D31, silver #D9DADC, yellow #FFC93C.
-  Yellow is the only accent. On light backgrounds it fails contrast as text or
-  as a thin graphic, so there it is used only as a fill with gray text; links,
-  focus rings and marks switch to gray. Ratios are asserted in styles.test.js.
+  Terminal portfolio theme. Brand palette: gray #2B2D31 (surfaces),
+  silver #D9DADC (text), yellow #FFC93C (the only accent). Dark only —
+  the reference structure has no theme toggle. Green is reserved for
+  live/availability signals. Contrast asserted in styles.test.js.
 */
 :root {
-  --c-bg: #F4F4F5;
-  --c-surface: #FFFFFF;
-  --c-fg: #2B2D31;
-  --c-muted: #585B62;
-  --c-line: #DEDFE2;
-  --c-edge: #797C84;
-  --c-accent: #FFC93C;
-  --c-accent-fg: #2B2D31;
-  --c-link: #2B2D31;
-  --c-focus: #2B2D31;
-  --c-mark: #2B2D31;
-}
-
-.dark {
-  --c-bg: #2B2D31;
-  --c-surface: #34373C;
-  --c-fg: #D9DADC;
-  --c-muted: #A7AAB0;
-  --c-line: #404349;
-  --c-edge: #7C8088;
-  --c-accent: #FFC93C;
-  --c-accent-fg: #2B2D31;
-  --c-link: #FFC93C;
-  --c-focus: #FFC93C;
-  --c-mark: #FFC93C;
+  --c-bg: #1f2124;
+  --c-surface: #2b2d31;
+  --c-raised: #34373c;
+  --c-fg: #d9dadc;
+  --c-muted: #b4b7bc;
+  --c-line: #3d4046;
+  --c-edge: #83868e;
+  --c-accent: #ffc93c;
+  --c-accent-fg: #2b2d31;
+  --c-link: #ffc93c;
+  --c-focus: #ffc93c;
+  --c-mark: #ffc93c;
+  --c-live: #4ade80;
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-page: var(--c-bg);
   --color-surface: var(--c-surface);
+  --color-raised: var(--c-raised);
   --color-fg: var(--c-fg);
   --color-muted: var(--c-muted);
   --color-line: var(--c-line);
@@ -48,41 +36,34 @@
   --color-link: var(--c-link);
   --color-focus: var(--c-focus);
   --color-mark: var(--c-mark);
+  --color-live: var(--c-live);
 
-  --font-heading: 'Inter Tight Variable', 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
   --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
 }
 
 @layer base {
   html {
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
     background-color: var(--c-bg);
     color: var(--c-fg);
     -webkit-text-size-adjust: 100%;
   }
-
   body {
     font-family: var(--font-sans);
     line-height: 1.6;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    background-image: radial-gradient(circle, rgb(217 218 220 / 0.05) 1px, transparent 1px);
+    background-size: 26px 26px;
   }
-
-  :focus-visible {
-    outline: 2px solid var(--c-focus);
-    outline-offset: 3px;
-  }
-
+  :focus-visible { outline: 2px solid var(--c-focus); outline-offset: 3px; }
   @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
   }
-
   @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
@@ -92,24 +73,45 @@
 }
 
 @layer components {
-  .shell { @apply mx-auto w-full max-w-[88rem] px-5 sm:px-8 lg:px-12; }
-  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+  .shell { @apply mx-auto w-full max-w-[80rem] px-5 sm:px-8; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1); }
   .reveal.is-in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
-  .hero-in { animation: rise .8s cubic-bezier(.22,1,.36,1) both; }
-  .hero-in-1 { animation-delay: .08s } .hero-in-2 { animation-delay: .18s } .hero-in-3 { animation-delay: .3s } .hero-in-4 { animation-delay: .42s }
-  @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
-  .flow-line { stroke-dasharray: 5 7; animation: dash 1.6s linear infinite; }
-  @keyframes dash { to { stroke-dashoffset: -24; } }
-  .node-pulse { animation: nodePulse 2.6s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
-  @keyframes nodePulse { 0%,100% { opacity: .55 } 50% { opacity: 1 } }
-  .chat-pop { animation: chatPop .38s cubic-bezier(.22,1.2,.36,1) both; transform-origin: bottom right; }
-  @keyframes chatPop { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
-  .fab-in { animation: fabIn .5s cubic-bezier(.22,1.2,.36,1) both; }
-  @keyframes fabIn { from { opacity: 0; transform: translateY(16px) scale(.8); } to { opacity: 1; transform: none; } }
-  .card-lift { transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .35s, box-shadow .35s; }
-  .card-lift:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgb(0 0 0 / .18); }
+  .hero-in { animation: rise .55s cubic-bezier(.22,1,.36,1) both; }
+  .hero-in-1 { animation-delay: .08s } .hero-in-2 { animation-delay: .16s }
+  .hero-in-3 { animation-delay: .24s } .hero-in-4 { animation-delay: .32s }
+  .hero-in-5 { animation-delay: .4s } .hero-in-6 { animation-delay: .48s }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  .term-card {
+    position: relative; overflow: hidden;
+    transition: border-color .3s, box-shadow .3s, transform .3s;
+  }
+  .term-card::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    background: radial-gradient(420px circle at 50% 0%, rgb(255 201 60 / 0.09), transparent 65%);
+    transition: opacity .3s;
+  }
+  .term-card:hover { border-color: rgb(255 201 60 / 0.55); box-shadow: 0 0 0 1px rgb(255 201 60 / 0.15), 0 18px 40px rgb(0 0 0 / 0.35); }
+  .term-card:hover::before { opacity: 1; }
+  .ghost-num {
+    position: absolute; top: .35rem; right: .9rem; pointer-events: none;
+    font-family: var(--font-mono); font-weight: 700; font-size: 3.4rem; line-height: 1;
+    color: rgb(217 218 220 / 0.06);
+  }
+  .blink { animation: blink 1.05s steps(1) infinite; }
+  @keyframes blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+  .pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
+  @keyframes pulseDot { 0%, 100% { box-shadow: 0 0 0 0 rgb(74 222 128 / 0.45); } 50% { box-shadow: 0 0 0 6px rgb(74 222 128 / 0); } }
+  .boot-out { animation: bootOut .45s ease both; }
+  @keyframes bootOut { to { opacity: 0; visibility: hidden; } }
+  .chat-pop { animation: chatPop .35s cubic-bezier(.22,1.2,.36,1) both; transform-origin: bottom right; }
+  @keyframes chatPop { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
+  .fab-in { animation: fabIn .45s cubic-bezier(.22,1.2,.36,1) both; }
+  @keyframes fabIn { from { opacity: 0; transform: translateY(14px) scale(.85); } to { opacity: 1; transform: none; } }
   .link-slide { position: relative; }
-  .link-slide::after { content: ""; position: absolute; left: 0; bottom: -3px; height: 2px; width: 100%; background: var(--c-mark); transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.22,1,.36,1); }
+  .link-slide::after { content: ""; position: absolute; left: 0; bottom: -4px; height: 2px; width: 100%; background: var(--c-accent); transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.22,1,.36,1); }
   .link-slide:hover::after, .link-slide[aria-current="true"]::after { transform: scaleX(1); }
+  .img-fade { mask-image: linear-gradient(to bottom, black 72%, transparent 100%); }
+  .coverflow-card { transition: transform .7s cubic-bezier(.22,1,.36,1), opacity .7s; will-change: transform, opacity; }
+  @media (prefers-reduced-motion: reduce) { .coverflow-card { transition: none; } }
 }
