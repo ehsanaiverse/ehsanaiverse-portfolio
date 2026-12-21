@@ -7,7 +7,7 @@ const profile = {
   sub: 'Multi-agent systems, RAG pipelines and FastAPI backends.',
   availability: 'Available for freelance and remote work.',
 }
-const renderHero = (children) => render(<Hero profile={profile} email="me@example.com">{children}</Hero>)
+const renderHero = () => render(<Hero profile={profile} email="me@example.com" onAsk={() => {}} />)
 
 describe('Hero', () => {
   it('has the h1 heading', () => {
@@ -32,12 +32,14 @@ describe('Hero', () => {
     expect(screen.getByRole('heading', { level: 1 })).not.toHaveClass('tracking-tight')
   })
 
-  it('puts the children (the agent card) in a second column from 1024px', () => {
-    renderHero(<p>chat goes here</p>)
+  it('is a full-width two-column hero with an agent workflow visual, no chat box', () => {
+    renderHero()
     const section = screen.getByRole('region', { name: profile.headline })
     expect(section).toHaveAttribute('id', 'hero')
-    expect(section.firstElementChild).toHaveClass('lg:grid', 'lg:grid-cols-2')
-    expect(within(section).getByText('chat goes here')).toBeInTheDocument()
+    expect(section.querySelector('.shell')).not.toBeNull()
+    expect(within(section).getByRole('img', { name: /agent workflow/i })).toBeInTheDocument()
+    expect(within(section).queryByLabelText('Your question')).not.toBeInTheDocument()
+    expect(within(section).getByRole('button', { name: 'Ask my agent' })).toBeInTheDocument()
   })
 
   it('no longer carries the agent status line itself', () => {

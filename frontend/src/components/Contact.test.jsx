@@ -20,15 +20,15 @@ describe('Contact', () => {
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
   })
 
-  it('links GitHub, LinkedIn, Instagram and Discord in a new tab, and not Hugging Face', () => {
+  it('links GitHub, LinkedIn, Instagram, Hugging Face and Discord in a new tab', () => {
     renderContact()
     const expected = {
       GitHub: 'https://github.com/ehsanaiverse',
       LinkedIn: 'https://www.linkedin.com/in/ehsanaiverse',
       Instagram: 'https://www.instagram.com/ehsanaiverse',
+      'Hugging Face': 'https://huggingface.co/ehsanaiverse',
       Discord: 'https://discord.com/users/1450082729881505824',
     }
-    expect(screen.queryByRole('link', { name: /hugging face/i })).not.toBeInTheDocument()
     for (const [platform, href] of Object.entries(expected)) {
       const link = screen.getByRole('link', { name: new RegExp(`^${platform}\\s?\\(opens in new tab\\)$`) })
       expect(link).toHaveAttribute('href', href)

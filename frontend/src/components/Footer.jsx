@@ -6,7 +6,7 @@ export default function Footer({ name, socials }) {
   const linked = socials.filter((s) => s.url)
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-5 text-sm text-muted">
+      <div className="shell flex items-center justify-between gap-4 py-6 text-sm text-muted">
         <p>
           © {new Date().getFullYear()} {name}
         </p>

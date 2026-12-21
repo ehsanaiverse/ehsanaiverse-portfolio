@@ -32,29 +32,33 @@ describe('App shell', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
   })
 
-  it('warms the agent on load and shows waking, then online', async () => {
+  it('warms the agent on load; chat panel shows waking, then online', async () => {
+    const user = userEvent.setup()
     render(<App />)
     expect(fetch.mock.calls[0][0]).toMatch(/\/api\/health$/)
+    await user.click(screen.getByRole('button', { name: 'Open chat assistant' }))
     expect(screen.getByRole('status')).toHaveTextContent(/waking up/i)
-
     resolveHealth()
     expect(await screen.findByText(/agent is online/i)).toBeInTheDocument()
   })
 
-  it('shows the agreed availability copy and the ask box, with one status line', () => {
+  it('shows the agreed availability copy; ask box lives in the chat panel', async () => {
+    const user = userEvent.setup()
     render(<App />)
     expect(screen.getByText('Available for freelance and remote work.')).toBeInTheDocument()
+    expect(screen.queryByLabelText('Your question')).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Ask my agent' }))
     expect(screen.getByLabelText('Your question')).toBeInTheDocument()
     expect(screen.getAllByRole('status')).toHaveLength(1)
   })
 
-  it('has the sections in order: hero, work, hackathon, about, contact', () => {
+  it('has the sections in order: hero, work, journey, hackathon, about, contact', () => {
     render(<App />)
     const ids = [...screen.getByRole('main').querySelectorAll(':scope > section')].map((s) => s.id)
-    expect(ids).toEqual(['hero', 'work', 'hackathon', 'about', 'contact'])
+    expect(ids).toEqual(['hero', 'work', 'journey', 'hackathon', 'about', 'contact'])
     expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
-      'Ask my agent anything about my work',
-      'Work',
+      'Selected work',
+      'Journey',
       'Hackathon',
       'About',
       'Contact',
@@ -65,7 +69,7 @@ describe('App shell', () => {
     render(<App />)
     const nav = screen.getByRole('navigation', { name: 'Primary' })
     const hrefs = within(nav).getAllByRole('link').map((l) => l.getAttribute('href'))
-    expect(hrefs).toEqual(['#work', '#hackathon', '#about', '#contact'])
+    expect(hrefs).toEqual(['#work', '#journey', '#hackathon', '#about', '#contact'])
     for (const href of hrefs) expect(document.querySelector(href)).not.toBeNull()
   })
 
@@ -85,10 +89,13 @@ describe('App shell', () => {
     for (const word of ['hamraaz', 'medibot', 'tiktok', 'swarm']) expect(text).not.toContain(word)
   })
 
-  it('has no floating Ask button while the hero is in view, and keeps one chat', () => {
+  it('has a floating chat button and hero CTA, one chat panel when opened', async () => {
+    const user = userEvent.setup()
     render(<App />)
-    expect(screen.queryByRole('button', { name: 'Ask my agent' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Open chat assistant' })).toBeInTheDocument()
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Open chat assistant' }))
+    expect(screen.getByRole('dialog', { name: 'Ask my agent' })).toBeInTheDocument()
     expect(screen.getAllByLabelText('Your question')).toHaveLength(1)
   })
 

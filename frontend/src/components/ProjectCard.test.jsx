@@ -30,7 +30,7 @@ describe('ProjectCard', () => {
   it('looks like a card: surface background, border and padding', () => {
     render(<ProjectCard project={project} />)
     const card = screen.getByRole('article')
-    for (const cls of ['bg-surface', 'border', 'border-edge', 'p-6']) expect(card).toHaveClass(cls)
+    for (const cls of ['bg-surface', 'border', 'border-edge', 'rounded-3xl', 'card-lift']) expect(card).toHaveClass(cls)
   })
 
   it('shows the stack fact as small tech chips, not as a bullet', () => {

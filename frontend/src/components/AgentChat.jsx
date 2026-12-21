@@ -17,7 +17,7 @@ export default function AgentChat({ agent, status, live = true, heading = true }
     <section
       aria-labelledby={heading ? 'agent-chat-title' : undefined}
       aria-label={heading ? undefined : 'Ask the agent'}
-      className="rounded-lg border border-edge bg-surface p-4 sm:p-6"
+      className=""
     >
       {heading && (
         <h2 id="agent-chat-title" className="mb-3 font-heading text-2xl font-semibold">
@@ -25,6 +25,12 @@ export default function AgentChat({ agent, status, live = true, heading = true }
         </h2>
       )}
       <AgentStatus status={status} live={live} />
+      {state === 'idle' && (
+        <div className="mt-5 text-center">
+          <p className="font-heading text-xl font-semibold">Hi, I answer questions about Ehsan&rsquo;s work.</p>
+          <p className="mt-1.5 text-muted">Ask about his projects, RAG systems, or freelance availability.</p>
+        </div>
+      )}
       <div className="mt-4">
         <AskForm suggestions={SUGGESTIONS} onSubmit={submit} busy={busy} />
       </div>

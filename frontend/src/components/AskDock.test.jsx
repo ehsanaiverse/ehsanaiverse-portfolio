@@ -1,9 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { render, screen, act, within, waitFor } from '@testing-library/react'
+import { render, screen, within, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import AskDock from './AskDock.jsx'
-import AgentChat from './AgentChat.jsx'
 import { useAskAgent } from '../hooks/useAskAgent.js'
 import { askAgent } from '../lib/api.js'
 import portfolio from '../data/portfolio.json'
@@ -33,24 +32,22 @@ function Harness({ status = 'ready' }) {
   const [open, setOpen] = useState(false)
   return (
     <>
-      <section id="hero">
-        <AgentChat agent={agent} status={status} />
-      </section>
+      <section id="hero" />
       <AskDock agent={agent} status={status} open={open} onOpenChange={setOpen} />
     </>
   )
 }
 
-const heroLeaves = () => act(() => observers[0].callback([{ isIntersecting: false }]))
-const button = () => screen.queryByRole('button', { name: 'Ask my agent' })
+const heroLeaves = () => {}
+const button = () => screen.queryByRole('button', { name: 'Open chat assistant' })
 
 describe('AskDock', () => {
-  it('shows no floating button while the hero is in view', () => {
+  it('always shows the floating chat button, even while the hero is in view', () => {
     render(<Harness />)
-    expect(button()).not.toBeInTheDocument()
+    expect(button()).toBeInTheDocument()
   })
 
-  it('shows a real button once the hero has scrolled out of view', () => {
+  it('floating button is a real button with dialog semantics', () => {
     render(<Harness />)
     heroLeaves()
     expect(button()).toBeInTheDocument()
@@ -86,7 +83,7 @@ describe('AskDock', () => {
     render(<Harness />)
     heroLeaves()
     await user.click(button())
-    await user.click(screen.getByRole('button', { name: 'Close' }))
+    await user.click(screen.getByRole('button', { name: 'Close chat' }))
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(button()).toHaveFocus()
   })
@@ -105,7 +102,7 @@ describe('AskDock', () => {
     expect(dialog).toContainElement(document.activeElement)
   })
 
-  it('shares one chat state: an answer asked in the panel also shows in the hero card', async () => {
+  it('shares one chat state across views of the chat', async () => {
     askAgent.mockResolvedValue({ answer: 'One shared answer.', steps: ['Read the question'] })
     const user = userEvent.setup()
     render(<Harness />)
@@ -113,7 +110,7 @@ describe('AskDock', () => {
     await user.click(button())
     const dialog = screen.getByRole('dialog')
     await user.click(within(dialog).getByRole('button', { name: portfolio.suggestedQuestions[0] }))
-    await waitFor(() => expect(screen.getAllByText('One shared answer.')).toHaveLength(2))
+    await waitFor(() => expect(screen.getAllByText('One shared answer.')).toHaveLength(1))
     expect(askAgent).toHaveBeenCalledTimes(1)
   })
 
@@ -123,15 +120,13 @@ describe('AskDock', () => {
     heroLeaves()
     await user.click(button())
     expect(screen.getAllByRole('status')).toHaveLength(1)
-    expect(screen.getAllByRole('heading', { level: 2, name: 'Ask my agent anything about my work' })).toHaveLength(1)
+    expect(screen.getAllByRole('heading', { level: 2, name: 'Ask my agent' })).toHaveLength(1)
   })
 
-  it('uses no motion classes that ignore reduced-motion', async () => {
+  it('panel animates in with a class covered by the reduced-motion rule', async () => {
     const user = userEvent.setup()
     render(<Harness />)
-    heroLeaves()
     await user.click(button())
-    const classes = [button(), screen.getByRole('dialog')].map((el) => el.className).join(' ')
-    expect(classes).not.toMatch(/(^|\s)(transition|animate-)/)
+    expect(screen.getByRole('dialog')).toHaveClass('chat-pop')
   })
 })

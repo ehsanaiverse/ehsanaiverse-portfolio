@@ -7,7 +7,7 @@ import portfolio from '../data/portfolio.json'
 describe('Projects (Work section)', () => {
   it('is the #work section with an h2 and one article per work project, best first', () => {
     render(<Projects projects={portfolio.projects} />)
-    const section = screen.getByRole('region', { name: 'Work' })
+    const section = screen.getByRole('region', { name: 'Selected work' })
     expect(section).toHaveAttribute('id', 'work')
     const names = within(section).getAllByRole('article').map((a) => within(a).getByRole('heading', { level: 3 }).textContent)
     expect(names).toEqual(['CareerCopilot AI', 'Social Media Auto-Poster', 'Blood-Coord'])
@@ -30,7 +30,7 @@ describe('Hackathon strip', () => {
     const section = screen.getByRole('region', { name: 'Hackathon' })
     expect(section).toHaveAttribute('id', 'hackathon')
     expect(within(section).getByText('DawaCheck Rx')).toBeInTheDocument()
-    expect(within(section).getByText('Haripur Builders Hack Day, 5 Dec 2026, team of 3.')).toBeInTheDocument()
+    expect(within(section).getByText(/Haripur Builders Hack Day, 5 Dec 2026, team of 3\./)).toBeInTheDocument()
     expect(within(section).getByRole('link', { name: /^GitHub/ })).toHaveAttribute('href', 'https://github.com/ehsanaiverse/dawacheck-rx')
   })
 

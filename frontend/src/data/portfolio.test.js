@@ -129,7 +129,7 @@ describe('content that must stay out', () => {
 })
 
 describe('contact and socials', () => {
-  it('has the contact email and the four profile links, with no Hugging Face link for now', () => {
+  it('has the contact email and the five profile links', () => {
     expect(contact.email).toBe('ehsanullah.contact@gmail.com')
     const urls = Object.fromEntries(socials.map((s) => [s.platform, s.url]))
     expect(urls).toMatchObject({
@@ -138,7 +138,7 @@ describe('contact and socials', () => {
       Instagram: 'https://www.instagram.com/ehsanaiverse',
       Discord: 'https://discord.com/users/1450082729881505824',
     })
-    expect(Object.keys(urls)).not.toContain('Hugging Face')
+    expect(urls['Hugging Face']).toBe('https://huggingface.co/ehsanaiverse')
   })
 
   it('keeps Facebook footer-only and has no X', () => {

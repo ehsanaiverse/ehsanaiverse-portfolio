@@ -14,10 +14,10 @@ export default function Navbar({ name, theme, onToggleTheme, links, active }) {
   }
 
   return (
-    <header onKeyDown={onKeyDown} className="sticky top-0 z-20 border-b border-line bg-page">
-      <div className="mx-auto flex h-16 max-w-5xl items-center gap-3 px-5">
-        <a href="#hero" className="mr-auto font-heading text-lg font-semibold">
-          {name}
+    <header onKeyDown={onKeyDown} className="sticky top-0 z-20 border-b border-line bg-page/85 backdrop-blur-md">
+      <div className="shell flex h-[4.5rem] items-center gap-3">
+        <a href="#hero" className="mr-auto flex items-center gap-2.5 font-heading text-lg font-semibold">
+          <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-lg bg-accent font-heading text-base font-bold text-accent-fg">E</span>{name}
         </a>
         <nav aria-label="Primary">
           <button
@@ -41,7 +41,7 @@ export default function Navbar({ name, theme, onToggleTheme, links, active }) {
                   href={`#${id}`}
                   aria-current={active === id ? 'true' : undefined}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-11 items-center border-b-2 border-transparent px-3 aria-[current=true]:border-fg dark:aria-[current=true]:border-accent aria-[current=true]:font-semibold"
+                  className="link-slide flex min-h-11 items-center px-3 aria-[current=true]:font-semibold"
                 >
                   {label}
                 </a>

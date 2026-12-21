@@ -19,7 +19,7 @@ describe('AskForm', () => {
 
   it('shows the suggestions as buttons, in the given order', () => {
     setup()
-    const names = screen.getAllByRole('button').map((b) => b.textContent)
+    const names = screen.getAllByRole('button').map((b) => b.getAttribute('aria-label') || b.textContent)
     expect(names).toEqual(['Ask the agent', ...SUGGESTIONS])
   })
 

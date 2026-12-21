@@ -35,7 +35,7 @@ export default function AskForm({ suggestions, onSubmit, busy }) {
         <label htmlFor={inputId} className="block font-medium">
           Your question
         </label>
-        <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-2 flex items-center gap-2">
           <input
             ref={inputRef}
             id={inputId}
@@ -48,14 +48,15 @@ export default function AskForm({ suggestions, onSubmit, busy }) {
               setValue(event.target.value)
               setEmpty(false)
             }}
-            className="min-h-11 w-full rounded-md border border-edge bg-page px-4 py-2 text-base"
+            placeholder="Type your question…" className="min-h-12 w-full rounded-full border border-edge bg-surface px-5 py-2 text-base"
           />
           <button
             type="submit"
             aria-disabled={busy}
-            className="min-h-11 shrink-0 rounded-md bg-accent px-5 py-2 font-medium text-accent-fg aria-disabled:cursor-progress aria-disabled:opacity-80"
+            aria-label="Ask the agent"
+            className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-accent text-accent-fg transition hover:scale-105 hover:brightness-95 aria-disabled:cursor-progress aria-disabled:opacity-80"
           >
-            Ask the agent
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21.85 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z" /></svg>
           </button>
         </div>
         {empty && (
@@ -71,7 +72,7 @@ export default function AskForm({ suggestions, onSubmit, busy }) {
               type="button"
               aria-disabled={busy}
               onClick={() => pick(suggestion)}
-              className="min-h-11 rounded-md border border-edge px-3 py-2 text-left text-sm hover:border-fg aria-disabled:cursor-progress"
+              className="min-h-11 rounded-full border border-edge px-4 py-2 text-left text-sm transition hover:border-fg hover:bg-surface aria-disabled:cursor-progress"
             >
               {suggestion}
             </button>

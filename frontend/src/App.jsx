@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
-import AgentChat from './components/AgentChat.jsx'
 import Projects from './components/Projects.jsx'
 import Hackathon from './components/Hackathon.jsx'
+import Timeline from './components/Timeline.jsx'
 import About from './components/About.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
@@ -16,6 +16,7 @@ import portfolio from './data/portfolio.json'
 
 const NAV = [
   { id: 'work', label: 'Work' },
+  { id: 'journey', label: 'Journey' },
   { id: 'hackathon', label: 'Hackathon' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
@@ -28,7 +29,7 @@ export default function App() {
   const status = useAgentStatus()
   const active = useActiveSection(NAV_IDS)
   const agent = useAskAgent({ status })
-  const { profile, contact, socials, projects } = portfolio
+  const { profile, contact, socials, projects, timeline } = portfolio
 
   return (
     <>
@@ -41,10 +42,9 @@ export default function App() {
       </a>
       <Navbar name={profile.name} theme={theme} onToggleTheme={toggle} links={NAV} active={active} />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
-        <Hero profile={profile} email={contact.email}>
-          <AgentChat agent={agent} status={status} />
-        </Hero>
+        <Hero profile={profile} email={contact.email} socials={socials} onAsk={() => setDockOpen(true)} />
         <Projects projects={projects} />
+        <Timeline items={timeline} />
         <Hackathon projects={projects} />
         <About profile={profile} />
         <Contact email={contact.email} socials={socials} />

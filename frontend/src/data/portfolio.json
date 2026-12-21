@@ -40,6 +40,11 @@
       "url": "https://www.instagram.com/ehsanaiverse"
     },
     {
+      "platform": "Hugging Face",
+      "handle": "@ehsanaiverse",
+      "url": "https://huggingface.co/ehsanaiverse"
+    },
+    {
       "platform": "Discord",
       "handle": "@ehsanaiverse",
       "url": "https://discord.com/users/1450082729881505824"
@@ -190,5 +195,27 @@
     "Is he available for freelance, and for what?",
     "Which projects use multiple agents?",
     "How does he handle agent failures and safety?"
+  ],
+  "timeline": [
+    {
+      "when": "Now",
+      "title": "Freelance AI engineering",
+      "text": "Building multi-agent systems, RAG pipelines and FastAPI backends for clients, with CI-gated deploys and honest failure handling."
+    },
+    {
+      "when": "2026",
+      "title": "CareerCopilot AI shipped live",
+      "text": "Co-built with Mouzan Raza: resume parsing, job matching and interview coaching across LangGraph workflows, live on Render."
+    },
+    {
+      "when": "5 Dec 2026",
+      "title": "DawaCheck Rx at Haripur Builders Hack Day",
+      "text": "Team of 3 built a prescription reader with medicine verification and Urdu dosage guidance in one day."
+    },
+    {
+      "when": "2024-2028",
+      "title": "BS Artificial Intelligence, University of Haripur",
+      "text": "Studying AI while shipping production projects: agent workflows, retrieval systems and automation tools."
+    }
   ]
 }
