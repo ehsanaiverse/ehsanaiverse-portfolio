@@ -95,3 +95,8 @@ Last updated: 2026-12-21 (Phase 3: full site)
 - [x] Social rail filled glyphs: GitHub/LinkedIn/Instagram/Facebook/Email; Hugging Face removed, Discord footer-only
 - [x] Auto-Poster + DawaCheck public GitHub links on cards (Auto-Poster local-first, blurred settings screenshot); CGPA 3.85 everywhere
 - [ ] Owner visual review on dev, then merge to main only when he calls it final
+
+## 12. Reference chat assistant (2026-12-22, dev)
+- [x] Chat panel rebuilt to reference: eu@portfolio header, italic greeting with accent bar, rectangular chips, cream user bubbles, typing dots, follow-up chip rows, launcher hides while open
+- [x] Chip/keyword answers local and instant from portfolio.json (chatAnswers.js); other free text via /api/ask with offline fallback
+- [ ] Owner visual review on dev, then merge to main only when he calls it final

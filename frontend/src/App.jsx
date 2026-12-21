@@ -52,7 +52,7 @@ export default function App() {
         <Contact profile={profile} email={contact.email} />
       </main>
       <Footer profile={profile} socials={socials} email={contact.email} links={NAV.filter((l) => l.id !== 'achievements')} />
-      <ChatWidget agent={agent} status={status} suggestions={portfolio.suggestedQuestions} />
+      <ChatWidget agent={agent} status={status} data={portfolio} />
     </div>
   )
 }
