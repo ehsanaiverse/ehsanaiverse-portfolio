@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from './App.jsx'
 
@@ -46,6 +46,56 @@ describe('App shell', () => {
     expect(screen.getByText('Available for freelance and remote work.')).toBeInTheDocument()
     expect(screen.getByLabelText('Your question')).toBeInTheDocument()
     expect(screen.getAllByRole('status')).toHaveLength(1)
+  })
+
+  it('has the sections in order: hero, work, hackathon, about, contact', () => {
+    render(<App />)
+    const ids = [...screen.getByRole('main').querySelectorAll(':scope > section')].map((s) => s.id)
+    expect(ids).toEqual(['hero', 'work', 'hackathon', 'about', 'contact'])
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
+      'Ask my agent anything about my work',
+      'Work',
+      'Hackathon',
+      'About',
+      'Contact',
+    ])
+  })
+
+  it('has a primary nav that links to every section after the hero', () => {
+    render(<App />)
+    const nav = screen.getByRole('navigation', { name: 'Primary' })
+    const hrefs = within(nav).getAllByRole('link').map((l) => l.getAttribute('href'))
+    expect(hrefs).toEqual(['#work', '#hackathon', '#about', '#contact'])
+    for (const href of hrefs) expect(document.querySelector(href)).not.toBeNull()
+  })
+
+  it('opens every external link in a new tab safely', () => {
+    render(<App />)
+    const external = screen.getAllByRole('link').filter((l) => /^https?:/.test(l.getAttribute('href')))
+    expect(external.length).toBeGreaterThan(10)
+    for (const link of external) {
+      expect(link, link.href).toHaveAttribute('target', '_blank')
+      expect(link, link.href).toHaveAttribute('rel', 'noopener noreferrer')
+    }
+  })
+
+  it('does not show held or excluded work', () => {
+    render(<App />)
+    const text = document.body.textContent.toLowerCase()
+    for (const word of ['hamraaz', 'medibot', 'tiktok', 'swarm']) expect(text).not.toContain(word)
+  })
+
+  it('has no floating Ask button while the hero is in view, and keeps one chat', () => {
+    render(<App />)
+    expect(screen.queryByRole('button', { name: 'Ask my agent' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(screen.getAllByLabelText('Your question')).toHaveLength(1)
+  })
+
+  it('has hero buttons: View work and Email me', () => {
+    render(<App />)
+    expect(screen.getByRole('link', { name: 'View work' })).toHaveAttribute('href', '#work')
+    expect(screen.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', 'mailto:ehsanullah.contact@gmail.com')
   })
 
   it('toggles the theme from the header', async () => {
