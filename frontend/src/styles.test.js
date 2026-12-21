@@ -29,6 +29,7 @@ const pairs = [
   ['focus', 'bg', 3],
   ['focus', 'surface', 3],
   ['edge', 'bg', 3],
+  ['edge', 'surface', 3],
   ['mark', 'bg', 3],
 ]
 

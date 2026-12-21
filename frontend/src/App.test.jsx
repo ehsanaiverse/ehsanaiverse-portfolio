@@ -41,6 +41,13 @@ describe('App shell', () => {
     expect(await screen.findByText(/agent is online/i)).toBeInTheDocument()
   })
 
+  it('shows the agreed availability copy and the ask box, with one status line', () => {
+    render(<App />)
+    expect(screen.getByText('Available for freelance and remote work.')).toBeInTheDocument()
+    expect(screen.getByLabelText('Your question')).toBeInTheDocument()
+    expect(screen.getAllByRole('status')).toHaveLength(1)
+  })
+
   it('toggles the theme from the header', async () => {
     const user = userEvent.setup()
     render(<App />)
