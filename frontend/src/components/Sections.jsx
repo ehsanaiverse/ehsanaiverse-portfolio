@@ -68,22 +68,21 @@ export function About({ profile, roadmap }) {
         <SectionHeader index="02" label="About Me" title="About Me" align="left" />
         <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-[1.55fr_1fr]">
           <Reveal>
-            <div className="h-full rounded-md border border-line bg-card p-7 sm:p-9">
-              <p className="text-lg leading-relaxed text-muted">
-                I&apos;m an <strong className="text-fg">AI engineer in Haripur, Pakistan</strong>, studying
-                BS Artificial Intelligence at the University of Haripur while shipping products for real
-                users and clients.
-              </p>
-              <p className="mt-5 leading-relaxed text-muted">
-                My focus is the unglamorous part of agents: <span className="text-accent">grounding them in
-                real data</span>, checking their output with deterministic rules, and making failures honest
-                instead of silent. That means LangGraph workflows with specialized nodes, retrieval that cites
-                its sources, and FastAPI backends deployed behind CI checks.
-              </p>
-              <p className="mt-5 leading-relaxed text-muted">
-                Currently freelancing and open to remote work: AI agents, RAG assistants on client documents,
-                FastAPI backends and AI automation.
-              </p>
+            <div className="flex h-full flex-col justify-center rounded-md border border-line bg-card p-8 sm:p-11">
+              {(profile.aboutParagraphs ?? []).map((segments, i) => (
+                <p
+                  key={i}
+                  className={`${i > 0 ? 'mt-6 ' : ''}text-[1.1875rem] leading-[1.75] text-muted sm:text-xl sm:leading-[1.75]`}
+                >
+                  {segments.map((seg, j) =>
+                    seg.b ? (
+                      <strong key={j} className="font-bold text-fg">{seg.t}</strong>
+                    ) : (
+                      <span key={j}>{seg.t}</span>
+                    ),
+                  )}
+                </p>
+              ))}
             </div>
           </Reveal>
           <Reveal delay={120} className="flex flex-col gap-4">
