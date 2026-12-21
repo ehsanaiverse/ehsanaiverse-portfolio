@@ -11,7 +11,7 @@ Personal portfolio of Ehsan Ullah, AI Engineer (brand "ehsanaiverse"). One singl
 6. **Never commit secrets.** Only `.env.example` files. Never read or edit real `.env` files.
 
 ## Stack
-- `frontend/` — React + Vite + Tailwind CSS + Framer Motion. Single page.
+- `frontend/` — React + Vite + Tailwind CSS. Single page. No animation library (CSS only, `prefers-reduced-motion` respected).
 - `agent/` — FastAPI + Groq. Endpoints: `GET /api/health` and `POST /api/ask`. Answers come from `knowledge.json`. Response: `{ answer, steps }` (`steps` is a list).
 
 ## Folder map
