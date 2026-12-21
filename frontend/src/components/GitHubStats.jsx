@@ -15,7 +15,8 @@ function readCache() {
     if (!raw) return null
     const { ts, data } = JSON.parse(raw)
     if (!data || Date.now() - ts > CACHE_TTL_MS) return null
-    return data
+    if (!Number.isFinite(data.repos)) return null
+    return { repos: data.repos, since: Number.isFinite(data.since) ? data.since : null }
   } catch {
     return null
   }
@@ -30,10 +31,10 @@ function writeCache(data) {
 }
 
 function parseStats(json) {
-  const { public_repos: repos, followers, following, created_at: createdAt } = json ?? {}
-  if (![repos, followers, following].every((n) => Number.isFinite(n))) return null
+  const { public_repos: repos, created_at: createdAt } = json ?? {}
+  if (!Number.isFinite(repos)) return null
   const since = createdAt ? new Date(createdAt).getFullYear() : null
-  return { repos, followers, following, since: Number.isFinite(since) ? since : null }
+  return { repos, since: Number.isFinite(since) ? since : null }
 }
 
 function Count({ value }) {
@@ -81,8 +82,6 @@ export default function GitHubStats() {
       {state.status === 'ok' && (
         <>
           <span><Count value={state.data.repos} /> public repos</span>
-          <span><Count value={state.data.followers} /> followers</span>
-          <span><Count value={state.data.following} /> following</span>
           {state.data.since && <span>on GitHub since <span className="font-bold text-accent">{state.data.since}</span></span>}
           <a href={PROFILE_URL} target="_blank" rel="noopener noreferrer" className="transition hover:text-accent">
             @ehsanaiverse →

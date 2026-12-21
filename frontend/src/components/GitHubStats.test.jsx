@@ -18,16 +18,17 @@ describe('GitHubStats', () => {
     const { container } = render(<GitHubStats />)
     expect(await screen.findByText(/public repos/)).toBeInTheDocument()
     await waitFor(() => expect(container.textContent).toContain('63 public repos'))
-    expect(container.textContent).toContain('4 followers')
-    expect(container.textContent).toContain('2 following')
+    expect(container.textContent).not.toContain('followers')
+    expect(container.textContent).not.toContain('following')
     expect(container.textContent).toContain('on GitHub since 2024')
     expect(fetchMock.mock.calls[0][0]).toBe('https://api.github.com/users/ehsanaiverse')
-    expect(JSON.parse(sessionStorage.getItem('eu-github-stats')).data.repos).toBe(63)
+    const cached = JSON.parse(sessionStorage.getItem('eu-github-stats')).data
+    expect(cached).toEqual({ repos: 63, since: 2024 })
   })
 
   it('uses the session cache without fetching again', async () => {
     sessionStorage.setItem('eu-github-stats', JSON.stringify({
-      ts: Date.now(), data: { repos: 63, followers: 4, following: 2, since: 2024 },
+      ts: Date.now(), data: { repos: 63, since: 2024 },
     }))
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)
