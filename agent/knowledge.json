@@ -3,7 +3,7 @@
     "name": "Ehsan Ullah",
     "brand": "ehsanaiverse",
     "headline": "I build AI agents that ship.",
-    "sub": "Multi-agent systems, RAG pipelines and FastAPI backends, with the architecture, failures and trade-offs documented. Ask my agent anything about my work.",
+    "sub": "Multi-agent systems, RAG pipelines and FastAPI backends.",
     "about": "AI Engineer building multi-agent systems and RAG products with LangGraph, LangChain and FastAPI, deployed with CI and honest failure handling.",
     "education": "BS Artificial Intelligence, University of Haripur.",
     "availability": "Available for freelance and remote work.",
@@ -17,8 +17,7 @@
       "Deterministic checks around LLM output",
       "Human approval gates",
       "Rate limits",
-      "Honest fallbacks",
-      "No invented numbers"
+      "Honest fallbacks"
     ]
   },
   "contact": {
@@ -27,23 +26,29 @@
   "socials": [
     {
       "platform": "GitHub",
-      "handle": "@ehsanaiverse"
+      "handle": "@ehsanaiverse",
+      "url": "https://github.com/ehsanaiverse"
     },
     {
       "platform": "LinkedIn",
-      "handle": "@ehsanaiverse"
+      "handle": "@ehsanaiverse",
+      "url": "https://www.linkedin.com/in/ehsanaiverse"
     },
     {
       "platform": "Instagram",
-      "handle": "@ehsanaiverse"
-    },
-    {
-      "platform": "Hugging Face",
-      "handle": "@ehsanaiverse"
+      "handle": "@ehsanaiverse",
+      "url": "https://www.instagram.com/ehsanaiverse"
     },
     {
       "platform": "Discord",
-      "handle": "@ehsanaiverse"
+      "handle": "@ehsanaiverse",
+      "url": "https://discord.com/users/1450082729881505824"
+    },
+    {
+      "platform": "Facebook",
+      "handle": "@ehsanaiverse",
+      "url": "https://www.facebook.com/ehsanaiverse",
+      "footerOnly": true
     }
   ],
   "skills": {
@@ -80,39 +85,53 @@
     "What has he shipped to production?",
     "Is he available for freelance, and for what?",
     "Which projects use multiple agents?",
-    "How does he handle agent failures and safety?",
-    "What is his strongest project and why?"
+    "How does he handle agent failures and safety?"
   ],
   "projects": [
     {
       "id": "careercopilot-ai",
       "name": "CareerCopilot AI",
       "kind": "case-study",
-      "summary": "A live AI product, co-built with Mouzan Raza.",
+      "summary": "An AI job-search assistant that parses your resume, matches jobs and coaches you for interviews, using six LangGraph workflows.",
       "facts": [
         "Live on Render with CI-gated deploys",
         "Built around LangGraph workflows",
         "Includes retrieval inside its workflows",
-        "Ehsan's strongest project: live, co-built, with documented trade-offs"
+        "LangGraph multi-step agent workflows where specialized nodes split the work.",
+        "Stack: LangGraph, LangChain, FastAPI, Docker"
       ],
       "gaps": [
         "Uses an in-memory store",
         "Guest-only authentication"
       ],
-      "credit": "Co-built with Mouzan Raza"
+      "credit": "Co-built with Mouzan Raza."
     },
     {
       "id": "social-media-auto-poster",
       "name": "Social Media Auto-Poster",
       "kind": "case-study",
-      "summary": "A local-first client tool with no public demo, by design.",
+      "summary": "Local-first client tool. No public demo by design.",
       "facts": [
         "Real publishing to LinkedIn and Instagram",
         "Publishing to X is test-only",
         "Built with LangGraph and SQLite checkpoints",
-        "In real local use for a client"
+        "In real local use for a client",
+        "LangGraph multi-step agent workflows where specialized nodes split the work.",
+        "Stack: LangGraph, SQLite"
       ],
       "gaps": []
+    },
+    {
+      "id": "blood-coord",
+      "name": "Blood-Coord",
+      "kind": "case-study",
+      "summary": "Matches blood donors with requesters by blood group and donation cooldown, with in-app chat that keeps phone numbers private.",
+      "facts": [
+        "Live on Render",
+        "Stack: FastAPI, React, TypeScript, PostgreSQL"
+      ],
+      "gaps": [],
+      "credit": "Prototype by Mouzan Raza. I'm a contributor."
     },
     {
       "id": "dawacheck-rx",

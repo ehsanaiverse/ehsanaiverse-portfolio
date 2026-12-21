@@ -3,7 +3,7 @@
     "name": "Ehsan Ullah",
     "brand": "ehsanaiverse",
     "headline": "I build AI agents that ship.",
-    "sub": "Multi-agent systems, RAG pipelines and FastAPI backends, with the architecture, failures and trade-offs documented. Ask my agent anything about my work.",
+    "sub": "Multi-agent systems, RAG pipelines and FastAPI backends.",
     "about": "AI Engineer building multi-agent systems and RAG products with LangGraph, LangChain and FastAPI, deployed with CI and honest failure handling.",
     "education": "BS Artificial Intelligence, University of Haripur.",
     "availability": "Available for freelance and remote work.",
@@ -17,19 +17,39 @@
       "Deterministic checks around LLM output",
       "Human approval gates",
       "Rate limits",
-      "Honest fallbacks",
-      "No invented numbers"
+      "Honest fallbacks"
     ]
   },
   "contact": {
     "email": "ehsanullah.contact@gmail.com"
   },
   "socials": [
-    { "platform": "GitHub", "handle": "@ehsanaiverse" },
-    { "platform": "LinkedIn", "handle": "@ehsanaiverse" },
-    { "platform": "Instagram", "handle": "@ehsanaiverse" },
-    { "platform": "Hugging Face", "handle": "@ehsanaiverse" },
-    { "platform": "Discord", "handle": "@ehsanaiverse" }
+    {
+      "platform": "GitHub",
+      "handle": "@ehsanaiverse",
+      "url": "https://github.com/ehsanaiverse"
+    },
+    {
+      "platform": "LinkedIn",
+      "handle": "@ehsanaiverse",
+      "url": "https://www.linkedin.com/in/ehsanaiverse"
+    },
+    {
+      "platform": "Instagram",
+      "handle": "@ehsanaiverse",
+      "url": "https://www.instagram.com/ehsanaiverse"
+    },
+    {
+      "platform": "Discord",
+      "handle": "@ehsanaiverse",
+      "url": "https://discord.com/users/1450082729881505824"
+    },
+    {
+      "platform": "Facebook",
+      "handle": "@ehsanaiverse",
+      "url": "https://www.facebook.com/ehsanaiverse",
+      "footerOnly": true
+    }
   ],
   "skills": {
     "core": [
@@ -66,31 +86,83 @@
       "name": "CareerCopilot AI",
       "status": "launch",
       "kind": "case-study",
-      "summary": "A live AI product, co-built with Mouzan Raza.",
+      "summary": "An AI job-search assistant that parses your resume, matches jobs and coaches you for interviews, using six LangGraph workflows.",
       "facts": [
         "Live on Render with CI-gated deploys",
         "Built around LangGraph workflows",
         "Includes retrieval inside its workflows",
-        "Ehsan's strongest project: live, co-built, with documented trade-offs"
+        "LangGraph multi-step agent workflows where specialized nodes split the work.",
+        "Stack: LangGraph, LangChain, FastAPI, Docker"
       ],
-      "gaps": ["Uses an in-memory store", "Guest-only authentication"],
-      "credit": "Co-built with Mouzan Raza",
-      "internalNotes": "Do not repeat the landing page's unverified user or rating stats."
+      "gaps": [
+        "Uses an in-memory store",
+        "Guest-only authentication"
+      ],
+      "credit": "Co-built with Mouzan Raza.",
+      "links": [
+        {
+          "label": "Live",
+          "href": "https://careercopilot-ai-1kc3.onrender.com"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/ehsanaiverse/CareerCopilot_AI"
+        }
+      ],
+      "highlights": [
+        "Live on Render with CI-gated deploys",
+        "Includes retrieval inside its workflows"
+      ]
     },
     {
       "id": "social-media-auto-poster",
       "name": "Social Media Auto-Poster",
       "status": "launch",
       "kind": "case-study",
-      "summary": "A local-first client tool with no public demo, by design.",
+      "summary": "Local-first client tool. No public demo by design.",
       "facts": [
         "Real publishing to LinkedIn and Instagram",
         "Publishing to X is test-only",
         "Built with LangGraph and SQLite checkpoints",
-        "In real local use for a client"
+        "In real local use for a client",
+        "LangGraph multi-step agent workflows where specialized nodes split the work.",
+        "Stack: LangGraph, SQLite"
       ],
       "gaps": [],
-      "internalNotes": "Blurred screenshots only. Do not claim TikTok."
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/ehsanaiverse/social-media-auto-poster"
+        }
+      ],
+      "highlights": [
+        "Real publishing to LinkedIn and Instagram",
+        "Publishing to X is test-only",
+        "In real local use for a client"
+      ]
+    },
+    {
+      "id": "blood-coord",
+      "name": "Blood-Coord",
+      "status": "launch",
+      "kind": "case-study",
+      "summary": "Matches blood donors with requesters by blood group and donation cooldown, with in-app chat that keeps phone numbers private.",
+      "facts": [
+        "Live on Render",
+        "Stack: FastAPI, React, TypeScript, PostgreSQL"
+      ],
+      "gaps": [],
+      "credit": "Prototype by Mouzan Raza. I'm a contributor.",
+      "links": [
+        {
+          "label": "Live",
+          "href": "https://blood-coord.onrender.com"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/ehsanaiverse/Blood-Coord"
+        }
+      ]
     },
     {
       "id": "dawacheck-rx",
@@ -103,7 +175,13 @@
         "Team of 3"
       ],
       "gaps": [],
-      "internalNotes": "Hackathon story strip only, not a flagship case study."
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/ehsanaiverse/dawacheck-rx"
+        }
+      ],
+      "note": "Haripur Builders Hack Day, 5 Dec 2026, team of 3."
     }
   ],
   "suggestedQuestions": [
@@ -111,7 +189,6 @@
     "What has he shipped to production?",
     "Is he available for freelance, and for what?",
     "Which projects use multiple agents?",
-    "How does he handle agent failures and safety?",
-    "What is his strongest project and why?"
+    "How does he handle agent failures and safety?"
   ]
 }
