@@ -3,8 +3,172 @@
     "name": "Ehsan Ullah",
     "brand": "ehsanaiverse",
     "headline": "I build AI agents that ship.",
-    "sub": "Multi-agent systems, RAG pipelines and FastAPI backends, with the architecture, failures and trade-offs documented. Ask my agent anything about my work.",
-    "about": "AI Engineer building multi-agent systems and RAG products with LangGraph, LangChain and FastAPI, deployed with CI and honest failure handling.",
+    "sub": "Multi-agent systems, RAG pipelines and FastAPI backends.",
+    "about": "I'm a BS Artificial Intelligence student in my 6th semester at the University of Haripur, and an AI Engineer building multi-agent systems, RAG pipelines and LLM applications. I work as a Freelance AI Engineer and have interned at Revnix and CodeAlpha, shipping projects like CareerCopilot AI and Social Media Auto-Poster for real users and clients. I build agentic AI workflows with LangGraph, LangChain and Google ADK, and ship them end-to-end with FastAPI, PostgreSQL, Docker and AWS. Open to freelance and remote work.",
+    "aboutParagraphs": [
+      [
+        {
+          "t": "I'm a "
+        },
+        {
+          "t": "BS Artificial Intelligence",
+          "b": true
+        },
+        {
+          "t": " student in my "
+        },
+        {
+          "t": "6th semester",
+          "b": true
+        },
+        {
+          "t": " at the "
+        },
+        {
+          "t": "University of Haripur",
+          "b": true
+        },
+        {
+          "t": ", and an "
+        },
+        {
+          "t": "AI Engineer",
+          "b": true
+        },
+        {
+          "t": " building "
+        },
+        {
+          "t": "multi-agent systems",
+          "b": true
+        },
+        {
+          "t": ", "
+        },
+        {
+          "t": "RAG pipelines",
+          "b": true
+        },
+        {
+          "t": " and "
+        },
+        {
+          "t": "LLM applications",
+          "b": true
+        },
+        {
+          "t": "."
+        }
+      ],
+      [
+        {
+          "t": "I work as a "
+        },
+        {
+          "t": "Freelance AI Engineer",
+          "b": true
+        },
+        {
+          "t": " and have interned at "
+        },
+        {
+          "t": "Revnix",
+          "b": true
+        },
+        {
+          "t": " and "
+        },
+        {
+          "t": "CodeAlpha",
+          "b": true
+        },
+        {
+          "t": ", shipping projects like "
+        },
+        {
+          "t": "CareerCopilot AI",
+          "b": true
+        },
+        {
+          "t": " and "
+        },
+        {
+          "t": "Social Media Auto-Poster",
+          "b": true
+        },
+        {
+          "t": " for real users and clients."
+        }
+      ],
+      [
+        {
+          "t": "I build "
+        },
+        {
+          "t": "agentic AI workflows",
+          "b": true
+        },
+        {
+          "t": " with "
+        },
+        {
+          "t": "LangGraph",
+          "b": true
+        },
+        {
+          "t": ", "
+        },
+        {
+          "t": "LangChain",
+          "b": true
+        },
+        {
+          "t": " and "
+        },
+        {
+          "t": "Google ADK",
+          "b": true
+        },
+        {
+          "t": ", and ship them end-to-end with "
+        },
+        {
+          "t": "FastAPI",
+          "b": true
+        },
+        {
+          "t": ", "
+        },
+        {
+          "t": "PostgreSQL",
+          "b": true
+        },
+        {
+          "t": ", "
+        },
+        {
+          "t": "Docker",
+          "b": true
+        },
+        {
+          "t": " and "
+        },
+        {
+          "t": "AWS",
+          "b": true
+        },
+        {
+          "t": ". Open to "
+        },
+        {
+          "t": "freelance and remote",
+          "b": true
+        },
+        {
+          "t": " work."
+        }
+      ]
+    ],
     "education": "BS Artificial Intelligence, University of Haripur.",
     "availability": "Available for freelance and remote work.",
     "services": [
@@ -14,12 +178,22 @@
       "AI automation"
     ],
     "approach": [
-      "Deterministic checks around LLM output",
-      "Human approval gates",
-      "Rate limits",
-      "Honest fallbacks",
-      "No invented numbers"
-    ]
+      "Preview-before-publish safety",
+      "Simulated-by-default runs",
+      "CI-gated deploys",
+      "Rate limits"
+    ],
+    "roles": [
+      "Agentic AI Engineer",
+      "RAG Systems Builder",
+      "Multi-Agent Workflows",
+      "LLM Applications"
+    ],
+    "location": "Haripur, Pakistan",
+    "cgpa": 3.85,
+    "semester": "6th Semester",
+    "tagline": "Multi-agent systems, RAG pipelines and FastAPI backends — built in Haripur, running in production.",
+    "comment": "Multi-agent systems, RAG pipelines and FastAPI backends for real users and clients, grounded in real data with deterministic checks around what the model returns."
   },
   "contact": {
     "email": "ehsanullah.contact@gmail.com"
@@ -27,23 +201,29 @@
   "socials": [
     {
       "platform": "GitHub",
-      "handle": "@ehsanaiverse"
+      "handle": "@ehsanaiverse",
+      "url": "https://github.com/ehsanaiverse"
     },
     {
       "platform": "LinkedIn",
-      "handle": "@ehsanaiverse"
+      "handle": "@ehsanaiverse",
+      "url": "https://www.linkedin.com/in/ehsanaiverse"
     },
     {
       "platform": "Instagram",
-      "handle": "@ehsanaiverse"
+      "handle": "@ehsanaiverse",
+      "url": "https://www.instagram.com/ehsanaiverse"
     },
     {
-      "platform": "Hugging Face",
-      "handle": "@ehsanaiverse"
+      "platform": "Facebook",
+      "handle": "@ehsanaiverse",
+      "url": "https://www.facebook.com/ehsanaiverse"
     },
     {
       "platform": "Discord",
-      "handle": "@ehsanaiverse"
+      "handle": "@ehsanaiverse",
+      "url": "https://discord.com/users/1450082729881505824",
+      "footerOnly": true
     }
   ],
   "skills": {
@@ -60,7 +240,10 @@
       "PostgreSQL",
       "Docker",
       "GitHub Actions",
-      "Git"
+      "Git",
+      "Prompt Engineering",
+      "TypeScript",
+      "Render"
     ],
     "supporting": [
       "Google ADK",
@@ -72,7 +255,9 @@
       "NumPy",
       "Hugging Face",
       "Transformers",
-      "NLP basics"
+      "NLP basics",
+      "AWS",
+      "Redis"
     ]
   },
   "suggestedQuestions": [
@@ -80,45 +265,59 @@
     "What has he shipped to production?",
     "Is he available for freelance, and for what?",
     "Which projects use multiple agents?",
-    "How does he handle agent failures and safety?",
-    "What is his strongest project and why?"
+    "How does he handle agent failures and safety?"
   ],
   "projects": [
     {
       "id": "careercopilot-ai",
       "name": "CareerCopilot AI",
       "kind": "case-study",
-      "summary": "A live AI product, co-built with Mouzan Raza.",
+      "summary": "An AI job-search assistant that parses your resume, matches jobs and coaches you for interviews, using six LangGraph workflows.",
       "facts": [
         "Live on Render with CI-gated deploys",
         "Built around LangGraph workflows",
         "Includes retrieval inside its workflows",
-        "Ehsan's strongest project: live, co-built, with documented trade-offs"
+        "LangGraph multi-step agent workflows where specialized nodes split the work.",
+        "Stack: LangGraph, LangChain, FastAPI, Docker"
       ],
       "gaps": [
         "Uses an in-memory store",
         "Guest-only authentication"
       ],
-      "credit": "Co-built with Mouzan Raza"
+      "credit": "Co-built with Mouzan Raza."
     },
     {
       "id": "social-media-auto-poster",
       "name": "Social Media Auto-Poster",
       "kind": "case-study",
-      "summary": "A local-first client tool with no public demo, by design.",
+      "summary": "Local-first publishing system built for a client: folder-driven posts, scheduling and AI caption help, with preview-before-publish safety. Runs on the client's own machine — no hosted demo.",
       "facts": [
         "Real publishing to LinkedIn and Instagram",
         "Publishing to X is test-only",
         "Built with LangGraph and SQLite checkpoints",
-        "In real local use for a client"
+        "In real local use for a client",
+        "LangGraph multi-step agent workflows where specialized nodes split the work.",
+        "Stack: LangGraph, SQLite"
       ],
       "gaps": []
     },
     {
+      "id": "blood-coord",
+      "name": "Blood-Coord",
+      "kind": "case-study",
+      "summary": "Matches blood donors with requesters by blood group and donation cooldown, with in-app chat that keeps phone numbers private.",
+      "facts": [
+        "Live on Render",
+        "Stack: FastAPI, React, TypeScript, PostgreSQL"
+      ],
+      "gaps": [],
+      "credit": "Prototype by Mouzan Raza. I'm a contributor."
+    },
+    {
       "id": "dawacheck-rx",
       "name": "DawaCheck Rx",
-      "kind": "hackathon-strip",
-      "summary": "A hackathon project built by a team of 3.",
+      "kind": "featured",
+      "summary": "Prescription reader with medicine verification and Urdu dosage guidance.",
       "facts": [
         "Built at Haripur Builders Hack Day on 5 Dec 2026",
         "Team of 3"

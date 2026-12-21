@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-EXCLUDED = ["agriswarm", "uoh ai connect", "uoh", "ml series"]
+EXCLUDED = ["agriswarm", "uoh ai connect", "uoh", "ml series", "engine x"]
 SCANNED_SUFFIXES = {".json", ".js", ".jsx", ".html", ".md", ".py", ".css", ".svg"}
 
 

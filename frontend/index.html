@@ -2,25 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="theme-color" content="#1f2124" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ehsan Ullah | AI Engineer</title>
     <meta
       name="description"
       content="Ehsan Ullah builds multi-agent systems, RAG pipelines and FastAPI backends. Ask his agent about his work."
     />
-    <meta name="theme-color" content="#F4F4F5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#2B2D31" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script id="theme-init">
-      (function () {
-        var stored = null;
-        try { stored = localStorage.getItem('theme'); } catch (e) {}
-        var dark = stored === 'dark' || (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        var root = document.documentElement;
-        if (dark) root.classList.add('dark');
-        root.style.colorScheme = dark ? 'dark' : 'light';
-      })();
-    </script>
   </head>
   <body>
     <div id="root"></div>

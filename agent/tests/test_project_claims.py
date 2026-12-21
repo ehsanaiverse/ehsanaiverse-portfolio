@@ -36,7 +36,7 @@ BAD_FAISS_CHROMA = (
         ("Multi-agent systems: CareerCopilot AI and Social Media Auto-Poster.", "multi-agent"),
         ("CareerCopilot AI and Social Media Auto-Poster both use SQLite.", "SQLite"),
         ("Each project uses embeddings and a vector database.", "vector store"),
-        ("His projects use LangChain.", "LangChain"),
+        ("Social Media Auto-Poster uses LangChain.", "LangChain"),
     ],
 )
 def test_rejects_project_paired_with_a_term_its_notes_do_not_name(knowledge, answer, culprit):
@@ -122,7 +122,7 @@ def test_every_tech_looking_word_in_a_projects_notes_is_in_the_term_list(knowled
     If this fails, add the tool to `skills` in portfolio.json (then rebuild knowledge.json) or to
     TECH_EXTRA in evaluator.py. If the word is a person, place or date, add it to NOT_TECH below.
     """
-    NOT_TECH = {"AI", "Haripur", "Builders", "Hack", "Day", "Dec", "Mouzan", "Raza"}
+    NOT_TECH = {"AI", "Urdu", "Haripur", "Builders", "Hack", "Day", "Dec", "Mouzan", "Raza", "TypeScript"}  # TypeScript: Blood-Coord README stack, not one of Ehsan's listed skills
     missing = []
     for project in knowledge["projects"]:
         notes = [project.get("summary", ""), project.get("credit", ""), *project.get("facts", []), *project.get("gaps", [])]

@@ -28,24 +28,23 @@ Last updated: 2026-12-21
 | status mark on page | 8.98 | 12.55 |
 
 ## Socials
-Handle `@ehsanaiverse` on GitHub, LinkedIn, Instagram, Hugging Face and Discord, plus email `ehsanullah.contact@gmail.com`. **No X.** Profile URLs are not in the content pack yet, so `portfolio.json` stores handles only. The footer links a social only when its entry has a confirmed `url`, so nothing is guessed. Discord stays out of the footer until there is an invite link. After adding `url` fields, run `cd agent && python build_knowledge.py` (the drift test fails otherwise).
+Handle `@ehsanaiverse` on GitHub, LinkedIn, Instagram and Facebook (left rail, filled glyphs, plus email `ehsanullah.contact@gmail.com`), Discord footer-only. **No X, no Hugging Face** (removed 2026-12-22 at owner's request). `portfolio.json` stores a confirmed `url` for each. The footer links a social only when it has a `url`, so nothing is guessed. After editing socials, run `cd agent && python build_knowledge.py` (the drift test fails otherwise).
 
 ## Publish gates
-Launch now:
+Launch now (2026-12-21):
 - CareerCopilot AI (live, co-built with Mouzan Raza; credit and permission confirmed).
-- Social Media Auto-Poster (local-first, no public demo by design).
-- DawaCheck Rx, as a hackathon story strip only (Haripur Builders Hack Day, 5 Dec 2026, team of 3).
+- Social Media Auto-Poster (local-first, no public demo by design; GitHub link only; no media on the page).
+- Blood-Coord (prototype by Mouzan Raza, Ehsan is a contributor). **Follow-up, not confirmed done: rotate the credential exposed in git history.** The earlier gate required this before launch; it was lifted on 2026-12-21 at the owner's request.
+- DawaCheck Rx, as a hackathon strip only (Haripur Builders Hack Day, 5 Dec 2026, team of 3).
 
-Hold until the gate clears:
+Hold (not in `portfolio.json`):
 - Hamraaz: until the Render startup outage is fixed and the demo is live.
 - MediBot RAG: until the manual test passes and it is deployed.
-- Blood-Coord: until Mouzan's credit and permission are confirmed and the exposed credential in git history is rotated.
-- ENGINE X (private work): description only, and only with lab/teammate credit and permission confirmed.
 
 Held projects are kept **out of `portfolio.json`** (the frontend bundle is public, so listing them would leak their names). Add each one with `"status": "launch"` when its gate clears. `build_knowledge.py` also filters on `status == "launch"` as a second guard.
 
 ## Excluded (never published, never in the agent)
-AgriSwarm AI, UOH AI Connect, the ML series. Not Ehsan's work or out of scope. `agent/tests/test_content_rules.py` scans site content, `knowledge.json` and agent code for them.
+AgriSwarm AI, UOH AI Connect, the ML series, and ENGINE X (removed from the site and agent on 2026-12-21). Not Ehsan's work, out of scope, or not for publication. `agent/tests/test_content_rules.py` scans site content, `knowledge.json` and agent code for them.
 
 ## Content rules
 Real numbers only. Never invent users, ratings, clients or results. Do not repeat CareerCopilot's landing-page stats or Blood-Coord's donor stats (unverified). Do not claim TikTok.
@@ -59,6 +58,23 @@ Real numbers only. Never invent users, ratings, clients or results. Do not repea
 - **Model:** default `GROQ_MODEL` is `openai/gpt-oss-120b` (low reasoning effort, reasoning not returned). Override with the env var.
 - **Fallback relevance:** generic words (AI, project, system, built...) are ignored when matching. With no specific match the reply is "I don't have that in my notes" plus the contact email.
 - **No Dockerfile.** Render runs native Python (`render.yaml`). The empty `agent/Dockerfile` placeholder can be deleted.
+
+## Site structure (2026-12-21)
+- One page: Hero (headline, sub-line, status, agent chat), Work, Hackathon, About, Contact. No Skills section (skills stay in `portfolio.json` as the agent's vocabulary).
+- Project fields for the page: `links` (`label`, `href`), `note` (label line), `credit`. `build_knowledge.py` drops `links` and `note`, so they never reach the agent. Work lists projects with `kind: case-study` in file order, best first. The Hackathon strip lists `kind: hackathon-strip`.
+- No screenshots or media yet: a project with none renders no media block, so there are no empty cards.
+- Sticky nav with anchor links, a Menu button below `md`, `aria-current` on the active section (IntersectionObserver band at the viewport middle), `scroll-padding-top`, smooth scroll only when reduced motion is not requested.
+- Every external link opens in a new tab (`ExternalLink`: `target=_blank`, `rel="noopener noreferrer"`, name ends "opens in new tab").
+- Contact has no form: mailto plus profile links.
+- `portfolio.json` is bundled into the public site, so it holds no developer notes (no `internalNotes`); reminders live here. A test enforces it.
+- Local dev against the live agent shows "offline" (the agent's CORS allows only the live origin). That is expected.
+
+## Design pass (2026-12-21)
+- Hero is two columns from 1024px: copy and the View work / Email me buttons on the left, the agent card (status, input, 3 suggestions) on the right. Graph and trace render only after an answer, never as empty boxes, and not after an error.
+- Floating "Ask my agent" button appears once `#hero` leaves the viewport. It opens a modal side panel (md and up) or bottom sheet. One `useAskAgent` instance lives in `App` and feeds both the hero card and the panel. The panel's status line is not a live region, so the page keeps one `role="status"`. The page behind is `inert` while it is open. No transitions, so reduced motion needs no special case.
+- Cards: name, summary, tech chips, at most 3 highlights, one trade-offs line, credit, Live/GitHub buttons. Chips come from a `Stack: ...` fact, which also feeds the agent. `highlights` is a curated subset of `facts` (a test enforces it), so facts can stay in the data without showing on the card (for example the LangGraph workflows fact the hero sub-line leans on).
+- Removed from data: the "Strongest project" fact, the suggested question about it, and "No invented numbers" in `profile.approach`. Hugging Face link removed until the URL is confirmed (the skill stays).
+- Footer: copyright and small icon links only.
 
 ## Rate limiting
 In-memory sliding window per client IP, default 10 requests/minute (`RATE_LIMIT_PER_MINUTE`). The IP is the **last** address in `X-Forwarded-For` (Render's proxy appends the real client IP at the end; earlier entries are client-supplied), falling back to the socket peer.
@@ -82,3 +98,10 @@ Static site `ehsanullah` in `render.yaml`: `rootDir: frontend`, build `npm ci &&
 
 ## Dev dependencies
 ESLint is pinned to v9 because `eslint-plugin-react` does not support v10 yet. Framer Motion is not used and not installed; the UI needs only CSS (`motion-safe:` and the global reduced-motion rule).
+
+## Terminal redesign (2026-12-22, dev only)
+- Owner-approved replication of a reference portfolio's layout/motion system with Ehsan's own content; colors stay Gray/Silver/Yellow. This supersedes the two-column hero, light theme and typing ban above: dark only (no theme toggle), boot preloader, typewriter role line, count-up stats, [01]-[07] numbered mono sections (Expertise, About + roadmap + CGPA card, Skills checklist cards, 3D coverflow projects carousel, alternating experience timeline, Achievements, Contact panel), left social rail, terminal chat widget on the existing /api/ask agent.
+- Contact form has no backend: submit opens a prefilled mailto compose; never claim a message was sent.
+- Social Media Auto-Poster repo is public again (2026-12-22): card links GitHub, status Local-first, blurred settings screenshot only, no TikTok claim. DawaCheck Rx card links its public repo. CGPA shown as 3.85 / 4.00 (owner-set 2026-12-22).
+- Download Resume links the phone-free public resume in the profile repo (verified identical, no phone number). The local `frontend/public/resume.pdf` copy is the same file; the connector cannot push binaries, so the remote copy may lag. Never publish a resume version containing a phone number.
+- ENGINE X / Hamraaz / MediBot / AgriSwarm / UOH / ML series exclusions unchanged and still test-guarded.

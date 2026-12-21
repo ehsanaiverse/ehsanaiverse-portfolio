@@ -3,8 +3,61 @@
     "name": "Ehsan Ullah",
     "brand": "ehsanaiverse",
     "headline": "I build AI agents that ship.",
-    "sub": "Multi-agent systems, RAG pipelines and FastAPI backends, with the architecture, failures and trade-offs documented. Ask my agent anything about my work.",
-    "about": "AI Engineer building multi-agent systems and RAG products with LangGraph, LangChain and FastAPI, deployed with CI and honest failure handling.",
+    "sub": "Multi-agent systems, RAG pipelines and FastAPI backends.",
+    "about": "I'm a BS Artificial Intelligence student in my 6th semester at the University of Haripur, and an AI Engineer building multi-agent systems, RAG pipelines and LLM applications. I work as a Freelance AI Engineer and have interned at Revnix and CodeAlpha, shipping projects like CareerCopilot AI and Social Media Auto-Poster for real users and clients. I build agentic AI workflows with LangGraph, LangChain and Google ADK, and ship them end-to-end with FastAPI, PostgreSQL, Docker and AWS. Open to freelance and remote work.",
+    "aboutParagraphs": [
+      [
+        {"t": "I'm a "},
+        {"t": "BS Artificial Intelligence", "b": true},
+        {"t": " student in my "},
+        {"t": "6th semester", "b": true},
+        {"t": " at the "},
+        {"t": "University of Haripur", "b": true},
+        {"t": ", and an "},
+        {"t": "AI Engineer", "b": true},
+        {"t": " building "},
+        {"t": "multi-agent systems", "b": true},
+        {"t": ", "},
+        {"t": "RAG pipelines", "b": true},
+        {"t": " and "},
+        {"t": "LLM applications", "b": true},
+        {"t": "."}
+      ],
+      [
+        {"t": "I work as a "},
+        {"t": "Freelance AI Engineer", "b": true},
+        {"t": " and have interned at "},
+        {"t": "Revnix", "b": true},
+        {"t": " and "},
+        {"t": "CodeAlpha", "b": true},
+        {"t": ", shipping projects like "},
+        {"t": "CareerCopilot AI", "b": true},
+        {"t": " and "},
+        {"t": "Social Media Auto-Poster", "b": true},
+        {"t": " for real users and clients."}
+      ],
+      [
+        {"t": "I build "},
+        {"t": "agentic AI workflows", "b": true},
+        {"t": " with "},
+        {"t": "LangGraph", "b": true},
+        {"t": ", "},
+        {"t": "LangChain", "b": true},
+        {"t": " and "},
+        {"t": "Google ADK", "b": true},
+        {"t": ", and ship them end-to-end with "},
+        {"t": "FastAPI", "b": true},
+        {"t": ", "},
+        {"t": "PostgreSQL", "b": true},
+        {"t": ", "},
+        {"t": "Docker", "b": true},
+        {"t": " and "},
+        {"t": "AWS", "b": true},
+        {"t": ". Open to "},
+        {"t": "freelance and remote", "b": true},
+        {"t": " work."}
+      ]
+    ],
     "education": "BS Artificial Intelligence, University of Haripur.",
     "availability": "Available for freelance and remote work.",
     "services": [
@@ -14,22 +67,53 @@
       "AI automation"
     ],
     "approach": [
-      "Deterministic checks around LLM output",
-      "Human approval gates",
-      "Rate limits",
-      "Honest fallbacks",
-      "No invented numbers"
-    ]
+      "Preview-before-publish safety",
+      "Simulated-by-default runs",
+      "CI-gated deploys",
+      "Rate limits"
+    ],
+    "roles": [
+      "Agentic AI Engineer",
+      "RAG Systems Builder",
+      "Multi-Agent Workflows",
+      "LLM Applications"
+    ],
+    "location": "Haripur, Pakistan",
+    "cgpa": 3.85,
+    "semester": "6th Semester",
+    "tagline": "Multi-agent systems, RAG pipelines and FastAPI backends — built in Haripur, running in production.",
+    "comment": "Multi-agent systems, RAG pipelines and FastAPI backends for real users and clients, grounded in real data with deterministic checks around what the model returns."
   },
   "contact": {
     "email": "ehsanullah.contact@gmail.com"
   },
   "socials": [
-    { "platform": "GitHub", "handle": "@ehsanaiverse" },
-    { "platform": "LinkedIn", "handle": "@ehsanaiverse" },
-    { "platform": "Instagram", "handle": "@ehsanaiverse" },
-    { "platform": "Hugging Face", "handle": "@ehsanaiverse" },
-    { "platform": "Discord", "handle": "@ehsanaiverse" }
+    {
+      "platform": "GitHub",
+      "handle": "@ehsanaiverse",
+      "url": "https://github.com/ehsanaiverse"
+    },
+    {
+      "platform": "LinkedIn",
+      "handle": "@ehsanaiverse",
+      "url": "https://www.linkedin.com/in/ehsanaiverse"
+    },
+    {
+      "platform": "Instagram",
+      "handle": "@ehsanaiverse",
+      "url": "https://www.instagram.com/ehsanaiverse"
+    },
+    {
+      "platform": "Facebook",
+      "handle": "@ehsanaiverse",
+      "url": "https://www.facebook.com/ehsanaiverse"
+    },
+    {
+      "platform": "Discord",
+      "handle": "@ehsanaiverse",
+      "url": "https://discord.com/users/1450082729881505824",
+      "footerOnly": true
+    }
   ],
   "skills": {
     "core": [
@@ -45,7 +129,10 @@
       "PostgreSQL",
       "Docker",
       "GitHub Actions",
-      "Git"
+      "Git",
+      "Prompt Engineering",
+      "TypeScript",
+      "Render"
     ],
     "supporting": [
       "Google ADK",
@@ -57,7 +144,9 @@
       "NumPy",
       "Hugging Face",
       "Transformers",
-      "NLP basics"
+      "NLP basics",
+      "AWS",
+      "Redis"
     ]
   },
   "projects": [
@@ -66,44 +155,161 @@
       "name": "CareerCopilot AI",
       "status": "launch",
       "kind": "case-study",
-      "summary": "A live AI product, co-built with Mouzan Raza.",
+      "summary": "An AI job-search assistant that parses your resume, matches jobs and coaches you for interviews, using six LangGraph workflows.",
       "facts": [
         "Live on Render with CI-gated deploys",
         "Built around LangGraph workflows",
         "Includes retrieval inside its workflows",
-        "Ehsan's strongest project: live, co-built, with documented trade-offs"
+        "LangGraph multi-step agent workflows where specialized nodes split the work.",
+        "Stack: LangGraph, LangChain, FastAPI, Docker"
       ],
-      "gaps": ["Uses an in-memory store", "Guest-only authentication"],
-      "credit": "Co-built with Mouzan Raza",
-      "internalNotes": "Do not repeat the landing page's unverified user or rating stats."
+      "gaps": [
+        "Uses an in-memory store",
+        "Guest-only authentication"
+      ],
+      "credit": "Co-built with Mouzan Raza.",
+      "links": [
+        {
+          "label": "Live",
+          "href": "https://careercopilot-ai-1kc3.onrender.com"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/ehsanaiverse/CareerCopilot_AI"
+        }
+      ],
+      "caseStudy": {
+        "problem": "Job seekers juggle resumes, listings and interview prep across disconnected tools, and generic AI advice ignores their actual resume.",
+        "built": "Six LangGraph workflows for resume parsing, ATS scoring, job matching, career planning and interview prep, with retrieval inside the workflows and bring-your-own API key support.",
+        "outcome": "Live in production on Render with CI-gated deploys. Known trade-offs are documented on the card, not hidden."
+      },
+      "image": {
+        "src": "https://raw.githubusercontent.com/ehsanaiverse/CareerCopilot_AI/main/docs/screenshots/jobs.png",
+        "alt": "CareerCopilot AI jobs screen: AI-matched job search"
+      },
+      "category": "Multi-Agent Systems",
+      "stack": "LangGraph · FastAPI",
+      "website": "careercopilot-ai-1kc3.onrender.com",
+      "skillTags": [
+        "LangGraph",
+        "LangChain",
+        "FastAPI",
+        "Docker",
+        "RAG",
+        "Python",
+        "Render"
+      ]
     },
     {
       "id": "social-media-auto-poster",
       "name": "Social Media Auto-Poster",
       "status": "launch",
       "kind": "case-study",
-      "summary": "A local-first client tool with no public demo, by design.",
+      "summary": "Local-first publishing system built for a client: folder-driven posts, scheduling and AI caption help, with preview-before-publish safety. Runs on the client's own machine — no hosted demo.",
       "facts": [
         "Real publishing to LinkedIn and Instagram",
         "Publishing to X is test-only",
         "Built with LangGraph and SQLite checkpoints",
-        "In real local use for a client"
+        "In real local use for a client",
+        "LangGraph multi-step agent workflows where specialized nodes split the work.",
+        "Stack: LangGraph, SQLite"
       ],
       "gaps": [],
-      "internalNotes": "Blurred screenshots only. Do not claim TikTok."
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/ehsanaiverse/social-media-auto-poster"
+        }
+      ],
+      "caseStudy": {
+        "problem": "A client needed posts published to LinkedIn and Instagram without handing credentials to a hosted tool or risking duplicate posts after a crash.",
+        "built": "A local-first LangGraph pipeline with SQLite checkpoints: folder-driven posts, scheduling, AI caption help, and simulated-by-default runs before anything goes live.",
+        "outcome": "In real local use for the client, publishing for real to LinkedIn and Instagram. X stays test-only."
+      },
+      "category": "AI Automation",
+      "stack": "LangGraph · SQLite",
+      "website": "github.com/ehsanaiverse",
+      "image": {
+        "src": "https://raw.githubusercontent.com/ehsanaiverse/social-media-auto-poster/main/docs/screenshots/settings-health.png",
+        "alt": "Social Media Auto-Poster settings and health dashboard"
+      },
+      "statusLabel": "Local-first",
+      "skillTags": [
+        "LangGraph",
+        "SQLite",
+        "Python",
+        "AI Automation"
+      ]
+    },
+    {
+      "id": "blood-coord",
+      "name": "Blood-Coord",
+      "status": "launch",
+      "kind": "case-study",
+      "summary": "Matches blood donors with requesters by blood group and donation cooldown, with in-app chat that keeps phone numbers private.",
+      "facts": [
+        "Live on Render",
+        "Stack: FastAPI, React, TypeScript, PostgreSQL"
+      ],
+      "gaps": [],
+      "credit": "Prototype by Mouzan Raza. I'm a contributor.",
+      "links": [
+        {
+          "label": "Live",
+          "href": "https://blood-coord.onrender.com"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/ehsanaiverse/Blood-Coord"
+        }
+      ],
+      "caseStudy": {
+        "problem": "Finding a compatible blood donor fast is hard, and sharing phone numbers publicly to do it is a privacy risk.",
+        "built": "Donor-requester matching by blood group and donation cooldown, with in-app chat so phone numbers stay private. FastAPI, React, TypeScript and PostgreSQL.",
+        "outcome": "Live on Render as a working prototype. I contribute to Mouzan Raza's project rather than owning it."
+      },
+      "category": "Full-Stack Platform",
+      "stack": "FastAPI · React",
+      "website": "blood-coord.onrender.com",
+      "skillTags": [
+        "FastAPI",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "Python",
+        "Render"
+      ]
     },
     {
       "id": "dawacheck-rx",
       "name": "DawaCheck Rx",
       "status": "launch",
-      "kind": "hackathon-strip",
-      "summary": "A hackathon project built by a team of 3.",
+      "kind": "featured",
+      "summary": "Prescription reader with medicine verification and Urdu dosage guidance.",
       "facts": [
         "Built at Haripur Builders Hack Day on 5 Dec 2026",
         "Team of 3"
       ],
       "gaps": [],
-      "internalNotes": "Hackathon story strip only, not a flagship case study."
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/ehsanaiverse/dawacheck-rx"
+        }
+      ],
+      "note": "Haripur Builders Hack Day, 5 Dec 2026, team of 3.",
+      "image": {
+        "src": "https://raw.githubusercontent.com/ehsanaiverse/dawacheck-rx/main/docs/visual_workflows/01_complete_system_workflow.png",
+        "alt": "DawaCheck Rx complete system workflow diagram"
+      },
+      "category": "Hackathon Build",
+      "stack": "Gemini · DRAP checks",
+      "website": "github.com/ehsanaiverse/dawacheck-rx",
+      "statusLabel": "Hackathon",
+      "skillTags": [
+        "Gemini",
+        "Python"
+      ]
     }
   ],
   "suggestedQuestions": [
@@ -111,7 +317,234 @@
     "What has he shipped to production?",
     "Is he available for freelance, and for what?",
     "Which projects use multiple agents?",
-    "How does he handle agent failures and safety?",
-    "What is his strongest project and why?"
+    "How does he handle agent failures and safety?"
+  ],
+  "timeline": [
+    {
+      "when": "Now",
+      "title": "Freelance AI engineering",
+      "text": "Building multi-agent systems, RAG pipelines and FastAPI backends for clients, deployed behind CI checks."
+    },
+    {
+      "when": "2026",
+      "title": "CareerCopilot AI shipped live",
+      "text": "Co-built with Mouzan Raza: resume parsing, job matching and interview coaching across LangGraph workflows, live on Render."
+    },
+    {
+      "when": "5 Dec 2026",
+      "title": "DawaCheck Rx at Haripur Builders Hack Day",
+      "text": "Team of 3 built a prescription reader with medicine verification and Urdu dosage guidance in one day."
+    },
+    {
+      "when": "2024-2028",
+      "title": "BS Artificial Intelligence, University of Haripur",
+      "text": "Studying AI while shipping production projects: agent workflows, retrieval systems and automation tools."
+    }
+  ],
+  "stats": [
+    {
+      "value": 3,
+      "suffix": "",
+      "label": "Professional Roles"
+    },
+    {
+      "value": 4,
+      "suffix": "",
+      "label": "Featured Projects"
+    },
+    {
+      "value": 3.85,
+      "suffix": "",
+      "label": "Current CGPA",
+      "decimals": 2
+    },
+    {
+      "value": 6,
+      "suffix": "th",
+      "label": "BS AI Semester"
+    }
+  ],
+  "expertise": [
+    {
+      "title": "LLM Applications",
+      "icon": "bot",
+      "text": "Structured outputs and tool calling in the FastAPI backends behind CareerCopilot AI and Social Media Auto-Poster — resume parsing, ATS scoring and caption help that return data the next step can trust."
+    },
+    {
+      "title": "RAG Systems",
+      "icon": "search",
+      "text": "Retrieval inside CareerCopilot AI's workflows, matching resumes to jobs from real listings instead of generic advice. Vector search with FAISS and Chroma, plus vectorless approaches."
+    },
+    {
+      "title": "Multi-Agent Systems",
+      "icon": "network",
+      "text": "Six LangGraph workflows in CareerCopilot AI, and a checkpointed publishing pipeline in Auto-Poster where a human previews every post before it goes live."
+    }
+  ],
+  "roadmap": [
+    {
+      "title": "Python & APIs",
+      "text": "FastAPI backends, REST and streaming"
+    },
+    {
+      "title": "ML Foundations",
+      "text": "Core ML, DL and NLP fundamentals"
+    },
+    {
+      "title": "LLM Applications",
+      "text": "Prompting, tools, structured outputs"
+    },
+    {
+      "title": "RAG Systems",
+      "text": "Embeddings, retrieval, grounding"
+    },
+    {
+      "title": "Agentic AI",
+      "text": "Multi-agent workflows with LangGraph"
+    },
+    {
+      "title": "Production",
+      "text": "Docker, CI-gated deploys on Render"
+    }
+  ],
+  "skillGroups": [
+    {
+      "title": "LLM & GenAI",
+      "icon": "bot",
+      "text": "Resume parsing and ATS scoring in CareerCopilot AI, caption help in Auto-Poster — LLM features with a job to do.",
+      "skills": [
+        "Prompt Engineering",
+        "RAG",
+        "Tool Calling",
+        "Structured Outputs"
+      ]
+    },
+    {
+      "title": "Agents & Retrieval",
+      "icon": "network",
+      "text": "The LangGraph workflows behind CareerCopilot AI and Auto-Poster's SQLite-checkpointed publishing pipeline.",
+      "skills": [
+        "LangGraph",
+        "LangChain",
+        "Google ADK",
+        "FAISS",
+        "Chroma"
+      ]
+    },
+    {
+      "title": "Backend",
+      "icon": "server",
+      "text": "The FastAPI services behind CareerCopilot AI and Blood-Coord, with PostgreSQL underneath and Redis in the stack.",
+      "skills": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "REST APIs",
+        "SSE Streaming",
+        "Redis"
+      ]
+    },
+    {
+      "title": "Frontend & Tools",
+      "icon": "code",
+      "text": "React dashboards for Blood-Coord and this portfolio, plus the data tooling behind the scenes.",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Git",
+        "GitHub",
+        "Pandas",
+        "NumPy"
+      ]
+    },
+    {
+      "title": "Cloud & DevOps",
+      "icon": "cloud",
+      "text": "Render deploys behind GitHub Actions CI gates — nothing reaches production until the checks pass.",
+      "skills": [
+        "Docker",
+        "GitHub Actions",
+        "AWS",
+        "Render",
+        "CI/CD"
+      ]
+    },
+    {
+      "title": "Foundations",
+      "icon": "layers",
+      "text": "University coursework and self-study under the agent work — foundation level, stated as such.",
+      "skills": [
+        "ML Basics",
+        "DL Basics",
+        "NLP Basics",
+        "Transformers",
+        "Hugging Face"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "dates": "May 2025 – Present",
+      "role": "AI Automation Engineer",
+      "company": "Freelancing · Remote",
+      "bullets": [
+        "Building multi-agent systems and RAG pipelines for clients, from requirements to deployed FastAPI backends.",
+        "Preview-before-publish safety and simulated-by-default runs in client automation, with CI-gated deploys to production."
+      ],
+      "tags": [
+        "LangGraph",
+        "RAG",
+        "FastAPI",
+        "Python",
+        "Docker"
+      ]
+    },
+    {
+      "dates": "Dec 2025 – Aug 2026",
+      "role": "Artificial Intelligence Intern",
+      "company": "Revnix · Haripur",
+      "bullets": [
+        "Built AI backends and LLM-powered features for real-world products, working across the stack in a fast-paced on-site team."
+      ],
+      "tags": [
+        "Python",
+        "FastAPI",
+        "LangChain",
+        "LangGraph",
+        "RAG",
+        "PostgreSQL",
+        "Docker",
+        "REST APIs"
+      ]
+    },
+    {
+      "dates": "May – Jun 2026",
+      "role": "AI Intern",
+      "company": "CodeAlpha · Remote",
+      "bullets": [
+        "Built agentic AI workflows and LLM backends during a remote internship."
+      ],
+      "tags": [
+        "Python",
+        "LangGraph",
+        "LLMs",
+        "FastAPI",
+        "PostgreSQL"
+      ]
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Haripur Builders Hack Day",
+      "placement": "DawaCheck Rx — built in one day",
+      "org": "Team of 3 · 5 Dec 2026",
+      "text": "Built a prescription reader with medicine verification and Urdu dosage guidance during the hack day, as part of a three-person team."
+    },
+    {
+      "title": "CareerCopilot AI",
+      "placement": "Live in production",
+      "org": "Co-built with Mouzan Raza · Render",
+      "text": "A LangGraph career platform — resume parsing, job matching, ATS scoring and interview coaching — running live with CI-gated deploys."
+    }
   ]
 }
