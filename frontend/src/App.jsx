@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
+import AgentChat from './components/AgentChat.jsx'
 import Footer from './components/Footer.jsx'
 import { useTheme } from './hooks/useTheme.js'
 import { useAgentStatus } from './hooks/useAgentStatus.js'
@@ -20,7 +21,9 @@ export default function App() {
       </a>
       <Navbar name={profile.name} theme={theme} onToggleTheme={toggle} />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
-        <Hero profile={profile} status={status} />
+        <Hero profile={profile} status={status}>
+          <AgentChat status={status} />
+        </Hero>
       </main>
       <Footer name={profile.name} email={contact.email} socials={socials} />
     </div>

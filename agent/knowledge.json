@@ -6,7 +6,7 @@
     "sub": "Multi-agent systems, RAG pipelines and FastAPI backends, with the architecture, failures and trade-offs documented. Ask my agent anything about my work.",
     "about": "AI Engineer building multi-agent systems and RAG products with LangGraph, LangChain and FastAPI, deployed with CI and honest failure handling.",
     "education": "BS Artificial Intelligence, University of Haripur.",
-    "availability": "Open to freelance and remote work only.",
+    "availability": "Available for freelance and remote work.",
     "services": [
       "AI agents",
       "RAG assistants on client documents",
@@ -77,9 +77,9 @@
   },
   "suggestedQuestions": [
     "Has he built RAG systems?",
-    "Which projects use multiple agents?",
-    "Is he available for freelance, and for what?",
     "What has he shipped to production?",
+    "Is he available for freelance, and for what?",
+    "Which projects use multiple agents?",
     "How does he handle agent failures and safety?",
     "What is his strongest project and why?"
   ],

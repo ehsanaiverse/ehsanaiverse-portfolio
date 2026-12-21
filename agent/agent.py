@@ -85,8 +85,12 @@ def build_system_prompt(knowledge: dict[str, Any]) -> str:
     email = knowledge["contact"]["email"]
     return (
         "You answer questions on Ehsan Ullah's portfolio site. Use ONLY the knowledge below. "
-        "Never invent numbers, clients, projects, ratings or results. If the knowledge does not "
-        f"contain the answer, say you don't know and suggest emailing {email}. "
+        "Never invent numbers, clients, projects, ratings or results. "
+        "Never attribute a skill, tool or technique to a project unless that project's own entry "
+        "in the knowledge names it. The skills lists are general: they do not say which project used what. "
+        "Do not call a project multi-agent, or say it coordinates several agents, unless its own entry says so. "
+        "If the knowledge does not contain the answer, reply \"I don't have that in my notes\" "
+        f"and suggest emailing {email}. "
         "Answer in the third person, in under 120 words.\n\n"
         f"KNOWLEDGE:\n{json.dumps(knowledge, ensure_ascii=False)}"
     )
@@ -186,7 +190,7 @@ def answer_question(
         if accepted:
             steps.append("Evaluator checked numbers and names against the knowledge base: passed")
             return {"answer": draft.strip(), "steps": steps}
-        steps.append("Evaluator rejected the answer (unsupported numbers or names): using keyword fallback")
+        steps.append("Evaluator rejected the answer (unsupported numbers, names or project claims): using keyword fallback")
 
     answer, topics = keyword_fallback(question, knowledge)
     steps.append(f"Keyword fallback matched: {topics}" if topics else "Keyword fallback found no match")

@@ -24,6 +24,7 @@ Last updated: 2026-12-21
 | focus ring on page | 8.98 | 12.55 |
 | focus ring on surface | 7.78 | 13.79 |
 | control border on page | 3.48 | 3.80 |
+| control border on surface | asserted in `styles.test.js` | asserted in `styles.test.js` |
 | status mark on page | 8.98 | 12.55 |
 
 ## Socials
@@ -52,7 +53,7 @@ Real numbers only. Never invent users, ratings, clients or results. Do not repea
 ## Architecture
 - **Endpoints:** `GET /api/health`, `POST /api/ask` (body `{question}`, response `{answer, steps}`).
 - **Single source of truth:** `frontend/src/data/portfolio.json`. The frontend imports it. `agent/build_knowledge.py` filters it to launch items and writes `agent/knowledge.json`. The generated file is committed because Render builds from `rootDir: agent` and cannot see `frontend/`. A test fails if the committed file is stale.
-- **Grounding:** the system prompt restricts the model to the knowledge, and `evaluator.py` runs on every LLM answer at runtime. It rejects answers with numbers or capitalised names that aren't in `knowledge.json`, and the keyword fallback answers instead. It's a heuristic: it can't catch an invented lowercase claim.
+- **Grounding:** the system prompt restricts the model to the knowledge, and `evaluator.py` runs on every LLM answer at runtime. It rejects answers with numbers or capitalised names that aren't in `knowledge.json`, and the keyword fallback answers instead. It also rejects a tool or skill attached to a project whose own notes don't name it (`project claims`, logged as e.g. `CareerCopilot AI + FAISS`; `skills` are general and say nothing about which project used what). Terms come from `skills`, `TECH_EXTRA` and `CONCEPTS` (multi-agent, retrieval/RAG, tool calling, vector store) in `evaluator.py`; a drift test fails if a project's notes name a tool the evaluator doesn't know, so add new tools to `skills` or `TECH_EXTRA`. It's a heuristic: it can't catch an invented lowercase claim or a term outside that list.
 - **Fallback:** if Groq is unreachable, has no key, or the evaluator rejects the draft, `/api/ask` answers from a keyword match over the knowledge. The Groq timeout is 8 s with no retries, so the fallback is fast.
 - **Excluded work:** a question naming excluded work gets a fixed reply before the LLM is called, and an LLM draft naming it is rejected (`agent/excluded.py`, terms in `agent/excluded_topics.json`, which the content-rules test does not scan).
 - **Model:** default `GROQ_MODEL` is `openai/gpt-oss-120b` (low reasoning effort, reasoning not returned). Override with the env var.
@@ -70,5 +71,14 @@ The free web service sleeps after inactivity. The first request after a sleep ca
 ## Frontend deploy
 Static site `ehsanullah` in `render.yaml`: `rootDir: frontend`, build `npm ci && npm run build`, publish `dist`, branch `dev`, `NODE_VERSION=22`, `VITE_API_URL=https://ehsanaiverse-agent.onrender.com` (baked in at build, not a secret), SPA rewrite `/*` to `/index.html`. After the first deploy, add `https://ehsanullah.onrender.com` to `ALLOWED_ORIGINS` on the agent service, or the browser will block `/api/ask`.
 
+## Agent UI (Phase 2)
+- **Graph = 3 nodes: Orchestrator, Knowledge, Evaluator.** No Tools or Memory node until the agent really has them. "Knowledge" (not "RAG") because there is no vector search: the whole `knowledge.json` goes into the prompt, and the fallback is keyword matching.
+- **Honest highlighting.** `lib/stepsToNodes.js` lights a node only when a real `steps` string proves it ran. Orchestrator: "Read the question". Knowledge: "Asked the language model, limited to ... knowledge base" (not counted if the model was unavailable) or "Keyword fallback matched". Evaluator: "Evaluator checked/rejected". Unknown steps light nothing. Connectors are decorative and never highlighted. A test checks the step texts still exist in `agent/agent.py`, so changing a step string there means updating the mapping.
+- **Non-colour cues.** Active node: solid border, check glyph and a text state. Inactive: dashed border, dash glyph, "Did not run" (or "Waiting" before the first question).
+- **Cold start.** A question asked while the agent is waking is queued and sent once the health check finishes (or fails, then one try), so the 20 s ask timeout never covers the ~50 s wake.
+- **Offline answers.** On any agent error the chat shows an alert plus `fallbackAnswers.js`, labelled "Offline answer from my site notes. The agent did not run." Built from `portfolio.json` fields only. No trace is shown (nothing ran).
+- **Suggested questions.** The first 3 of `suggestedQuestions`: RAG, shipped to production, freelance. "Which projects use multiple agents?" is parked at position 4 until a project's notes confirm multi-agent (the evaluator now rejects that claim without it).
+- **Live regions.** The page has one `role="status"` (the agent status line). The answer area uses `aria-live="polite"`, and errors use `role="alert"`.
+
 ## Dev dependencies
-ESLint is pinned to v9 because `eslint-plugin-react` does not support v10 yet. Framer Motion is not installed; add it in Phase 2 if the chat needs it.
+ESLint is pinned to v9 because `eslint-plugin-react` does not support v10 yet. Framer Motion is not used and not installed; the UI needs only CSS (`motion-safe:` and the global reduced-motion rule).

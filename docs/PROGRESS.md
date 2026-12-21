@@ -13,7 +13,7 @@ Last updated: 2026-12-21 (Phase 1: frontend scaffold)
 ## 2. Sections
 - [x] Content in `portfolio.json` (launch projects only; see DECISIONS.md for held items)
 - [x] Navbar (name + theme toggle)
-- [~] Hero (heading, summary and agent status only; chat UI is Phase 2)
+- [x] Hero (heading, summary, status and agent chat)
 - [ ] Projects (+ ProjectCard)
 - [ ] Skills
 - [ ] About
@@ -26,8 +26,8 @@ Last updated: 2026-12-21 (Phase 1: frontend scaffold)
 - [x] `POST /api/ask` returns `{ answer, steps }`; `GET /api/health`
 - [x] Groq integration (8 s timeout, no retries) + runtime evaluator + keyword fallback
 - [x] `api.js` client (`askAgent`, `warmUp`, typed errors) and `useAgentStatus`, tested
-- [ ] AgentChat UI wired to `api.js` (Phase 2)
-- [ ] `fallbackAnswers.js` used when the API is down
+- [x] AgentChat UI wired to `api.js` (Phase 2)
+- [x] `fallbackAnswers.js` used when the API is down
 
 ## 4. Deploy
 - [x] No Dockerfile: Render native Python via `render.yaml`
@@ -53,5 +53,16 @@ Last updated: 2026-12-21 (Phase 1: frontend scaffold)
 - [x] `render.yaml` static site, CI frontend job (npm ci, lint, test, build, Node 22)
 - [ ] Add confirmed social profile URLs (`url` field in `portfolio.json`), then `cd agent && python build_knowledge.py`
 - [ ] Add `https://ehsanullah.onrender.com` to `ALLOWED_ORIGINS` on the agent service (Render dashboard)
-- [ ] Phase 2: hero agent UI (chat, steps trace, suggested questions, `fallbackAnswers.js`)
+- [x] Phase 2: hero agent UI (chat, steps trace, suggested questions, `fallbackAnswers.js`), see below
 - [ ] Visual check at 390 px in a real browser
+
+## 7. Phase 2: hero agent (2026-12-21)
+- [x] Ask box (input, submit, 3 suggested questions) with idle, waking, loading, answer and error states
+- [x] Agent graph (Orchestrator, Knowledge, Evaluator) lit only from real `steps`
+- [x] Terminal trace in JetBrains Mono showing the real steps
+- [x] `fallbackAnswers.js` offline answers, labelled, built from `portfolio.json`
+- [x] Hero copy "Available for freelance and remote work." (`portfolio.json`, `knowledge.json` regenerated), headline tracking loosened
+- [x] Agent grounding: stricter system prompt, evaluator rejects project + unlisted-tech claims, tests and drift guard (blocking item before launch)
+- [ ] Redeploy the agent (new availability copy, grounding fix), then re-run 5 live questions per launch project
+- [ ] Confirm the multi-agent fact for a project, then add it to `portfolio.json` and restore suggested question 2
+- [ ] Add `https://ehsanullah.onrender.com` to `ALLOWED_ORIGINS` (still open from Phase 1)
