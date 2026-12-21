@@ -34,7 +34,7 @@ export default function Experience({ items }) {
                   <span aria-hidden="true"
                     className="absolute left-5 top-8 z-10 h-4 w-4 -translate-x-1/2 rounded-full border-[3px] border-accent bg-page md:left-1/2" />
                   <Reveal className={left ? 'md:col-start-1' : 'md:col-start-2'} delay={80}>
-                    <article className="term-card rounded-2xl border border-line bg-surface p-7">
+                    <article className="term-card rounded-md border border-line bg-card p-7">
                       <p className="inline-block rounded-full border border-accent/60 px-3.5 py-1 font-mono text-xs font-semibold uppercase tracking-wide text-accent">
                         {item.dates}
                       </p>

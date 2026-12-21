@@ -9,7 +9,7 @@ function ProjectCard({ project, active }) {
   const live = project.links.find((l) => l.label === 'Live')
   const code = project.links.find((l) => l.label === 'GitHub')
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface text-left shadow-2xl">
+    <article className="flex h-full flex-col overflow-hidden rounded-lg border border-line bg-card text-left shadow-2xl">
       <div className="relative h-44 shrink-0 overflow-hidden bg-raised sm:h-48">
         {project.image ? (
           <img src={project.image.src} alt={project.image.alt} onLoad={() => setImgLoaded(true)}
@@ -41,6 +41,8 @@ function ProjectCard({ project, active }) {
             <dd className="mt-1 font-semibold">
               {live ? (
                 <ExternalLink href={live.href} context={`${project.name} live site`} className="text-live hover:underline" tabIndex={active ? 0 : -1}>Live</ExternalLink>
+              ) : project.statusLabel && code ? (
+                <ExternalLink href={code.href} context={`${project.name} on GitHub`} className="text-accent hover:underline" tabIndex={active ? 0 : -1}>{project.statusLabel}</ExternalLink>
               ) : <span className="text-muted">Private</span>}
             </dd>
           </div>
@@ -58,8 +60,8 @@ function ProjectCard({ project, active }) {
             <span className="block font-mono text-[0.65rem] uppercase tracking-[0.2em] text-muted">Website</span>
             <span className="block truncate font-mono text-xs text-fg">{project.website}</span>
           </span>
-          {live ? (
-            <ExternalLink href={live.href} context={`${project.name} live site`} tabIndex={active ? 0 : -1}
+          {live || code ? (
+            <ExternalLink href={(live ?? code).href} context={live ? `${project.name} live site` : `${project.name} on GitHub`} tabIndex={active ? 0 : -1}
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-accent-fg transition hover:brightness-110">
               <Icon name="external" size={18} /><span className="sr-only">Visit {project.name}</span>
             </ExternalLink>
@@ -136,7 +138,7 @@ export default function ProjectsCarousel({ projects }) {
         </div>
         <div className="mt-8 flex items-center justify-center gap-5">
           <button type="button" onClick={() => go(-1)} aria-label="Previous project"
-            className="flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-surface text-fg transition hover:border-accent hover:text-accent">
+            className="flex h-11 w-11 items-center justify-center rounded-md border border-line bg-card text-fg transition hover:border-accent hover:text-accent">
             <Icon name="chevL" />
           </button>
           <div className="flex items-center gap-2">
@@ -147,7 +149,7 @@ export default function ProjectsCarousel({ projects }) {
             ))}
           </div>
           <button type="button" onClick={() => go(1)} aria-label="Next project"
-            className="flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-surface text-fg transition hover:border-accent hover:text-accent">
+            className="flex h-11 w-11 items-center justify-center rounded-md border border-line bg-card text-fg transition hover:border-accent hover:text-accent">
             <Icon name="chevR" />
           </button>
         </div>

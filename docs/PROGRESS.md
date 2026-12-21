@@ -88,3 +88,10 @@ Last updated: 2026-12-21 (Phase 3: full site)
 - [x] Dark only, no theme toggle; Gray/Silver/Yellow kept; phone-free resume.pdf linked
 - [x] Auto-Poster fully private on page (no link/screenshot); frontend 104 tests + lint + build green; agent 155 tests green
 - [ ] Owner visual review on dev, then merge to main only when he calls it final
+
+## 11. Reference-fidelity round (2026-12-22, dev)
+- [x] Owner screenshot feedback: flat small-radius cards, icon|index/title headers, big cropped ghost numerals, scanline background, thin heading underlines
+- [x] Chat launcher reference bubble (eu-ai, tail, white badge); About panel + right tiles/CGPA; roadmap hairline; skills dotted leaders + accent checks; achievements pill badges; contact reference form (full-width light submit)
+- [x] Social rail filled glyphs: GitHub/LinkedIn/Instagram/Facebook/Email; Hugging Face removed, Discord footer-only
+- [x] Auto-Poster + DawaCheck public GitHub links on cards (Auto-Poster local-first, blurred settings screenshot); CGPA 3.85 everywhere
+- [ ] Owner visual review on dev, then merge to main only when he calls it final

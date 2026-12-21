@@ -28,7 +28,7 @@ Last updated: 2026-12-21
 | status mark on page | 8.98 | 12.55 |
 
 ## Socials
-Handle `@ehsanaiverse` on GitHub, LinkedIn, Instagram, Hugging Face and Discord, plus email `ehsanullah.contact@gmail.com`. **No X.** `portfolio.json` stores a confirmed `url` for each. Contact shows the five profiles. Facebook (`footerOnly: true`) appears only in the footer, small. The footer links a social only when it has a `url`, so nothing is guessed. After editing socials, run `cd agent && python build_knowledge.py` (the drift test fails otherwise).
+Handle `@ehsanaiverse` on GitHub, LinkedIn, Instagram and Facebook (left rail, filled glyphs, plus email `ehsanullah.contact@gmail.com`), Discord footer-only. **No X, no Hugging Face** (removed 2026-12-22 at owner's request). `portfolio.json` stores a confirmed `url` for each. The footer links a social only when it has a `url`, so nothing is guessed. After editing socials, run `cd agent && python build_knowledge.py` (the drift test fails otherwise).
 
 ## Publish gates
 Launch now (2026-12-21):
@@ -102,6 +102,6 @@ ESLint is pinned to v9 because `eslint-plugin-react` does not support v10 yet. F
 ## Terminal redesign (2026-12-22, dev only)
 - Owner-approved replication of a reference portfolio's layout/motion system with Ehsan's own content; colors stay Gray/Silver/Yellow. This supersedes the two-column hero, light theme and typing ban above: dark only (no theme toggle), boot preloader, typewriter role line, count-up stats, [01]-[07] numbered mono sections (Expertise, About + roadmap + CGPA card, Skills checklist cards, 3D coverflow projects carousel, alternating experience timeline, Achievements, Contact panel), left social rail, terminal chat widget on the existing /api/ask agent.
 - Contact form has no backend: submit opens a prefilled mailto compose; never claim a message was sent.
-- Social Media Auto-Poster is now fully private on the page: no GitHub link, no screenshot (client project). DawaCheck Rx is a featured carousel card, not a strip.
+- Social Media Auto-Poster repo is public again (2026-12-22): card links GitHub, status Local-first, blurred settings screenshot only, no TikTok claim. DawaCheck Rx card links its public repo. CGPA shown as 3.85 / 4.00 (owner-set 2026-12-22).
 - Download Resume links the phone-free public resume in the profile repo (verified identical, no phone number). The local `frontend/public/resume.pdf` copy is the same file; the connector cannot push binaries, so the remote copy may lag. Never publish a resume version containing a phone number.
 - ENGINE X / Hamraaz / MediBot / AgriSwarm / UOH / ML series exclusions unchanged and still test-guarded.

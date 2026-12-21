@@ -7,12 +7,13 @@
   live/availability signals. Contrast asserted in styles.test.js.
 */
 :root {
-  --c-bg: #1f2124;
+  --c-bg: #121315;
+  --c-card: #1a1b1e;
   --c-surface: #2b2d31;
   --c-raised: #34373c;
   --c-fg: #d9dadc;
   --c-muted: #b4b7bc;
-  --c-line: #3d4046;
+  --c-line: #2e2f33;
   --c-edge: #83868e;
   --c-accent: #ffc93c;
   --c-accent-fg: #2b2d31;
@@ -26,6 +27,7 @@
 @theme inline {
   --color-page: var(--c-bg);
   --color-surface: var(--c-surface);
+  --color-card: var(--c-card);
   --color-raised: var(--c-raised);
   --color-fg: var(--c-fg);
   --color-muted: var(--c-muted);
@@ -55,8 +57,7 @@
     line-height: 1.6;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
-    background-image: radial-gradient(circle, rgb(217 218 220 / 0.05) 1px, transparent 1px);
-    background-size: 26px 26px;
+    background-image: repeating-linear-gradient(0deg, rgb(217 218 220 / 0.022) 0 1px, transparent 1px 4px);
   }
   :focus-visible { outline: 2px solid var(--c-focus); outline-offset: 3px; }
   @media (prefers-reduced-motion: no-preference) {
@@ -94,9 +95,16 @@
   .term-card:hover { border-color: rgb(255 201 60 / 0.55); box-shadow: 0 0 0 1px rgb(255 201 60 / 0.15), 0 18px 40px rgb(0 0 0 / 0.35); }
   .term-card:hover::before { opacity: 1; }
   .ghost-num {
-    position: absolute; top: .35rem; right: .9rem; pointer-events: none;
-    font-family: var(--font-mono); font-weight: 700; font-size: 3.4rem; line-height: 1;
-    color: rgb(217 218 220 / 0.06);
+    position: absolute; top: -1.1rem; right: -0.35rem; pointer-events: none;
+    font-family: var(--font-mono); font-weight: 700; font-size: 6.8rem; line-height: 1;
+    color: rgb(217 218 220 / 0.05);
+  }
+  .leader { flex: 1 1 auto; min-width: 1.5rem; margin: 0 .6rem; border-bottom: 1px dotted rgb(180 183 188 / 0.4); transform: translateY(-4px); }
+  .chat-tip { position: relative; }
+  .chat-tip::after {
+    content: ""; position: absolute; right: 2.6rem; bottom: -7px; width: 12px; height: 12px;
+    background: inherit; border-right: 1px solid rgb(255 201 60 / 0.45); border-bottom: 1px solid rgb(255 201 60 / 0.45);
+    transform: rotate(45deg);
   }
   .blink { animation: blink 1.05s steps(1) infinite; }
   @keyframes blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }

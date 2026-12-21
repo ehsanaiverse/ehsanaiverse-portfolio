@@ -79,8 +79,8 @@ export function SocialRail({ socials, email }) {
       <span aria-hidden="true" className="h-16 w-px bg-line" />
       {items.map((s) => (
         <ExternalLink key={s.platform} href={s.url} context={s.platform}
-          className="flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-surface/80 text-muted transition hover:border-accent hover:text-accent">
-          <SocialIcon platform={s.platform} size={18} />
+          className="flex h-11 w-11 items-center justify-center rounded-md border border-accent/35 bg-card/90 text-fg transition hover:border-accent hover:text-accent">
+          <SocialIcon platform={s.platform} size={19} />
           <span className="sr-only">{s.platform}</span>
         </ExternalLink>
       ))}
@@ -124,10 +124,10 @@ export function Footer({ profile, socials, email, links }) {
         <div className="shell flex flex-wrap items-center justify-between gap-4 py-5">
           <p className="font-mono text-xs text-muted">© {year} {profile.name} · {profile.brand}</p>
           <div className="flex items-center gap-2">
-            {socials.map((s) => (
+            {[...socials, { platform: 'Email', url: `mailto:${email}` }].map((s) => (
               <ExternalLink key={s.platform} href={s.url} context={s.platform}
-                className="flex h-10 w-10 items-center justify-center rounded-lg text-muted transition hover:bg-surface hover:text-accent">
-                <SocialIcon platform={s.platform} size={17} />
+                className="flex h-10 w-10 items-center justify-center rounded-md text-fg transition hover:bg-card hover:text-accent">
+                <SocialIcon platform={s.platform} size={18} />
                 <span className="sr-only">{s.platform}</span>
               </ExternalLink>
             ))}

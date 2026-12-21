@@ -33,7 +33,7 @@ export default function ChatWidget({ agent, status, suggestions }) {
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
       {open && (
         <div role="dialog" aria-label="Ask my agent"
-          className="chat-pop flex max-h-[min(34rem,calc(100dvh-7rem))] w-[min(92vw,23.75rem)] flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-2xl">
+          className="chat-pop flex max-h-[min(34rem,calc(100dvh-7rem))] w-[min(92vw,23.75rem)] flex-col overflow-hidden rounded-lg border border-line bg-card shadow-2xl">
           <div className="flex items-center gap-3 border-b border-line bg-raised/70 px-5 py-4">
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent font-mono text-sm font-bold text-accent-fg" aria-hidden="true">EU</span>
             <span className="min-w-0 flex-1">
@@ -96,17 +96,18 @@ export default function ChatWidget({ agent, status, suggestions }) {
         </div>
       )}
       {!open && showTip && (
-        <div className="chat-pop max-w-[15rem] rounded-2xl border border-line bg-surface px-4 py-3 font-mono text-xs leading-relaxed text-fg shadow-xl">
-          <span className="text-accent">$</span> Questions about my work? Ask my agent.
+        <div className="chat-pop chat-tip max-w-[16rem] rounded-lg border border-accent/45 bg-card px-5 py-3.5 text-center font-mono text-[0.82rem] leading-relaxed text-fg shadow-xl">
+          <span className="text-accent">$</span> hi! I&apos;m <span className="text-accent">eu-ai</span> — ask me anything about Ehsan
+          <span className="blink ml-1.5 inline-block h-3.5 w-2 translate-y-0.5 bg-accent" aria-hidden="true" />
         </div>
       )}
       <button type="button" onClick={() => { setShowTip(false); setOpen(!open) }}
         aria-label={open ? 'Close chat assistant' : 'Open chat assistant'} aria-expanded={open}
         className="fab-in relative flex min-h-14 items-center gap-2.5 rounded-full bg-accent px-6 font-mono font-semibold text-accent-fg shadow-2xl transition hover:brightness-110">
         <Icon name={open ? 'close' : 'chat'} size={20} />
-        {open ? 'Close' : 'Ask my agent'}
+        {open ? 'Close' : 'Ask Me Anything'}
         {!open && (
-          <span aria-hidden="true" className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full border-2 border-page bg-live font-mono text-xs font-bold text-[#10240f]">1</span>
+          <span aria-hidden="true" className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-white font-mono text-xs font-bold text-[#232428] shadow">1</span>
         )}
       </button>
     </div>

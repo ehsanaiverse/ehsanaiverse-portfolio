@@ -26,7 +26,7 @@
       "LLM Applications"
     ],
     "location": "Haripur, Pakistan",
-    "cgpa": 3.78,
+    "cgpa": 3.85,
     "semester": "6th Semester",
     "tagline": "AI agents, RAG pipelines and FastAPI backends — built to ship, checked to be honest.",
     "comment": "Multi-agent systems, RAG pipelines and FastAPI backends for real users and clients — grounded in real data, with deterministic checks and honest fallbacks when models fail."
@@ -51,19 +51,14 @@
       "url": "https://www.instagram.com/ehsanaiverse"
     },
     {
-      "platform": "Hugging Face",
+      "platform": "Facebook",
       "handle": "@ehsanaiverse",
-      "url": "https://huggingface.co/ehsanaiverse"
+      "url": "https://www.facebook.com/ehsanaiverse"
     },
     {
       "platform": "Discord",
       "handle": "@ehsanaiverse",
-      "url": "https://discord.com/users/1450082729881505824"
-    },
-    {
-      "platform": "Facebook",
-      "handle": "@ehsanaiverse",
-      "url": "https://www.facebook.com/ehsanaiverse",
+      "url": "https://discord.com/users/1450082729881505824",
       "footerOnly": true
     }
   ],
@@ -146,7 +141,7 @@
       "name": "Social Media Auto-Poster",
       "status": "launch",
       "kind": "case-study",
-      "summary": "Local-first publishing system built for a client: folder-driven posts, scheduling and AI caption help, with preview-before-publish safety. Private by design — no public demo or code.",
+      "summary": "Local-first publishing system built for a client: folder-driven posts, scheduling and AI caption help, with preview-before-publish safety. Runs on the client's own machine — no hosted demo.",
       "facts": [
         "Real publishing to LinkedIn and Instagram",
         "Publishing to X is test-only",
@@ -156,7 +151,12 @@
         "Stack: LangGraph, SQLite"
       ],
       "gaps": [],
-      "links": [],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/ehsanaiverse/social-media-auto-poster"
+        }
+      ],
       "caseStudy": {
         "problem": "A client needed posts published to LinkedIn and Instagram without handing credentials to a hosted tool or risking duplicate posts after a crash.",
         "built": "A local-first LangGraph pipeline with SQLite checkpoints: folder-driven posts, scheduling, AI caption help, and simulated-by-default runs before anything goes live.",
@@ -164,7 +164,12 @@
       },
       "category": "AI Automation",
       "stack": "LangGraph · SQLite",
-      "website": "Private client project"
+      "website": "github.com/ehsanaiverse",
+      "image": {
+        "src": "https://raw.githubusercontent.com/ehsanaiverse/social-media-auto-poster/main/docs/screenshots/settings-health.png",
+        "alt": "Social Media Auto-Poster settings and health dashboard"
+      },
+      "statusLabel": "Local-first"
     },
     {
       "id": "blood-coord",
@@ -221,7 +226,8 @@
       },
       "category": "Hackathon Build",
       "stack": "Gemini · DRAP checks",
-      "website": "Haripur Builders Hack Day"
+      "website": "github.com/ehsanaiverse/dawacheck-rx",
+      "statusLabel": "Hackathon"
     }
   ],
   "suggestedQuestions": [
@@ -265,7 +271,7 @@
       "label": "Featured Projects"
     },
     {
-      "value": 3.78,
+      "value": 3.85,
       "suffix": "",
       "label": "Current CGPA",
       "decimals": 2
@@ -452,7 +458,7 @@
     },
     {
       "title": "BS Artificial Intelligence",
-      "placement": "CGPA 3.78 / 4.00",
+      "placement": "CGPA 3.85 / 4.00",
       "org": "University of Haripur · 6th Semester",
       "text": "Studying AI while shipping production projects — agent workflows, retrieval systems and automation tools alongside the degree."
     }

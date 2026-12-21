@@ -27,11 +27,14 @@ describe('work projects', () => {
     })
   })
 
-  it('keeps Auto-Poster fully private: no public links, no image', () => {
+  it('links Auto-Poster to its public repo, local-first with no live demo', () => {
     const poster = byName('Social Media Auto-Poster')
-    expect(poster.links).toEqual([])
-    expect(poster.image).toBeUndefined()
-    expect(poster.summary).toMatch(/Private by design/)
+    expect(hrefs(poster)).toEqual({
+      GitHub: 'https://github.com/ehsanaiverse/social-media-auto-poster',
+    })
+    expect(poster.statusLabel).toBe('Local-first')
+    expect(poster.summary).toMatch(/no hosted demo/)
+    expect(poster.summary.toLowerCase()).not.toContain('tiktok')
   })
 
   it('links Blood-Coord to its live site and repo', () => {
@@ -135,14 +138,15 @@ describe('contact and socials', () => {
       Instagram: 'https://www.instagram.com/ehsanaiverse',
       Discord: 'https://discord.com/users/1450082729881505824',
     })
-    expect(urls['Hugging Face']).toBe('https://huggingface.co/ehsanaiverse')
+    expect(urls.Facebook).toBe('https://www.facebook.com/ehsanaiverse')
+    expect(urls['Hugging Face']).toBeUndefined()
   })
 
-  it('keeps Facebook footer-only and has no X', () => {
+  it('puts Facebook in the rail, Discord footer-only, and has no X', () => {
     const facebook = socials.find((s) => s.platform === 'Facebook')
     expect(facebook.url).toBe('https://www.facebook.com/ehsanaiverse')
-    expect(facebook.footerOnly).toBe(true)
-    expect(socials.filter((s) => s.footerOnly)).toHaveLength(1)
+    expect(facebook.footerOnly).toBeUndefined()
+    expect(socials.filter((s) => s.footerOnly).map((s) => s.platform)).toEqual(['Discord'])
     expect(socials.map((s) => s.platform.toLowerCase())).not.toEqual(expect.arrayContaining(['x']))
   })
 })

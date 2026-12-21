@@ -8,7 +8,7 @@ export default function SectionHeader({ index, label, title, sub, align = 'cente
         [{index}] {'//'} {label}
       </p>
       <h2 className="mt-3 font-heading text-4xl font-bold tracking-tight text-fg sm:text-5xl">{title}</h2>
-      <div aria-hidden="true" className={`mt-5 h-1 w-16 rounded bg-accent ${centered ? 'mx-auto' : ''}`} />
+      <div aria-hidden="true" className={`mt-5 h-[2px] w-16 bg-accent ${centered ? 'mx-auto' : ''}`} />
       {sub ? <p className={`mt-5 max-w-2xl text-muted ${centered ? 'mx-auto' : ''}`}>{sub}</p> : null}
     </Reveal>
   )
