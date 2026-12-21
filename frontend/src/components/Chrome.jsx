@@ -27,7 +27,7 @@ export const Logo = () => (
   </span>
 )
 
-export function Navbar({ links, active }) {
+export function Navbar({ links, active, onOpenPalette }) {
   const [open, setOpen] = useState(false)
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-page/85 backdrop-blur-md">
@@ -41,6 +41,11 @@ export function Navbar({ links, active }) {
             </a>
           ))}
         </nav>
+        <button type="button" onClick={onOpenPalette} aria-label="Open command palette"
+          className="hidden shrink-0 items-center gap-2 rounded-md border border-line px-3 py-1.5 font-mono text-xs text-muted transition hover:border-accent hover:text-accent lg:inline-flex">
+          <span aria-hidden="true">$</span> commands
+          <kbd className="rounded border border-line px-1.5 py-0.5 text-[0.65rem]">Ctrl K</kbd>
+        </button>
         <button type="button" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-line text-fg lg:hidden"
           aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
           <Icon name={open ? 'close' : 'menu'} />

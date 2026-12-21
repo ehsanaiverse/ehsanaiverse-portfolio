@@ -65,7 +65,7 @@ const BUILDERS = {
         bullets([
           'Vector retrieval with FAISS and Chroma, plus vectorless approaches',
           'Retrieval inside CareerCopilot AI workflows',
-          'Grounded answers with deterministic checks around LLM output',
+          'Answers cited back to source documents inside CareerCopilot workflows',
         ]),
         p('Tap Projects to see where this shows up in shipped work.'),
       ],
@@ -81,7 +81,7 @@ const BUILDERS = {
         bullets([
           'LangGraph, LangChain and Google ADK for agent workflows',
           'Tool calling and structured outputs, validated before use',
-          'Human approval gates and honest fallbacks when models fail',
+          'Preview-before-publish gates in Auto-Poster; CI-gated deploys for CareerCopilot',
         ]),
         p('CareerCopilot AI and Social Media Auto-Poster both run on LangGraph workflows.'),
       ],
@@ -147,7 +147,7 @@ const BUILDERS = {
       p(`${d.profile.availability} He takes on:`),
       bullets(d.profile.services),
       seg(
-        { t: 'Engagements are scoped around shipped, checked systems — agents, retrieval and backends that hold up in production. To start a conversation, email ' },
+        { t: 'Engagements are scoped around shipped systems — agents, retrieval and backends already running for real users. To start a conversation, email ' },
         link(d.contact.email, `mailto:${d.contact.email}`),
         { t: '.' },
       ),
@@ -166,7 +166,7 @@ const BUILDERS = {
           { label: '$ skills', text: 'core skill groups' },
           { label: '$ projects', text: 'featured projects with links' },
           { label: '$ experience', text: 'roles and internships' },
-          { label: '$ achievements', text: 'hack day and CGPA' },
+          { label: '$ achievements', text: 'hack day and live production' },
           { label: '$ cgpa', text: 'education details' },
           { label: '$ hire', text: 'availability and services' },
           { label: '$ contact', text: 'email and socials' },

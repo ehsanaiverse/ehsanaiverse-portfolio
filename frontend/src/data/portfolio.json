@@ -67,10 +67,10 @@
       "AI automation"
     ],
     "approach": [
-      "Deterministic checks around LLM output",
-      "Human approval gates",
-      "Rate limits",
-      "Honest fallbacks"
+      "Preview-before-publish safety",
+      "Simulated-by-default runs",
+      "CI-gated deploys",
+      "Rate limits"
     ],
     "roles": [
       "Agentic AI Engineer",
@@ -81,8 +81,8 @@
     "location": "Haripur, Pakistan",
     "cgpa": 3.85,
     "semester": "6th Semester",
-    "tagline": "AI agents, RAG pipelines and FastAPI backends — built to ship, checked to be honest.",
-    "comment": "Multi-agent systems, RAG pipelines and FastAPI backends for real users and clients — grounded in real data, with deterministic checks and honest fallbacks when models fail."
+    "tagline": "Multi-agent systems, RAG pipelines and FastAPI backends — built in Haripur, running in production.",
+    "comment": "Multi-agent systems, RAG pipelines and FastAPI backends for real users and clients, grounded in real data with deterministic checks around what the model returns."
   },
   "contact": {
     "email": "ehsanullah.contact@gmail.com"
@@ -144,7 +144,9 @@
       "NumPy",
       "Hugging Face",
       "Transformers",
-      "NLP basics"
+      "NLP basics",
+      "AWS",
+      "Redis"
     ]
   },
   "projects": [
@@ -187,7 +189,16 @@
       },
       "category": "Multi-Agent Systems",
       "stack": "LangGraph · FastAPI",
-      "website": "careercopilot-ai-1kc3.onrender.com"
+      "website": "careercopilot-ai-1kc3.onrender.com",
+      "skillTags": [
+        "LangGraph",
+        "LangChain",
+        "FastAPI",
+        "Docker",
+        "RAG",
+        "Python",
+        "Render"
+      ]
     },
     {
       "id": "social-media-auto-poster",
@@ -222,7 +233,13 @@
         "src": "https://raw.githubusercontent.com/ehsanaiverse/social-media-auto-poster/main/docs/screenshots/settings-health.png",
         "alt": "Social Media Auto-Poster settings and health dashboard"
       },
-      "statusLabel": "Local-first"
+      "statusLabel": "Local-first",
+      "skillTags": [
+        "LangGraph",
+        "SQLite",
+        "Python",
+        "AI Automation"
+      ]
     },
     {
       "id": "blood-coord",
@@ -253,7 +270,15 @@
       },
       "category": "Full-Stack Platform",
       "stack": "FastAPI · React",
-      "website": "blood-coord.onrender.com"
+      "website": "blood-coord.onrender.com",
+      "skillTags": [
+        "FastAPI",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "Python",
+        "Render"
+      ]
     },
     {
       "id": "dawacheck-rx",
@@ -280,7 +305,11 @@
       "category": "Hackathon Build",
       "stack": "Gemini · DRAP checks",
       "website": "github.com/ehsanaiverse/dawacheck-rx",
-      "statusLabel": "Hackathon"
+      "statusLabel": "Hackathon",
+      "skillTags": [
+        "Gemini",
+        "Python"
+      ]
     }
   ],
   "suggestedQuestions": [
@@ -294,7 +323,7 @@
     {
       "when": "Now",
       "title": "Freelance AI engineering",
-      "text": "Building multi-agent systems, RAG pipelines and FastAPI backends for clients, with CI-gated deploys and honest failure handling."
+      "text": "Building multi-agent systems, RAG pipelines and FastAPI backends for clients, deployed behind CI checks."
     },
     {
       "when": "2026",
@@ -339,17 +368,17 @@
     {
       "title": "LLM Applications",
       "icon": "bot",
-      "text": "Prompt and context engineering, structured outputs and tool calling, wired into backends that validate what the model returns."
+      "text": "Structured outputs and tool calling in the FastAPI backends behind CareerCopilot AI and Social Media Auto-Poster — resume parsing, ATS scoring and caption help that return data the next step can trust."
     },
     {
       "title": "RAG Systems",
       "icon": "search",
-      "text": "Retrieval over real documents with embeddings and semantic search, so answers stay grounded in source data instead of guesses."
+      "text": "Retrieval inside CareerCopilot AI's workflows, matching resumes to jobs from real listings instead of generic advice. Vector search with FAISS and Chroma, plus vectorless approaches."
     },
     {
       "title": "Multi-Agent Systems",
       "icon": "network",
-      "text": "LangGraph workflows where specialized nodes split planning, retrieval and checking, with human approval gates where it matters."
+      "text": "Six LangGraph workflows in CareerCopilot AI, and a checkpointed publishing pipeline in Auto-Poster where a human previews every post before it goes live."
     }
   ],
   "roadmap": [
@@ -382,7 +411,7 @@
     {
       "title": "LLM & GenAI",
       "icon": "bot",
-      "text": "The core of everything I build: LLM features that are grounded, structured and checked.",
+      "text": "Resume parsing and ATS scoring in CareerCopilot AI, caption help in Auto-Poster — LLM features with a job to do.",
       "skills": [
         "Prompt Engineering",
         "RAG",
@@ -393,7 +422,7 @@
     {
       "title": "Agents & Retrieval",
       "icon": "network",
-      "text": "Stateful agent workflows with retrieval underneath, orchestrated node by node.",
+      "text": "The LangGraph workflows behind CareerCopilot AI and Auto-Poster's SQLite-checkpointed publishing pipeline.",
       "skills": [
         "LangGraph",
         "LangChain",
@@ -405,19 +434,20 @@
     {
       "title": "Backend",
       "icon": "server",
-      "text": "Production-oriented Python APIs with streaming responses and a real database behind them.",
+      "text": "The FastAPI services behind CareerCopilot AI and Blood-Coord, with PostgreSQL underneath and Redis in the stack.",
       "skills": [
         "Python",
         "FastAPI",
         "PostgreSQL",
         "REST APIs",
-        "SSE Streaming"
+        "SSE Streaming",
+        "Redis"
       ]
     },
     {
       "title": "Frontend & Tools",
       "icon": "code",
-      "text": "Interfaces and tooling that make the AI usable, from dashboards to data work.",
+      "text": "React dashboards for Blood-Coord and this portfolio, plus the data tooling behind the scenes.",
       "skills": [
         "React",
         "TypeScript",
@@ -430,10 +460,11 @@
     {
       "title": "Cloud & DevOps",
       "icon": "cloud",
-      "text": "Containerized services with CI checks before anything reaches production.",
+      "text": "Render deploys behind GitHub Actions CI gates — nothing reaches production until the checks pass.",
       "skills": [
         "Docker",
         "GitHub Actions",
+        "AWS",
         "Render",
         "CI/CD"
       ]
@@ -441,7 +472,7 @@
     {
       "title": "Foundations",
       "icon": "layers",
-      "text": "The base layer under the agent work, kept honest at foundation level.",
+      "text": "University coursework and self-study under the agent work — foundation level, stated as such.",
       "skills": [
         "ML Basics",
         "DL Basics",
@@ -458,7 +489,7 @@
       "company": "Freelancing · Remote",
       "bullets": [
         "Building multi-agent systems and RAG pipelines for clients, from requirements to deployed FastAPI backends.",
-        "Deterministic checks and human approval gates around LLM output, so failures stay visible instead of silent."
+        "Preview-before-publish safety and simulated-by-default runs in client automation, with CI-gated deploys to production."
       ],
       "tags": [
         "LangGraph",
@@ -510,10 +541,10 @@
       "text": "Built a prescription reader with medicine verification and Urdu dosage guidance during the hack day, as part of a three-person team."
     },
     {
-      "title": "BS Artificial Intelligence",
-      "placement": "CGPA 3.85 / 4.00",
-      "org": "University of Haripur · 6th Semester",
-      "text": "Studying AI while shipping production projects — agent workflows, retrieval systems and automation tools alongside the degree."
+      "title": "CareerCopilot AI",
+      "placement": "Live in production",
+      "org": "Co-built with Mouzan Raza · Render",
+      "text": "A LangGraph career platform — resume parsing, job matching, ATS scoring and interview coaching — running live with CI-gated deploys."
     }
   ]
 }

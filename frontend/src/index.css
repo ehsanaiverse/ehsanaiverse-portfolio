@@ -130,5 +130,10 @@
   .link-slide:hover::after, .link-slide[aria-current="true"]::after { transform: scaleX(1); }
   .img-fade { mask-image: linear-gradient(to bottom, black 72%, transparent 100%); }
   .coverflow-card { transition: transform .7s cubic-bezier(.22,1,.36,1), opacity .7s; will-change: transform, opacity; }
+  .drawer-in { animation: drawerIn .4s cubic-bezier(.22,1,.36,1) both; }
+  @keyframes drawerIn { from { transform: translateX(48px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .palette-in { animation: paletteIn .3s cubic-bezier(.22,1.2,.36,1) both; }
+  @keyframes paletteIn { from { opacity: 0; transform: translateY(-12px) scale(.98); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .drawer-in, .palette-in { animation: none; } }
   @media (prefers-reduced-motion: reduce) { .coverflow-card { transition: none; } }
 }

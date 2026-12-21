@@ -113,7 +113,7 @@ function ChipRow({ chips, onPick, disabled }) {
 // Reference-style chat assistant: chip taps and keyword questions answer
 // instantly from portfolio.json; other free text goes to the /api/ask
 // agent through useAskAgent (with its offline fallback).
-export default function ChatWidget({ agent, status, data }) {
+export default function ChatWidget({ agent, status, data, openSignal = 0 }) {
   const [open, setOpen] = useState(false)
   const [showTip, setShowTip] = useState(false)
   const [draft, setDraft] = useState('')
@@ -135,6 +135,8 @@ export default function ChatWidget({ agent, status, data }) {
     return () => clearTimeout(id)
   }, [])
   useEffect(() => { if (open) inputRef.current?.focus() }, [open])
+  const [lastSignal, setLastSignal] = useState(0)
+  if (openSignal !== lastSignal) { setLastSignal(openSignal); if (openSignal > 0) setOpen(true) }
   useEffect(() => () => clearTimeout(timerRef.current), [])
   useEffect(() => {
     const el = scrollRef.current

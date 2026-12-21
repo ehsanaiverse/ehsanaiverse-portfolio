@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import Icon from './Icon.jsx'
+import { projectsForSkill } from '../data/skillProjects.js'
 import Reveal from './Reveal.jsx'
 import SectionHeader from './SectionHeader.jsx'
 import { useCountUp } from '../hooks/useCountUp.js'
@@ -97,7 +99,7 @@ export function About({ profile, roadmap }) {
         </div>
 
         <Reveal className="mt-16 flex items-center gap-6">
-          <h3 className="shrink-0 font-heading text-2xl font-bold text-fg">AI Roadmap Mastered</h3>
+          <h3 className="shrink-0 font-heading text-2xl font-bold text-fg">AI Roadmap</h3>
           <span aria-hidden="true" className="h-px flex-1 bg-line" />
         </Reveal>
         <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -114,25 +116,43 @@ export function About({ profile, roadmap }) {
   )
 }
 
-export function Skills({ groups }) {
+export function Skills({ groups, projects = [], selectedSkill, onSkillSelect }) {
+  const [note, setNote] = useState('')
+  const pick = (skill) => {
+    if (projectsForSkill(skill, projects).length > 0) {
+      setNote('')
+      onSkillSelect?.(skill)
+    } else {
+      setNote(`$ ${skill} — in the stack, no featured project showcases it yet.`)
+    }
+  }
   return (
     <section id="skills" className="py-24 sm:py-28">
       <div className="shell">
-        <SectionHeader index="03" label="Technical Skills" title="Technical Skills" />
+        <SectionHeader index="03" label="Technical Skills" title="Technical Skills"
+          sub="Tap a skill to see which featured projects use it." />
         <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {groups.map((group, i) => (
             <Reveal key={group.title} delay={(i % 3) * 110}>
               <CardShell index={i} icon={group.icon} title={group.title} className="flex flex-col">
                 <p className="relative mt-5 text-sm leading-relaxed text-muted">{group.text}</p>
                 <ul className="relative mt-6 space-y-3">
-                  {group.skills.map((skill) => (
-                    <li key={skill} className="flex items-baseline font-mono text-[0.88rem] text-fg">
-                      <span className="mr-2.5 text-accent" aria-hidden="true">▸</span>
-                      <span>{skill}</span>
-                      <span className="leader" aria-hidden="true" />
-                      <span className="text-accent" aria-hidden="true">✓</span>
-                    </li>
-                  ))}
+                  {group.skills.map((skill) => {
+                    const matches = projectsForSkill(skill, projects)
+                    const selected = selectedSkill === skill
+                    return (
+                      <li key={skill}>
+                        <button type="button" onClick={() => pick(skill)} aria-pressed={selected}
+                          title={matches.length ? `Show projects using ${skill}` : `${skill} — no featured project yet`}
+                          className={`flex w-full items-baseline rounded px-1 py-0.5 text-left font-mono text-[0.88rem] transition hover:bg-accent/10 hover:text-accent ${selected ? 'bg-accent/10 text-accent' : 'text-fg'}`}>
+                          <span className="mr-2.5 text-accent" aria-hidden="true">▸</span>
+                          <span>{skill}</span>
+                          <span className="leader" aria-hidden="true" />
+                          <span className="text-accent" aria-hidden="true">✓</span>
+                        </button>
+                      </li>
+                    )
+                  })}
                 </ul>
                 <p className="relative mt-auto pt-6 font-mono text-xs text-muted">
                   <span className="text-accent">$</span> {group.skills.length} skills loaded{' '}
@@ -142,6 +162,7 @@ export function Skills({ groups }) {
             </Reveal>
           ))}
         </div>
+        {note && <p role="status" className="mt-6 text-center font-mono text-sm text-muted">{note}</p>}
       </div>
     </section>
   )

@@ -178,10 +178,10 @@
       "AI automation"
     ],
     "approach": [
-      "Deterministic checks around LLM output",
-      "Human approval gates",
-      "Rate limits",
-      "Honest fallbacks"
+      "Preview-before-publish safety",
+      "Simulated-by-default runs",
+      "CI-gated deploys",
+      "Rate limits"
     ],
     "roles": [
       "Agentic AI Engineer",
@@ -192,8 +192,8 @@
     "location": "Haripur, Pakistan",
     "cgpa": 3.85,
     "semester": "6th Semester",
-    "tagline": "AI agents, RAG pipelines and FastAPI backends — built to ship, checked to be honest.",
-    "comment": "Multi-agent systems, RAG pipelines and FastAPI backends for real users and clients — grounded in real data, with deterministic checks and honest fallbacks when models fail."
+    "tagline": "Multi-agent systems, RAG pipelines and FastAPI backends — built in Haripur, running in production.",
+    "comment": "Multi-agent systems, RAG pipelines and FastAPI backends for real users and clients, grounded in real data with deterministic checks around what the model returns."
   },
   "contact": {
     "email": "ehsanullah.contact@gmail.com"
@@ -255,7 +255,9 @@
       "NumPy",
       "Hugging Face",
       "Transformers",
-      "NLP basics"
+      "NLP basics",
+      "AWS",
+      "Redis"
     ]
   },
   "suggestedQuestions": [

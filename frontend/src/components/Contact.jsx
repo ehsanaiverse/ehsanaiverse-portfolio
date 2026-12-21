@@ -33,7 +33,7 @@ export default function Contact({ profile, email }) {
             <div>
               <SectionHeader index="07" label="Contact" title="Let's Work Together" align="left" />
               <p className="mt-6 leading-relaxed text-muted">
-                Open to freelance projects, remote roles and internships in AI engineering —
+                Open to freelance projects and remote roles in AI engineering —
                 agents, RAG assistants and the backends behind them.
               </p>
               <div className="mt-10 space-y-7">

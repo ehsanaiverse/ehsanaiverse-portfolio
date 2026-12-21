@@ -3,13 +3,20 @@ import Icon from './Icon.jsx'
 import Reveal from './Reveal.jsx'
 import SectionHeader from './SectionHeader.jsx'
 import ExternalLink from './ExternalLink.jsx'
+import CaseStudyDrawer from './CaseStudyDrawer.jsx'
+import { projectsForSkill } from '../data/skillProjects.js'
 
-function ProjectCard({ project, active }) {
+function ProjectCard({ project, active, highlighted, highlightSkill, onCaseStudy }) {
   const [imgLoaded, setImgLoaded] = useState(false)
   const live = project.links.find((l) => l.label === 'Live')
   const code = project.links.find((l) => l.label === 'GitHub')
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-lg border border-line bg-card text-left shadow-2xl">
+    <article className={`relative flex h-full flex-col overflow-hidden rounded-lg border bg-card text-left shadow-2xl ${highlighted ? 'border-accent ring-2 ring-accent/70' : 'border-line'}`}>
+      {highlighted && (
+        <span className="absolute left-4 top-4 z-10 rounded border border-accent/60 bg-black/70 px-2 py-1 font-mono text-[0.68rem] font-semibold text-accent">
+          uses {highlightSkill}
+        </span>
+      )}
       <div className="relative h-44 shrink-0 overflow-hidden bg-raised sm:h-48">
         {project.image ? (
           <img src={project.image.src} alt={project.image.alt} onLoad={() => setImgLoaded(true)}
@@ -31,6 +38,11 @@ function ProjectCard({ project, active }) {
         <p className="mt-4 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-muted">Description</p>
         <p className="mt-1.5 line-clamp-3 text-sm leading-relaxed text-muted">{project.summary}</p>
         {project.credit && <p className="mt-2 text-xs italic text-muted">{project.credit}</p>}
+        <button type="button" onClick={() => onCaseStudy(project)} tabIndex={active ? 0 : -1}
+          aria-label={`Open ${project.name} case study`}
+          className="mt-4 inline-flex w-fit items-center gap-2 rounded-md border border-accent/55 px-3.5 py-1.5 font-mono text-xs font-semibold text-accent transition hover:bg-accent/10">
+          $ case-study <Icon name="arrow" size={13} />
+        </button>
         <dl className="mt-5 grid grid-cols-3 gap-3 border-t border-line pt-4 font-mono text-xs">
           <div>
             <dt className="uppercase tracking-widest text-muted">Stack</dt>
@@ -76,18 +88,31 @@ function ProjectCard({ project, active }) {
   )
 }
 
-export default function ProjectsCarousel({ projects }) {
+export default function ProjectsCarousel({ projects, highlightSkill, onClearHighlight }) {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [drawerProject, setDrawerProject] = useState(null)
+  const highlightedIds = highlightSkill ? projectsForSkill(highlightSkill, projects).map((p) => p.id) : []
   const touchX = useRef(null)
   const count = projects.length
   const go = useCallback((dir) => setIndex((i) => (i + dir + count) % count), [count])
 
   useEffect(() => {
-    if (paused || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined
+    if (paused || drawerProject || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined
     const id = setInterval(() => go(1), 4500)
     return () => clearInterval(id)
-  }, [paused, go])
+  }, [paused, drawerProject, go])
+
+  // Skill highlight: center the first matching project (state adjusted
+  // during render when the prop changes, per React docs).
+  const [lastHighlight, setLastHighlight] = useState(null)
+  if (highlightSkill !== lastHighlight) {
+    setLastHighlight(highlightSkill)
+    if (highlightSkill) {
+      const first = projects.findIndex((p) => highlightedIds.includes(p.id))
+      if (first >= 0) setIndex(first)
+    }
+  }
 
   const offsetOf = (i) => {
     let offset = i - index
@@ -102,6 +127,14 @@ export default function ProjectsCarousel({ projects }) {
         <SectionHeader index="04" label="Featured Projects" title="Featured Projects"
           sub="Intelligent systems that combine LLMs, RAG and automation — shipped, not just demoed." />
       </div>
+      {highlightSkill && (
+        <div className="mt-8 flex justify-center">
+          <button type="button" onClick={onClearHighlight} aria-label={`Clear ${highlightSkill} highlight`}
+            className="inline-flex items-center gap-2.5 rounded-full border border-accent/60 bg-accent/10 px-4 py-1.5 font-mono text-xs font-semibold text-accent transition hover:bg-accent/20">
+            $ projects using {highlightSkill} <span aria-hidden="true">×</span>
+          </button>
+        </div>
+      )}
       <Reveal className="mt-12">
         <div
           className="relative mx-auto h-[36rem] max-w-[90rem] sm:h-[37rem]"
@@ -129,9 +162,12 @@ export default function ProjectsCarousel({ projects }) {
                   pointerEvents: abs > 1 ? 'none' : 'auto',
                 }}
                 aria-hidden={abs !== 0}
-                onClick={() => { if (abs === 1) setIndex(i) }}
+                onClick={(e) => {
+                  if (abs === 1) setIndex(i)
+                  else if (abs === 0 && !e.target.closest('a, button')) setDrawerProject(project)
+                }}
               >
-                <ProjectCard project={project} active={abs === 0} />
+                <ProjectCard project={project} active={abs === 0} highlighted={highlightedIds.includes(project.id)} highlightSkill={highlightSkill} onCaseStudy={setDrawerProject} />
               </div>
             )
           })}
@@ -155,6 +191,7 @@ export default function ProjectsCarousel({ projects }) {
         </div>
         <p className="sr-only" aria-live="polite">Showing {projects[index].name}, project {index + 1} of {count}</p>
       </Reveal>
+      <CaseStudyDrawer project={drawerProject} onClose={() => setDrawerProject(null)} />
     </section>
   )
 }

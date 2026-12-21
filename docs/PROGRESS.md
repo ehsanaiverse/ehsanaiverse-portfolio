@@ -100,3 +100,11 @@ Last updated: 2026-12-21 (Phase 3: full site)
 - [x] Chat panel rebuilt to reference: eu@portfolio header, italic greeting with accent bar, rectangular chips, cream user bubbles, typing dots, follow-up chip rows, launcher hides while open
 - [x] Chip/keyword answers local and instant from portfolio.json (chatAnswers.js); other free text via /api/ask with offline fallback
 - [ ] Owner visual review on dev, then merge to main only when he calls it final
+
+## 13. Content cleanup + creativity bundle (2026-12-22, dev)
+- De-generic copy: grounded/deterministic phrasing kept in hero comment only; expertise/skill/experience lines anchored to CareerCopilot/Auto-Poster/Blood-Coord; footer tagline shortened
+- Achievements: CGPA filler replaced with CareerCopilot live-in-production card; AWS + Redis added to skills; "AI Roadmap" (no Mastered); contact internships removed
+- Case-study drawer per project (problem/built/outcome/facts/trade-offs, Esc/backdrop/X, mobile sheet)
+- Skill click highlights matching projects in carousel (skillTags + aliases, clear chip, foundation-skill note)
+- Ctrl/Cmd+K terminal command palette (sections, ask eu-ai, resume, email/copy, GitHub/LinkedIn, CareerCopilot live) + navbar hint
+- [ ] Owner visual review on dev, then merge to main only when he calls it final

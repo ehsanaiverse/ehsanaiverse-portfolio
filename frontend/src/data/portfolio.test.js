@@ -150,3 +150,31 @@ describe('contact and socials', () => {
     expect(socials.map((s) => s.platform.toLowerCase())).not.toEqual(expect.arrayContaining(['x']))
   })
 })
+
+describe('de-generic content cleanup', () => {
+  it('keeps grounded/deterministic/honest phrasing in one place only', () => {
+    const sections = JSON.stringify({
+      expertise: portfolio.expertise,
+      skillGroups: portfolio.skillGroups,
+      experience: portfolio.experience,
+      tagline: profile.tagline,
+    }).toLowerCase()
+    expect(sections).not.toMatch(/grounded|deterministic|honest/)
+    expect(profile.comment.toLowerCase()).toMatch(/grounded/)
+  })
+
+  it('achievements are real: hack day + live production, no CGPA filler', () => {
+    expect(portfolio.achievements.map((a) => a.title)).toEqual(['Haripur Builders Hack Day', 'CareerCopilot AI'])
+    expect(JSON.stringify(portfolio.achievements)).not.toMatch(/CGPA|Pak Angels/)
+  })
+
+  it('skills include AWS and Redis to match the About/LinkedIn stack', () => {
+    const groups = Object.fromEntries(portfolio.skillGroups.map((g) => [g.title, g.skills]))
+    expect(groups['Cloud & DevOps']).toContain('AWS')
+    expect(groups.Backend).toContain('Redis')
+  })
+
+  it('every project carries skillTags for the highlight mapping', () => {
+    for (const p of projects) expect(p.skillTags.length, p.name).toBeGreaterThan(0)
+  })
+})
