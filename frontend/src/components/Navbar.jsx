@@ -1,10 +1,54 @@
+import { useId, useRef, useState } from 'react'
 import ThemeToggle from './ThemeToggle.jsx'
 
-export default function Navbar({ name, theme, onToggleTheme }) {
+export default function Navbar({ name, theme, onToggleTheme, links, active }) {
+  const listId = useId()
+  const buttonRef = useRef(null)
+  const [open, setOpen] = useState(false)
+
+  function onKeyDown(event) {
+    if (event.key === 'Escape' && open) {
+      setOpen(false)
+      buttonRef.current?.focus()
+    }
+  }
+
   return (
-    <header className="border-b border-line">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5">
-        <p className="font-heading text-lg font-semibold tracking-tight">{name}</p>
+    <header onKeyDown={onKeyDown} className="sticky top-0 z-20 border-b border-line bg-page">
+      <div className="mx-auto flex h-16 max-w-5xl items-center gap-3 px-5">
+        <a href="#hero" className="mr-auto font-heading text-lg font-semibold">
+          {name}
+        </a>
+        <nav aria-label="Primary">
+          <button
+            ref={buttonRef}
+            type="button"
+            aria-expanded={open}
+            aria-controls={listId}
+            onClick={() => setOpen((v) => !v)}
+            className="min-h-11 rounded-md border border-edge px-4 font-medium md:hidden"
+          >
+            Menu
+          </button>
+          <ul
+            id={listId}
+            aria-label="Sections"
+            className={`${open ? 'block' : 'hidden'} absolute inset-x-0 top-full border-b border-line bg-page px-5 py-2 md:static md:flex md:gap-1 md:border-0 md:p-0`}
+          >
+            {links.map(({ id, label }) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  aria-current={active === id ? 'true' : undefined}
+                  onClick={() => setOpen(false)}
+                  className="flex min-h-11 items-center border-b-2 border-transparent px-3 aria-[current=true]:border-fg dark:aria-[current=true]:border-accent aria-[current=true]:font-semibold"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <ThemeToggle theme={theme} onToggle={onToggleTheme} />
       </div>
     </header>
