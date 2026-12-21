@@ -16,3 +16,21 @@ services:
         sync: false
       - key: ALLOWED_ORIGINS
         sync: false
+
+  - type: web
+    name: ehsanullah
+    runtime: static
+    branch: dev
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Baked into the bundle at build time. Not a secret.
+      - key: VITE_API_URL
+        value: https://ehsanaiverse-agent.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
