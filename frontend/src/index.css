@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Colour tokens. Brand palette: gray #2B2D31, silver #D9DADC, yellow #FFC93C.
+  Yellow is the only accent. On light backgrounds it fails contrast as text or
+  as a thin graphic, so there it is used only as a fill with gray text; links,
+  focus rings and marks switch to gray. Ratios are asserted in styles.test.js.
+*/
+:root {
+  --c-bg: #F4F4F5;
+  --c-surface: #FFFFFF;
+  --c-fg: #2B2D31;
+  --c-muted: #585B62;
+  --c-line: #DEDFE2;
+  --c-edge: #797C84;
+  --c-accent: #FFC93C;
+  --c-accent-fg: #2B2D31;
+  --c-link: #2B2D31;
+  --c-focus: #2B2D31;
+  --c-mark: #2B2D31;
+}
+
+.dark {
+  --c-bg: #2B2D31;
+  --c-surface: #34373C;
+  --c-fg: #D9DADC;
+  --c-muted: #A7AAB0;
+  --c-line: #404349;
+  --c-edge: #7C8088;
+  --c-accent: #FFC93C;
+  --c-accent-fg: #2B2D31;
+  --c-link: #FFC93C;
+  --c-focus: #FFC93C;
+  --c-mark: #FFC93C;
+}
+
+@theme inline {
+  --color-page: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-fg: var(--c-fg);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-edge: var(--c-edge);
+  --color-accent: var(--c-accent);
+  --color-accent-fg: var(--c-accent-fg);
+  --color-link: var(--c-link);
+  --color-focus: var(--c-focus);
+  --color-mark: var(--c-mark);
+
+  --font-heading: 'Inter Tight Variable', 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--c-bg);
+    color: var(--c-fg);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-focus);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

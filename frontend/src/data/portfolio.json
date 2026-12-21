@@ -1,0 +1,117 @@
+{
+  "profile": {
+    "name": "Ehsan Ullah",
+    "brand": "ehsanaiverse",
+    "headline": "I build AI agents that ship.",
+    "sub": "Multi-agent systems, RAG pipelines and FastAPI backends, with the architecture, failures and trade-offs documented. Ask my agent anything about my work.",
+    "about": "AI Engineer building multi-agent systems and RAG products with LangGraph, LangChain and FastAPI, deployed with CI and honest failure handling.",
+    "education": "BS Artificial Intelligence, University of Haripur.",
+    "availability": "Open to freelance and remote work only.",
+    "services": [
+      "AI agents",
+      "RAG assistants on client documents",
+      "FastAPI backends",
+      "AI automation"
+    ],
+    "approach": [
+      "Deterministic checks around LLM output",
+      "Human approval gates",
+      "Rate limits",
+      "Honest fallbacks",
+      "No invented numbers"
+    ]
+  },
+  "contact": {
+    "email": "ehsanullah.contact@gmail.com"
+  },
+  "socials": [
+    { "platform": "GitHub", "handle": "@ehsanaiverse" },
+    { "platform": "LinkedIn", "handle": "@ehsanaiverse" },
+    { "platform": "Instagram", "handle": "@ehsanaiverse" },
+    { "platform": "Hugging Face", "handle": "@ehsanaiverse" },
+    { "platform": "Discord", "handle": "@ehsanaiverse" }
+  ],
+  "skills": {
+    "core": [
+      "Python",
+      "LangGraph",
+      "LangChain",
+      "RAG",
+      "Multi-agent systems",
+      "Tool calling",
+      "Structured outputs",
+      "FastAPI",
+      "React",
+      "PostgreSQL",
+      "Docker",
+      "GitHub Actions",
+      "Git"
+    ],
+    "supporting": [
+      "Google ADK",
+      "FAISS",
+      "Chroma",
+      "SSE",
+      "REST",
+      "Pandas",
+      "NumPy",
+      "Hugging Face",
+      "Transformers",
+      "NLP basics"
+    ]
+  },
+  "projects": [
+    {
+      "id": "careercopilot-ai",
+      "name": "CareerCopilot AI",
+      "status": "launch",
+      "kind": "case-study",
+      "summary": "A live AI product, co-built with Mouzan Raza.",
+      "facts": [
+        "Live on Render with CI-gated deploys",
+        "Built around LangGraph workflows",
+        "Includes retrieval inside its workflows",
+        "Ehsan's strongest project: live, co-built, with documented trade-offs"
+      ],
+      "gaps": ["Uses an in-memory store", "Guest-only authentication"],
+      "credit": "Co-built with Mouzan Raza",
+      "internalNotes": "Do not repeat the landing page's unverified user or rating stats."
+    },
+    {
+      "id": "social-media-auto-poster",
+      "name": "Social Media Auto-Poster",
+      "status": "launch",
+      "kind": "case-study",
+      "summary": "A local-first client tool with no public demo, by design.",
+      "facts": [
+        "Real publishing to LinkedIn and Instagram",
+        "Publishing to X is test-only",
+        "Built with LangGraph and SQLite checkpoints",
+        "In real local use for a client"
+      ],
+      "gaps": [],
+      "internalNotes": "Blurred screenshots only. Do not claim TikTok."
+    },
+    {
+      "id": "dawacheck-rx",
+      "name": "DawaCheck Rx",
+      "status": "launch",
+      "kind": "hackathon-strip",
+      "summary": "A hackathon project built by a team of 3.",
+      "facts": [
+        "Built at Haripur Builders Hack Day on 5 Dec 2026",
+        "Team of 3"
+      ],
+      "gaps": [],
+      "internalNotes": "Hackathon story strip only, not a flagship case study."
+    }
+  ],
+  "suggestedQuestions": [
+    "Has he built RAG systems?",
+    "Which projects use multiple agents?",
+    "Is he available for freelance, and for what?",
+    "What has he shipped to production?",
+    "How does he handle agent failures and safety?",
+    "What is his strongest project and why?"
+  ]
+}

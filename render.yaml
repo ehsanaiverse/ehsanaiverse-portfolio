@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: ehsanaiverse-agent
+    runtime: python
+    plan: free
+    branch: dev
+    rootDir: agent
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      # Secrets and per-environment values: set them in the Render dashboard.
+      - key: GROQ_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+
+  - type: web
+    name: ehsanullah
+    runtime: static
+    branch: dev
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Baked into the bundle at build time. Not a secret.
+      - key: VITE_API_URL
+        value: https://ehsanaiverse-agent.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
