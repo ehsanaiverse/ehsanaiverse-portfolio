@@ -71,7 +71,7 @@ export default function App() {
         <Achievements items={portfolio.achievements} />
         <Contact profile={profile} email={contact.email} />
       </main>
-      <Footer profile={profile} socials={socials} email={contact.email} links={NAV.filter((l) => l.id !== 'achievements')} />
+      <Footer profile={profile} socials={socials} email={contact.email} links={NAV.filter((l) => !['home', 'achievements'].includes(l.id))} agentStatus={status} />
       <ChatWidget agent={agent} status={status} data={portfolio} openSignal={chatSignal} />
       {paletteOpen && (
         <CommandPalette open onClose={() => setPaletteOpen(false)} links={NAV}

@@ -75,7 +75,7 @@ export function SocialRail({ socials, email }) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
   const items = [
-    ...socials.filter((s) => !s.footerOnly && s.platform !== 'Discord'),
+    ...socials,
     { platform: 'Email', url: `mailto:${email}` },
   ]
   return (
@@ -94,49 +94,112 @@ export function SocialRail({ socials, email }) {
   )
 }
 
-export function Footer({ profile, socials, email, links }) {
+function useKarachiClock() {
+  const format = () =>
+    new Intl.DateTimeFormat('en-GB', {
+      hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Karachi',
+    }).format(new Date()) + ' PKT'
+  const [time, setTime] = useState(format)
+  useEffect(() => {
+    const tick = () => setTime(format())
+    const id = setInterval(tick, 30000)
+    return () => clearInterval(id)
+  }, [])
+  return time
+}
+
+export function Footer({ profile, socials, email, links, agentStatus = 'ready' }) {
   const year = new Date().getFullYear()
+  const clock = useKarachiClock()
+  const connect = socials.filter((s) => ['GitHub', 'LinkedIn', 'Instagram', 'Facebook'].includes(s.platform))
+  const iconItems = [...connect, { platform: 'Email', url: `mailto:${email}` }]
+  const agentLabel = agentStatus === 'ready' ? 'online' : agentStatus === 'waking' ? 'waking up' : 'offline'
+  const heading = 'font-mono text-[0.8rem] font-bold tracking-widest text-accent'
+  const statusRow = 'flex items-center justify-between gap-4 text-sm'
   return (
-    <footer className="border-t border-line bg-surface/40">
-      <div className="shell grid gap-10 py-14 md:grid-cols-3">
-        <div>
-          <Logo />
-          <p className="mt-4 max-w-xs text-sm text-muted">{profile.tagline}</p>
-          <p className="mt-4 flex items-center gap-2 font-mono text-sm text-fg">
-            <span className="pulse-dot inline-block h-2.5 w-2.5 rounded-full bg-live" aria-hidden="true" />
-            Available for work
-          </p>
+    <footer data-testid="site-footer" className="relative overflow-hidden border-t border-line bg-surface/40">
+      <span aria-hidden="true"
+        className="pointer-events-none absolute -top-10 right-4 select-none font-mono text-[9rem] font-bold leading-none text-fg/[0.04]">
+        eu_
+      </span>
+      <div className="shell relative pb-8 pt-14">
+        <div className="flex flex-wrap items-start justify-between gap-8 border-b border-line pb-10">
+          <div>
+            <span className="font-mono text-3xl font-bold tracking-tight text-fg">
+              ~/eu<span className="text-accent">_</span>
+            </span>
+            <p className="mt-3 max-w-md text-[0.95rem] leading-relaxed text-muted">
+              AI Engineer building multi-agent systems, RAG pipelines and LLM applications that ship.
+            </p>
+            <p className="mt-4 inline-flex items-center gap-2.5 rounded-full border border-line px-3.5 py-1.5 text-[0.82rem] text-fg">
+              <span className="pulse-dot inline-block h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+              Available for freelance &amp; remote work
+            </p>
+          </div>
+          <div className="sm:text-right">
+            <p className="font-mono text-sm text-accent">$ ./hire-ehsan --start</p>
+            <a href="#contact"
+              className="mt-3 inline-block rounded-md bg-accent px-5 py-2.5 font-semibold text-accent-fg transition hover:-translate-y-0.5">
+              Start a project →
+            </a>
+          </div>
         </div>
-        <nav aria-label="Footer">
-          <h3 className="font-mono text-sm font-semibold uppercase tracking-widest text-fg">Navigation</h3>
-          <ul className="mt-4 space-y-2.5">
-            {links.map((l) => (
-              <li key={l.id}><a href={`#${l.id}`} className="text-sm text-muted transition hover:text-accent">{l.label}</a></li>
-            ))}
-          </ul>
-        </nav>
-        <div>
-          <h3 className="font-mono text-sm font-semibold uppercase tracking-widest text-fg">Get in Touch</h3>
-          <ul className="mt-4 space-y-3 text-sm text-muted">
-            <li className="flex items-center gap-2.5"><Icon name="mail" size={16} className="text-accent" />
-              <a href={`mailto:${email}`} className="transition hover:text-accent">{email}</a></li>
-            <li className="flex items-center gap-2.5"><Icon name="pin" size={16} className="text-accent" />{profile.location}</li>
-            <li className="flex items-center gap-2.5"><Icon name="cap" size={16} className="text-accent" />BS AI, University of Haripur</li>
-          </ul>
+
+        <div className="grid gap-10 border-b border-line py-10 sm:grid-cols-3">
+          <nav aria-label="Footer">
+            <h3 className={heading}>[ NAVIGATE ]</h3>
+            <ul className="mt-4 space-y-2.5">
+              {links.map((l) => (
+                <li key={l.id}><a href={`#${l.id}`} className="text-sm text-muted transition hover:text-accent">{l.label}</a></li>
+              ))}
+            </ul>
+          </nav>
+          <div>
+            <h3 className={heading}>[ CONNECT ]</h3>
+            <ul className="mt-4 space-y-2.5">
+              {connect.map((s) => (
+                <li key={s.platform}>
+                  <ExternalLink href={s.url} context={s.platform} className="text-sm text-muted transition hover:text-accent">
+                    {s.platform} <span aria-hidden="true">↗</span>
+                  </ExternalLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className={heading}>[ SYSTEM STATUS ]</h3>
+            <div className="mt-4 space-y-2.5">
+              <p className={statusRow}><span className="text-muted">eu-ai agent</span>
+                <span className="font-medium text-fg">
+                  <span aria-hidden="true" className={agentStatus === 'ready' ? 'text-accent' : 'text-muted'}>● </span>
+                  {agentLabel}
+                </span></p>
+              <p className={statusRow}><span className="text-muted">Location</span>
+                <span className="font-medium text-fg">{profile.location}</span></p>
+              <p className={statusRow}><span className="text-muted">Local time</span>
+                <span className="font-mono font-medium text-fg" data-testid="footer-clock">{clock}</span></p>
+              <p className={statusRow}><span className="text-muted">Command palette</span>
+                <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[0.7rem] text-fg">Ctrl + K</kbd></p>
+            </div>
+          </div>
         </div>
-      </div>
-      <div className="border-t border-line">
-        <div className="shell flex flex-wrap items-center justify-between gap-4 py-5">
+
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-6">
           <p className="font-mono text-xs text-muted">© {year} {profile.name} · {profile.brand}</p>
+          <p className="font-mono text-xs text-muted">built with React + FastAPI</p>
           <div className="flex items-center gap-2">
-            {[...socials, { platform: 'Email', url: `mailto:${email}` }].map((s) => (
+            {iconItems.map((s) => (
               <ExternalLink key={s.platform} href={s.url} context={s.platform}
-                className="flex h-10 w-10 items-center justify-center rounded-md text-fg transition hover:bg-card hover:text-accent">
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-card text-fg transition hover:-translate-y-0.5 hover:border-accent hover:text-accent">
                 <SocialIcon platform={s.platform} size={18} />
                 <span className="sr-only">{s.platform}</span>
               </ExternalLink>
             ))}
           </div>
+          <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="font-mono text-xs text-accent transition hover:-translate-y-0.5">
+            ↑ back to top
+          </button>
         </div>
       </div>
     </footer>
