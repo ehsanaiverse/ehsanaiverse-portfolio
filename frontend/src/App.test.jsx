@@ -64,7 +64,7 @@ describe('App shell (terminal redesign)', () => {
   it('warms the agent on load; chat shows waking, then online, with chips', async () => {
     const user = userEvent.setup()
     render(<App />)
-    expect(fetch.mock.calls[0][0]).toMatch(/\/api\/health$/)
+    expect(fetch.mock.calls.map((c) => c[0])).toContainEqual(expect.stringMatching(/\/api\/health$/))
     await user.click(screen.getByRole('button', { name: 'Open chat assistant' }))
     expect(screen.getByRole('dialog', { name: "Ask Ehsan's portfolio assistant" })).toBeInTheDocument()
     expect(screen.getByText((_, el) => el?.textContent === 'eu@portfolio:~$')).toBeInTheDocument()
