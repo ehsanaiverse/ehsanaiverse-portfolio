@@ -61,6 +61,44 @@ describe('ChatWidget (reference assistant)', () => {
     expect(agent.submit).toHaveBeenCalledWith('Tell me something unusual')
   })
 
+  it('hides launcher + tooltip while footer is in view, panel stays usable', async () => {
+    let ioCallback
+    vi.stubGlobal('IntersectionObserver', class {
+      constructor(cb) { ioCallback = cb }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    })
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+    render(
+      <>
+        <footer data-testid="site-footer">footer</footer>
+        <ChatWidget agent={idleAgent} status="ready" data={portfolio} />
+      </>,
+    )
+    const launcher = screen.getByTestId('chat-launcher')
+    expect(launcher).not.toHaveClass('opacity-0')
+
+    // Footer scrolls into view: launcher fades out and is inert.
+    await act(async () => { ioCallback([{ isIntersecting: true }]) })
+    expect(launcher).toHaveClass('opacity-0', 'pointer-events-none')
+    expect(launcher).toHaveAttribute('tabindex', '-1')
+
+    // Scrolling back up restores it.
+    await act(async () => { ioCallback([{ isIntersecting: false }]) })
+    expect(launcher).not.toHaveClass('opacity-0')
+
+    // Panel-open exception: open chat, footer enters, panel stays;
+    // closing while in the footer keeps the launcher hidden.
+    await openChat(user)
+    await act(async () => { ioCallback([{ isIntersecting: true }]) })
+    expect(screen.getByPlaceholderText('Ask about Ehsan...')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Close chat' }))
+    expect(screen.getByTestId('chat-launcher')).toHaveClass('opacity-0', 'pointer-events-none')
+    await act(async () => { ioCallback([{ isIntersecting: false }]) })
+    expect(screen.getByTestId('chat-launcher')).not.toHaveClass('opacity-0')
+  })
+
   it('send button disabled when empty, enabled with text', async () => {
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
     render(<ChatWidget agent={idleAgent} status="ready" data={portfolio} />)

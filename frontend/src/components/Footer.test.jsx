@@ -34,6 +34,13 @@ describe('Footer', () => {
     expect(screen.getByText('Haripur, Pakistan')).toBeInTheDocument()
   })
 
+  it('ends right after the bottom bar, no excess empty padding below', () => {
+    const { container } = renderFooter()
+    expect(container.querySelector('[data-testid="site-footer"]')).not.toBeNull()
+    expect(container.innerHTML).not.toMatch(/pb-44|pb-40/)
+    expect(screen.getByRole('button', { name: /back to top/ })).toBeInTheDocument()
+  })
+
   it('back to top smooth-scrolls to the top', () => {
     const scrollTo = vi.fn()
     vi.stubGlobal('scrollTo', scrollTo)

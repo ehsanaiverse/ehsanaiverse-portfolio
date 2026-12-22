@@ -115,6 +115,7 @@ function ChipRow({ chips, onPick, disabled }) {
 // agent through useAskAgent (with its offline fallback).
 export default function ChatWidget({ agent, status, data, openSignal = 0 }) {
   const [open, setOpen] = useState(false)
+  const [footerInView, setFooterInView] = useState(false)
   const [showTip, setShowTip] = useState(false)
   const [draft, setDraft] = useState('')
   const [typing, setTyping] = useState(false)
@@ -133,6 +134,20 @@ export default function ChatWidget({ agent, status, data, openSignal = 0 }) {
   useEffect(() => {
     const id = setTimeout(() => setShowTip(true), 3500)
     return () => clearTimeout(id)
+  }, [])
+  // Hide the launcher + tooltip while the footer is on screen so they
+  // never overlap the footer bottom bar / back-to-top. The open panel
+  // is unaffected; closing it in the footer keeps the launcher hidden
+  // until the visitor scrolls back up.
+  useEffect(() => {
+    const footer = document.querySelector('[data-testid="site-footer"]')
+    if (!footer || typeof IntersectionObserver === 'undefined') return undefined
+    const io = new IntersectionObserver(
+      (entries) => setFooterInView(entries.some((e) => e.isIntersecting)),
+      { threshold: 0 },
+    )
+    io.observe(footer)
+    return () => io.disconnect()
   }, [])
   useEffect(() => { if (open) inputRef.current?.focus() }, [open])
   const [lastSignal, setLastSignal] = useState(0)
@@ -317,7 +332,8 @@ export default function ChatWidget({ agent, status, data, openSignal = 0 }) {
       </div>
 
       {!open && showTip && (
-        <div className="chat-pop chat-tip max-w-[16rem] rounded-lg border border-accent/45 bg-card px-5 py-3.5 text-center font-mono text-[0.82rem] leading-relaxed text-fg shadow-xl">
+        <div aria-hidden={footerInView}
+          className={`${footerInView ? 'pointer-events-none translate-y-4 opacity-0' : 'chat-pop'} chat-tip max-w-[16rem] rounded-lg border border-accent/45 bg-card px-5 py-3.5 text-center font-mono text-[0.82rem] leading-relaxed text-fg shadow-xl transition-all duration-300`}>
           <span className="text-accent">$</span> hi! I&apos;m <span className="text-accent">eu-ai</span> — ask me anything about Ehsan
           <span className="blink ml-1.5 inline-block h-3.5 w-2 translate-y-0.5 bg-accent" aria-hidden="true" />
         </div>
@@ -325,7 +341,9 @@ export default function ChatWidget({ agent, status, data, openSignal = 0 }) {
       {!open && (
         <button type="button" onClick={() => setOpen(true)}
           aria-label="Open chat assistant" aria-expanded={open}
-          className="fab-in relative flex min-h-14 items-center gap-2.5 rounded-full bg-accent px-6 font-mono font-semibold text-accent-fg shadow-2xl transition hover:brightness-110">
+          aria-hidden={footerInView} tabIndex={footerInView ? -1 : undefined}
+          data-testid="chat-launcher"
+          className={`${footerInView ? 'pointer-events-none translate-y-4 opacity-0' : 'fab-in'} relative flex min-h-14 items-center gap-2.5 rounded-full bg-accent px-6 font-mono font-semibold text-accent-fg shadow-2xl transition-all duration-300 hover:brightness-110`}>
           <Icon name="chat" size={20} />
           Ask Me Anything
           <span aria-hidden="true" className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-white font-mono text-xs font-bold text-[#232428] shadow">1</span>

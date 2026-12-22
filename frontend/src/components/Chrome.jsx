@@ -117,12 +117,12 @@ export function Footer({ profile, socials, email, links, agentStatus = 'ready' }
   const heading = 'font-mono text-[0.8rem] font-bold tracking-widest text-accent'
   const statusRow = 'flex items-center justify-between gap-4 text-sm'
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-surface/40">
+    <footer data-testid="site-footer" className="relative overflow-hidden border-t border-line bg-surface/40">
       <span aria-hidden="true"
         className="pointer-events-none absolute -top-10 right-4 select-none font-mono text-[9rem] font-bold leading-none text-fg/[0.04]">
         eu_
       </span>
-      <div className="shell relative pb-44 pt-14 sm:pb-40">
+      <div className="shell relative pb-8 pt-14">
         <div className="flex flex-wrap items-start justify-between gap-8 border-b border-line pb-10">
           <div>
             <span className="font-mono text-3xl font-bold tracking-tight text-fg">
