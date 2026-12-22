@@ -129,25 +129,23 @@ describe('content that must stay out', () => {
 })
 
 describe('contact and socials', () => {
-  it('has the contact email and the five profile links', () => {
+  it('has the contact email and the four profile links', () => {
     expect(contact.email).toBe('ehsanullah.contact@gmail.com')
     const urls = Object.fromEntries(socials.map((s) => [s.platform, s.url]))
     expect(urls).toMatchObject({
       GitHub: 'https://github.com/ehsanaiverse',
       LinkedIn: 'https://www.linkedin.com/in/ehsanaiverse',
       Instagram: 'https://www.instagram.com/ehsanaiverse',
-      Discord: 'https://discord.com/users/1450082729881505824',
     })
     expect(urls.Facebook).toBe('https://www.facebook.com/ehsanaiverse')
     expect(urls['Hugging Face']).toBeUndefined()
   })
 
-  it('puts Facebook in the rail, Discord footer-only, and has no X', () => {
+  it('has Facebook, no Discord, and no X', () => {
     const facebook = socials.find((s) => s.platform === 'Facebook')
     expect(facebook.url).toBe('https://www.facebook.com/ehsanaiverse')
-    expect(facebook.footerOnly).toBeUndefined()
-    expect(socials.filter((s) => s.footerOnly).map((s) => s.platform)).toEqual(['Discord'])
-    expect(socials.map((s) => s.platform.toLowerCase())).not.toEqual(expect.arrayContaining(['x']))
+    expect(socials.map((s) => s.platform)).toEqual(['GitHub', 'LinkedIn', 'Instagram', 'Facebook'])
+    expect(socials.map((s) => s.platform.toLowerCase())).not.toEqual(expect.arrayContaining(['x', 'discord']))
   })
 })
 
