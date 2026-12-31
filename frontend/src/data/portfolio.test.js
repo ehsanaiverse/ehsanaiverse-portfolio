@@ -44,6 +44,12 @@ describe('work projects', () => {
     })
   })
 
+  it('shows a real Blood-Coord landing screenshot on the card', () => {
+    const image = byName('Blood-Coord').image
+    expect(image.src).toBe('/projects/blood-coord.svg')
+    expect(image.alt).toMatch(/Blood-Coord landing page/)
+  })
+
   it('credits the co-builder exactly', () => {
     expect(byName('CareerCopilot AI').credit).toBe('Co-built with Mouzan Raza.')
     expect(byName('Blood-Coord').credit).toBe("Prototype by Mouzan Raza. I'm a contributor.")

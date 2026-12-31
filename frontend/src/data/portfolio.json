@@ -265,6 +265,10 @@
       "category": "Full-Stack Platform",
       "stack": "FastAPI · React",
       "website": "blood-coord.onrender.com",
+      "image": {
+        "src": "/projects/blood-coord.svg",
+        "alt": "Blood-Coord landing page: blood when it is needed, matched in minutes, with Become a donor and Request blood actions"
+      },
       "skillTags": [
         "FastAPI",
         "React",
