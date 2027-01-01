@@ -75,7 +75,7 @@ describe('App shell (terminal redesign)', () => {
     expect(await screen.findByText(/agent is online/i)).toBeInTheDocument()
   })
 
-  it('projects carousel has arrows, dots and the four featured projects', async () => {
+  it('projects carousel has arrows, dots and the five featured projects', async () => {
     const user = userEvent.setup()
     render(<App />)
     expect(screen.getByRole('button', { name: 'Next project' })).toBeInTheDocument()

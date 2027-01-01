@@ -235,6 +235,49 @@
       ]
     },
     {
+      "id": "ai-agent-platform",
+      "name": "AI Agent Platform",
+      "status": "launch",
+      "kind": "case-study",
+      "summary": "WhatsApp AI assistant platform: messages arrive through the WhatsApp Cloud API and a LangGraph agent replies with tools and saved conversation memory. Still in development, so no live demo yet.",
+      "facts": [
+        "WhatsApp Cloud API webhooks with HMAC signature checks",
+        "Conversation memory saved in PostgreSQL",
+        "Stack: LangGraph, FastAPI, PostgreSQL"
+      ],
+      "gaps": [
+        "Deployment is being fixed; not live yet",
+        "Meta app still in development mode, so it does not serve real contacts yet"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/ehsanaiverse/ai-agent-platform"
+        }
+      ],
+      "caseStudy": {
+        "problem": "Businesses get customer messages on WhatsApp, but wiring an LLM agent to it safely means webhook verification, conversation memory and tool use all have to work together.",
+        "built": "A channel-agnostic backend in FastAPI: WhatsApp messages are normalized by an adapter, then a LangGraph agent with calculator, datetime, web search and HTTP tools replies, with users, conversations and messages stored in PostgreSQL.",
+        "outcome": "In development. The agent, tools and WhatsApp webhook are built and tested; the deployment is being fixed and the Meta app is not live yet, so there is no public demo."
+      },
+      "category": "WhatsApp AI Agent",
+      "stack": "LangGraph · FastAPI",
+      "website": "github.com/ehsanaiverse/ai-agent-platform",
+      "image": {
+        "src": "/projects/ai-agent-platform.svg",
+        "alt": "AI Agent Platform architecture flow: WhatsApp customer message through the Meta WhatsApp Cloud API webhook into the FastAPI backend"
+      },
+      "statusLabel": "In development",
+      "skillTags": [
+        "LangGraph",
+        "LangChain",
+        "FastAPI",
+        "PostgreSQL",
+        "Python",
+        "AI Automation"
+      ]
+    },
+    {
       "id": "blood-coord",
       "name": "Blood-Coord",
       "status": "launch",

@@ -295,6 +295,21 @@
       "gaps": []
     },
     {
+      "id": "ai-agent-platform",
+      "name": "AI Agent Platform",
+      "kind": "case-study",
+      "summary": "WhatsApp AI assistant platform: messages arrive through the WhatsApp Cloud API and a LangGraph agent replies with tools and saved conversation memory. Still in development, so no live demo yet.",
+      "facts": [
+        "WhatsApp Cloud API webhooks with HMAC signature checks",
+        "Conversation memory saved in PostgreSQL",
+        "Stack: LangGraph, FastAPI, PostgreSQL"
+      ],
+      "gaps": [
+        "Deployment is being fixed; not live yet",
+        "Meta app still in development mode, so it does not serve real contacts yet"
+      ]
+    },
+    {
       "id": "blood-coord",
       "name": "Blood-Coord",
       "kind": "case-study",

@@ -15,9 +15,9 @@ afterEach(() => vi.unstubAllGlobals())
 describe('skill -> project mapping', () => {
   it('maps tagged skills and aliases to real projects', () => {
     const names = (skill) => projectsForSkill(skill, portfolio.projects).map((p) => p.name)
-    expect(names('LangGraph')).toEqual(['CareerCopilot AI', 'Social Media Auto-Poster'])
-    expect(names('FastAPI')).toEqual(['CareerCopilot AI', 'Blood-Coord'])
-    expect(names('REST APIs')).toEqual(['CareerCopilot AI', 'Blood-Coord'])
+    expect(names('LangGraph')).toEqual(['CareerCopilot AI', 'Social Media Auto-Poster', 'AI Agent Platform'])
+    expect(names('FastAPI')).toEqual(['CareerCopilot AI', 'AI Agent Platform', 'Blood-Coord'])
+    expect(names('REST APIs')).toEqual(['CareerCopilot AI', 'AI Agent Platform', 'Blood-Coord'])
     expect(names('React')).toEqual(['Blood-Coord'])
     expect(names('Gemini')).toEqual(['DawaCheck Rx'])
   })

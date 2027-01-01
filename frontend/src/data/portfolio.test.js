@@ -16,8 +16,8 @@ describe('hero copy', () => {
 describe('work projects', () => {
   const work = projects.filter((p) => p.kind === 'case-study')
 
-  it('lists CareerCopilot AI, Auto-Poster, then Blood-Coord, best first', () => {
-    expect(work.map((p) => p.name)).toEqual(['CareerCopilot AI', 'Social Media Auto-Poster', 'Blood-Coord'])
+  it('lists CareerCopilot AI, Auto-Poster, AI Agent Platform, then Blood-Coord, best first', () => {
+    expect(work.map((p) => p.name)).toEqual(['CareerCopilot AI', 'Social Media Auto-Poster', 'AI Agent Platform', 'Blood-Coord'])
   })
 
   it('links CareerCopilot AI to its live site and repo', () => {
@@ -35,6 +35,16 @@ describe('work projects', () => {
     expect(poster.statusLabel).toBe('Local-first')
     expect(poster.summary).toMatch(/no hosted demo/)
     expect(poster.summary.toLowerCase()).not.toContain('tiktok')
+  })
+
+  it('links AI Agent Platform to its repo only, honestly in development', () => {
+    const platform = byName('AI Agent Platform')
+    expect(hrefs(platform)).toEqual({
+      GitHub: 'https://github.com/ehsanaiverse/ai-agent-platform',
+    })
+    expect(platform.statusLabel).toBe('In development')
+    expect(platform.summary).toMatch(/no live demo yet/)
+    expect(platform.image.src).toBe('/projects/ai-agent-platform.svg')
   })
 
   it('links Blood-Coord to its live site and repo', () => {
