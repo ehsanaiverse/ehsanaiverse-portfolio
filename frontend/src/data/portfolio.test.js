@@ -50,6 +50,13 @@ describe('work projects', () => {
     expect(image.alt).toMatch(/Blood-Coord landing page/)
   })
 
+  it('serves every project picture locally, never from an external host', () => {
+    for (const p of projects) {
+      expect(p.image?.src, p.name).toMatch(/^\/projects\/[a-z0-9-]+\.svg$/)
+      expect(p.image?.alt?.trim().length, p.name).toBeGreaterThan(0)
+    }
+  })
+
   it('gives CareerCopilot AI and Auto-Poster the LangGraph workflow fact', () => {
     const fact = 'LangGraph multi-step agent workflows where specialized nodes split the work.'
     expect(byName('CareerCopilot AI').facts).toContain(fact)

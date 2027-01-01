@@ -177,7 +177,7 @@
         "outcome": "Live in production on Render with CI-gated deploys. Known trade-offs are documented on the card, not hidden."
       },
       "image": {
-        "src": "https://raw.githubusercontent.com/ehsanaiverse/CareerCopilot_AI/main/docs/screenshots/jobs.png",
+        "src": "/projects/careercopilot-ai.svg",
         "alt": "CareerCopilot AI jobs screen: AI-matched job search"
       },
       "category": "Multi-Agent Systems",
@@ -223,7 +223,7 @@
       "stack": "LangGraph · SQLite",
       "website": "github.com/ehsanaiverse",
       "image": {
-        "src": "https://raw.githubusercontent.com/ehsanaiverse/social-media-auto-poster/main/docs/screenshots/settings-health.png",
+        "src": "/projects/social-media-auto-poster.svg",
         "alt": "Social Media Auto-Poster settings and health dashboard"
       },
       "statusLabel": "Local-first",
@@ -295,7 +295,7 @@
       ],
       "note": "Haripur Builders Hack Day, 5 Dec 2026, team of 3.",
       "image": {
-        "src": "https://raw.githubusercontent.com/ehsanaiverse/dawacheck-rx/main/docs/visual_workflows/01_complete_system_workflow.png",
+        "src": "/projects/dawacheck-rx.svg",
         "alt": "DawaCheck Rx complete system workflow diagram"
       },
       "category": "Hackathon Build",
