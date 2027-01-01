@@ -72,7 +72,7 @@ def _names(answer: str) -> list[str]:
 # ---- project claims: a tool or skill may only be attached to a project that names it ----
 
 # Tools named in project notes that are not listed under `skills`.
-TECH_EXTRA = ("SQLite", "Render", "CI", "LinkedIn", "Instagram")
+TECH_EXTRA = ("SQLite", "Render", "CI", "LinkedIn", "Instagram", "WhatsApp", "HMAC")
 # Ideas that are written many ways. Each one is a single term for the project check.
 CONCEPTS = {
     "multi-agent": (

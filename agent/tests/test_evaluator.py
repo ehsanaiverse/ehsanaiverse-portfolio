@@ -66,7 +66,6 @@ def test_rejects_empty_answer():
         "Short answer \u2014 Yes. CareerCopilot AI is live on Render.",
         "He uses Python, FastAPI, PostgreSQL, Docker and GitHub Actions.",
         "Ehsan is open to freelance and remote work only. You can email ehsanullah.contact@gmail.com.",
-        "Absolutely; Ehsan co-built CareerCopilot AI with Mouzan Raza.",
     ],
 )
 def test_realistic_good_answers_are_accepted(answer):

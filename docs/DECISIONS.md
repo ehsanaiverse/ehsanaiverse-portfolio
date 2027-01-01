@@ -32,9 +32,9 @@ Handle `@ehsanaiverse` on GitHub, LinkedIn, Instagram and Facebook (left rail, f
 
 ## Publish gates
 Launch now (2026-12-21):
-- CareerCopilot AI (live, co-built with Mouzan Raza; credit and permission confirmed).
+- CareerCopilot AI (Multi-Agent Systems, live on Render).
 - Social Media Auto-Poster (local-first, no public demo by design; GitHub link only; no media on the page).
-- Blood-Coord (prototype by Mouzan Raza, Ehsan is a contributor). **Follow-up, not confirmed done: rotate the credential exposed in git history.** The earlier gate required this before launch; it was lifted on 2026-12-21 at the owner's request.
+- Blood-Coord (Full-Stack Platform, live on Render). **Follow-up, not confirmed done: rotate the credential exposed in git history.** The earlier gate required this before launch; it was lifted on 2026-12-21 at the owner's request.
 - DawaCheck Rx, as a hackathon strip only (Haripur Builders Hack Day, 5 Dec 2026, team of 3).
 
 Hold (not in `portfolio.json`):

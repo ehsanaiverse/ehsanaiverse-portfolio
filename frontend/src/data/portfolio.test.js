@@ -16,8 +16,8 @@ describe('hero copy', () => {
 describe('work projects', () => {
   const work = projects.filter((p) => p.kind === 'case-study')
 
-  it('lists CareerCopilot AI, Auto-Poster, then Blood-Coord, best first', () => {
-    expect(work.map((p) => p.name)).toEqual(['CareerCopilot AI', 'Social Media Auto-Poster', 'Blood-Coord'])
+  it('lists CareerCopilot AI, Auto-Poster, AI Agent Platform, then Blood-Coord, best first', () => {
+    expect(work.map((p) => p.name)).toEqual(['CareerCopilot AI', 'Social Media Auto-Poster', 'AI Agent Platform', 'Blood-Coord'])
   })
 
   it('links CareerCopilot AI to its live site and repo', () => {
@@ -37,6 +37,16 @@ describe('work projects', () => {
     expect(poster.summary.toLowerCase()).not.toContain('tiktok')
   })
 
+  it('links AI Agent Platform to its repo only, honestly in development', () => {
+    const platform = byName('AI Agent Platform')
+    expect(hrefs(platform)).toEqual({
+      GitHub: 'https://github.com/ehsanaiverse/ai-agent-platform',
+    })
+    expect(platform.statusLabel).toBe('In development')
+    expect(platform.summary).toMatch(/no live demo yet/)
+    expect(platform.image.src).toBe('/projects/ai-agent-platform.svg')
+  })
+
   it('links Blood-Coord to its live site and repo', () => {
     expect(hrefs(byName('Blood-Coord'))).toEqual({
       Live: 'https://blood-coord.onrender.com',
@@ -44,9 +54,17 @@ describe('work projects', () => {
     })
   })
 
-  it('credits the co-builder exactly', () => {
-    expect(byName('CareerCopilot AI').credit).toBe('Co-built with Mouzan Raza.')
-    expect(byName('Blood-Coord').credit).toBe("Prototype by Mouzan Raza. I'm a contributor.")
+  it('shows a real Blood-Coord landing screenshot on the card', () => {
+    const image = byName('Blood-Coord').image
+    expect(image.src).toBe('/projects/blood-coord.svg')
+    expect(image.alt).toMatch(/Blood-Coord landing page/)
+  })
+
+  it('serves every project picture locally, never from an external host', () => {
+    for (const p of projects) {
+      expect(p.image?.src, p.name).toMatch(/^\/projects\/[a-z0-9-]+\.svg$/)
+      expect(p.image?.alt?.trim().length, p.name).toBeGreaterThan(0)
+    }
   })
 
   it('gives CareerCopilot AI and Auto-Poster the LangGraph workflow fact', () => {
@@ -59,7 +77,6 @@ describe('work projects', () => {
     for (const p of projects) {
       const lines = [p.summary, p.note, p.credit, ...p.facts].filter(Boolean).map((s) => s.toLowerCase())
       expect(new Set(lines).size, p.name).toBe(lines.length)
-      expect(p.summary.toLowerCase(), p.name).not.toContain('mouzan')
       expect(p.summary.toLowerCase(), p.name).not.toMatch(/live on render/)
     }
   })

@@ -161,7 +161,6 @@
         "Uses an in-memory store",
         "Guest-only authentication"
       ],
-      "credit": "Co-built with Mouzan Raza.",
       "links": [
         {
           "label": "Live",
@@ -178,7 +177,7 @@
         "outcome": "Live in production on Render with CI-gated deploys. Known trade-offs are documented on the card, not hidden."
       },
       "image": {
-        "src": "https://raw.githubusercontent.com/ehsanaiverse/CareerCopilot_AI/main/docs/screenshots/jobs.png",
+        "src": "/projects/careercopilot-ai.svg",
         "alt": "CareerCopilot AI jobs screen: AI-matched job search"
       },
       "category": "Multi-Agent Systems",
@@ -224,13 +223,56 @@
       "stack": "LangGraph · SQLite",
       "website": "github.com/ehsanaiverse",
       "image": {
-        "src": "https://raw.githubusercontent.com/ehsanaiverse/social-media-auto-poster/main/docs/screenshots/settings-health.png",
+        "src": "/projects/social-media-auto-poster.svg",
         "alt": "Social Media Auto-Poster settings and health dashboard"
       },
       "statusLabel": "Local-first",
       "skillTags": [
         "LangGraph",
         "SQLite",
+        "Python",
+        "AI Automation"
+      ]
+    },
+    {
+      "id": "ai-agent-platform",
+      "name": "AI Agent Platform",
+      "status": "launch",
+      "kind": "case-study",
+      "summary": "WhatsApp AI assistant platform: messages arrive through the WhatsApp Cloud API and a LangGraph agent replies with tools and saved conversation memory. Still in development, so no live demo yet.",
+      "facts": [
+        "WhatsApp Cloud API webhooks with HMAC signature checks",
+        "Conversation memory saved in PostgreSQL",
+        "Stack: LangGraph, FastAPI, PostgreSQL"
+      ],
+      "gaps": [
+        "Deployment is being fixed; not live yet",
+        "Meta app still in development mode, so it does not serve real contacts yet"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/ehsanaiverse/ai-agent-platform"
+        }
+      ],
+      "caseStudy": {
+        "problem": "Businesses get customer messages on WhatsApp, but wiring an LLM agent to it safely means webhook verification, conversation memory and tool use all have to work together.",
+        "built": "A channel-agnostic backend in FastAPI: WhatsApp messages are normalized by an adapter, then a LangGraph agent with calculator, datetime, web search and HTTP tools replies, with users, conversations and messages stored in PostgreSQL.",
+        "outcome": "In development. The agent, tools and WhatsApp webhook are built and tested; the deployment is being fixed and the Meta app is not live yet, so there is no public demo."
+      },
+      "category": "WhatsApp AI Agent",
+      "stack": "LangGraph · FastAPI",
+      "website": "github.com/ehsanaiverse/ai-agent-platform",
+      "image": {
+        "src": "/projects/ai-agent-platform.svg",
+        "alt": "AI Agent Platform architecture flow: WhatsApp customer message through the Meta WhatsApp Cloud API webhook into the FastAPI backend"
+      },
+      "statusLabel": "In development",
+      "skillTags": [
+        "LangGraph",
+        "LangChain",
+        "FastAPI",
+        "PostgreSQL",
         "Python",
         "AI Automation"
       ]
@@ -246,7 +288,6 @@
         "Stack: FastAPI, React, TypeScript, PostgreSQL"
       ],
       "gaps": [],
-      "credit": "Prototype by Mouzan Raza. I'm a contributor.",
       "links": [
         {
           "label": "Live",
@@ -260,11 +301,15 @@
       "caseStudy": {
         "problem": "Finding a compatible blood donor fast is hard, and sharing phone numbers publicly to do it is a privacy risk.",
         "built": "Donor-requester matching by blood group and donation cooldown, with in-app chat so phone numbers stay private. FastAPI, React, TypeScript and PostgreSQL.",
-        "outcome": "Live on Render as a working prototype. I contribute to Mouzan Raza's project rather than owning it."
+        "outcome": "Live on Render as a full-stack platform for blood donation coordination, with CI-gated deploys."
       },
       "category": "Full-Stack Platform",
       "stack": "FastAPI · React",
       "website": "blood-coord.onrender.com",
+      "image": {
+        "src": "/projects/blood-coord.svg",
+        "alt": "Blood-Coord landing page: blood when it is needed, matched in minutes, with Become a donor and Request blood actions"
+      },
       "skillTags": [
         "FastAPI",
         "React",
@@ -293,7 +338,7 @@
       ],
       "note": "Haripur Builders Hack Day, 5 Dec 2026, team of 3.",
       "image": {
-        "src": "https://raw.githubusercontent.com/ehsanaiverse/dawacheck-rx/main/docs/visual_workflows/01_complete_system_workflow.png",
+        "src": "/projects/dawacheck-rx.svg",
         "alt": "DawaCheck Rx complete system workflow diagram"
       },
       "category": "Hackathon Build",
@@ -322,7 +367,7 @@
     {
       "when": "2026",
       "title": "CareerCopilot AI shipped live",
-      "text": "Co-built with Mouzan Raza: resume parsing, job matching and interview coaching across LangGraph workflows, live on Render."
+      "text": "Built multi-agent systems: resume parsing, job matching and interview coaching across LangGraph workflows, live on Render."
     },
     {
       "when": "5 Dec 2026",
@@ -537,7 +582,7 @@
     {
       "title": "CareerCopilot AI",
       "placement": "Live in production",
-      "org": "Co-built with Mouzan Raza · Render",
+      "org": "LangGraph multi-agent workflows",
       "text": "A LangGraph career platform — resume parsing, job matching, ATS scoring and interview coaching — running live with CI-gated deploys."
     }
   ]

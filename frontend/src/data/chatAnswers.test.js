@@ -24,12 +24,11 @@ describe('chatAnswers', () => {
   it('projects answer links live/GitHub, Auto-Poster GitHub only', () => {
     const projects = buildChatAnswer('projects', portfolio)
     const numbered = projects.blocks.find((b) => b.type === 'numbered')
-    expect(numbered.items).toHaveLength(4)
+    expect(numbered.items).toHaveLength(5)
     const hrefs = numbered.items.flatMap((i) => i.segments).filter((s) => s.href).map((s) => s.href)
     expect(numbered.items[0].tags).toContain('LangGraph')
     expect(hrefs).toContain('https://careercopilot-ai-1kc3.onrender.com')
     expect(hrefs).toContain('https://github.com/ehsanaiverse/social-media-auto-poster')
-    expect(text(projects)).toContain('Co-built with Mouzan Raza')
   })
 
   it('hire and contact answers end with mailto email link', () => {
