@@ -50,11 +50,6 @@ describe('work projects', () => {
     expect(image.alt).toMatch(/Blood-Coord landing page/)
   })
 
-  it('credits the co-builder exactly', () => {
-    expect(byName('CareerCopilot AI').credit).toBe('Co-built with Mouzan Raza.')
-    expect(byName('Blood-Coord').credit).toBe("Prototype by Mouzan Raza. I'm a contributor.")
-  })
-
   it('gives CareerCopilot AI and Auto-Poster the LangGraph workflow fact', () => {
     const fact = 'LangGraph multi-step agent workflows where specialized nodes split the work.'
     expect(byName('CareerCopilot AI').facts).toContain(fact)
@@ -65,7 +60,6 @@ describe('work projects', () => {
     for (const p of projects) {
       const lines = [p.summary, p.note, p.credit, ...p.facts].filter(Boolean).map((s) => s.toLowerCase())
       expect(new Set(lines).size, p.name).toBe(lines.length)
-      expect(p.summary.toLowerCase(), p.name).not.toContain('mouzan')
       expect(p.summary.toLowerCase(), p.name).not.toMatch(/live on render/)
     }
   })

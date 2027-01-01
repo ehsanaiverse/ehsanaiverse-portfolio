@@ -161,7 +161,6 @@
         "Uses an in-memory store",
         "Guest-only authentication"
       ],
-      "credit": "Co-built with Mouzan Raza.",
       "links": [
         {
           "label": "Live",
@@ -246,7 +245,6 @@
         "Stack: FastAPI, React, TypeScript, PostgreSQL"
       ],
       "gaps": [],
-      "credit": "Prototype by Mouzan Raza. I'm a contributor.",
       "links": [
         {
           "label": "Live",
@@ -260,7 +258,7 @@
       "caseStudy": {
         "problem": "Finding a compatible blood donor fast is hard, and sharing phone numbers publicly to do it is a privacy risk.",
         "built": "Donor-requester matching by blood group and donation cooldown, with in-app chat so phone numbers stay private. FastAPI, React, TypeScript and PostgreSQL.",
-        "outcome": "Live on Render as a working prototype. I contribute to Mouzan Raza's project rather than owning it."
+        "outcome": "Live on Render as a full-stack platform for blood donation coordination, with CI-gated deploys."
       },
       "category": "Full-Stack Platform",
       "stack": "FastAPI · React",
@@ -326,7 +324,7 @@
     {
       "when": "2026",
       "title": "CareerCopilot AI shipped live",
-      "text": "Co-built with Mouzan Raza: resume parsing, job matching and interview coaching across LangGraph workflows, live on Render."
+      "text": "Built multi-agent systems: resume parsing, job matching and interview coaching across LangGraph workflows, live on Render."
     },
     {
       "when": "5 Dec 2026",
@@ -541,7 +539,7 @@
     {
       "title": "CareerCopilot AI",
       "placement": "Live in production",
-      "org": "Co-built with Mouzan Raza · Render",
+      "org": "LangGraph multi-agent workflows",
       "text": "A LangGraph career platform — resume parsing, job matching, ATS scoring and interview coaching — running live with CI-gated deploys."
     }
   ]

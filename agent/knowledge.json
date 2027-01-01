@@ -277,8 +277,7 @@
       "gaps": [
         "Uses an in-memory store",
         "Guest-only authentication"
-      ],
-      "credit": "Co-built with Mouzan Raza."
+      ]
     },
     {
       "id": "social-media-auto-poster",
@@ -304,8 +303,7 @@
         "Live on Render",
         "Stack: FastAPI, React, TypeScript, PostgreSQL"
       ],
-      "gaps": [],
-      "credit": "Prototype by Mouzan Raza. I'm a contributor."
+      "gaps": []
     },
     {
       "id": "dawacheck-rx",

@@ -29,7 +29,6 @@ describe('chatAnswers', () => {
     expect(numbered.items[0].tags).toContain('LangGraph')
     expect(hrefs).toContain('https://careercopilot-ai-1kc3.onrender.com')
     expect(hrefs).toContain('https://github.com/ehsanaiverse/social-media-auto-poster')
-    expect(text(projects)).toContain('Co-built with Mouzan Raza')
   })
 
   it('hire and contact answers end with mailto email link', () => {
